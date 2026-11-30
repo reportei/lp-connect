@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react"
 import type { Locale } from "@/lib/i18n"
 import { CATALOG_COUNT } from "@/lib/catalog"
 import { getMessages } from "@/lib/messages"
@@ -23,21 +22,6 @@ export function HowItWorksSection({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ol>
-
-        <figure className="mt-12 flex flex-col gap-5 border-t border-border pt-8 md:flex-row md:items-center md:gap-8">
-          <figcaption className="sr-only">{t.flowCaption}</figcaption>
-          <div className="flex-1">
-            <p className="font-medium">{t.connected}</p>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t.connectedHint}</p>
-          </div>
-          <ArrowRight className="hidden h-5 w-5 shrink-0 text-muted-foreground md:block" aria-hidden="true" />
-          <p className="flex-1 text-lg font-semibold text-primary">Reportei Connect</p>
-          <ArrowRight className="hidden h-5 w-5 shrink-0 text-muted-foreground md:block" aria-hidden="true" />
-          <div className="flex-1">
-            <p className="font-medium">{t.product}</p>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t.productHint}</p>
-          </div>
-        </figure>
       </div>
     </section>
   )

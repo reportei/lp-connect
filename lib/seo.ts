@@ -16,7 +16,7 @@ export const SITE_NAME = "Reportei Connect"
 export const SIGNUP_URL = "https://app.connect.reportei.com/signup"
 // One image per language, with the headline in that language. Bump `v` when an image changes, so X and other crawlers fetch it again.
 export function ogImageBase(locale: Locale = DEFAULT_LOCALE) {
-  const file = locale === DEFAULT_LOCALE ? "og.png?v=2" : `og-${locale}.png?v=1`
+  const file = locale === DEFAULT_LOCALE ? "og.png?v=3" : `og-${locale}.png?v=2`
   return { url: `${SITE_URL}/${file}`, width: 1200, height: 630 }
 }
 const OG_IMAGE_ALT = "Reportei Connect: métricas e ações nos apps dos seus clientes em uma API"

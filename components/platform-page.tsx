@@ -257,7 +257,7 @@ export function PlatformPageView({ page }: { page: PlatformPage }) {
                 </a>
               )}
               <a href={withBase("/integracoes")} className="lp-link mt-6 inline-flex items-center gap-1.5 text-sm">
-                Ver as {CATALOG_COUNT} integrações
+                Ver as {CATALOG_COUNT.toLocaleString("pt-BR")} integrações
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>

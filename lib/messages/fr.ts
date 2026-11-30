@@ -9,9 +9,9 @@ export const fr: Messages = {
       `Intégrez ${num(n + toolkits)} plateformes à votre logiciel avec une seule API : les métriques de ${n} plateformes marketing, CRM et e-commerce et des actions dans ${num(toolkits)} autres apps de vos clients.`,
     softwareDescription: (n) =>
       `Une API pour intégrer à votre produit les métriques de ${n} plateformes marketing, CRM et e-commerce de vos clients.`,
-    integrationsTitle: (n) => `Intégrations Reportei Connect : ${n} plateformes dans une API`,
+    integrationsTitle: (n) => `Intégrations Reportei Connect : ${num(n)} plateformes dans une API`,
     integrationsDescription: (n) =>
-      `Meta Ads, Google Ads, Instagram, HubSpot, Shopify, WhatsApp, Slack et plus : les ${n} plateformes auxquelles votre produit accède via une seule API.`,
+      `Meta Ads, Google Ads, Instagram, HubSpot, Shopify, WhatsApp, Slack et plus : les ${num(n)} plateformes auxquelles votre produit accède via une seule API.`,
     ogImageAlt: (n) => `Reportei Connect : ${num(n)} intégrations dans une API`,
   },
   language: {
@@ -59,7 +59,7 @@ export const fr: Messages = {
   hero: {
     title: (total) => `Intégrez ${num(total)} plateformes à votre système avec une seule API.`,
     copy: (n, toolkits) =>
-      `Interrogez les métriques de ${n} plateformes marketing, CRM et e-commerce, comme Meta Ads, Google Ads et RD Station, et exécutez des actions dans ${num(toolkits)} autres apps de vos clients, comme WhatsApp, Slack et ClickUp.`,
+      `Les métriques de ${n} plateformes marketing, CRM et e-commerce et des actions dans ${num(toolkits)} autres apps de vos clients.`,
     signup: "Commencer l'essai gratuit",
     demo: "Réserver une démo",
     trial: "15 jours d'essai. Sans carte bancaire.",
@@ -94,24 +94,9 @@ export const fr: Messages = {
   },
   whatIs: {
     title: "Qu'est-ce que Reportei Connect ?",
-    copy: (n) =>
-      `Une API pour amener les données de ${n} intégrations dans votre système. Vous connectez les comptes de vos clients et utilisez les métriques dans votre produit.`,
+    copy: (n) => `Une API pour amener dans votre système les métriques de ${n} plateformes de vos clients.`,
     about:
       "Créé par Reportei, fort de plus de 10 ans d'expérience dans le reporting marketing et de plus de 10 000 clients actifs.",
-    pillars: [
-      {
-        title: "Connecter les comptes",
-        body: "Utilisez le parcours Connect pour que vos clients autorisent l'accès aux comptes des plateformes qu'ils utilisent.",
-      },
-      {
-        title: "Collecter les données",
-        body: "Accédez aux données marketing, CRM et e-commerce grâce aux intégrations maintenues par Reportei.",
-      },
-      {
-        title: "Mettre à disposition les métriques",
-        body: "Interrogez les données prises en charge par Connect via une API documentée, dans le respect des autorisations de chaque compte.",
-      },
-    ],
   },
   apiDemo: {
     eyebrow: "En pratique",
@@ -129,7 +114,7 @@ export const fr: Messages = {
       label: "Métriques",
       step: "Interroger",
       title: "Demandez les métriques d'un compte connecté",
-      body: "Vous choisissez la connexion, la période et les métriques. Connect les récupère sur la plateforme et renvoie les valeurs dans le même format pour toutes les intégrations.",
+      body: "Choisissez la connexion, la période et les métriques. La réponse arrive dans le même format pour toutes les intégrations.",
       inProduct: "Dans votre produit",
       account: "Meta Ads de votre client · septembre",
       reach: "Couverture totale",
@@ -154,17 +139,17 @@ export const fr: Messages = {
       create: {
         step: "Créer",
         title: "Créez la campagne, l'ensemble de publicités et l'annonce en un seul appel",
-        body: "Tout est créé en pause et n'est activé qu'à la dernière étape. Si quelque chose échoue en cours de route, rien ne tourne avec l'argent de votre client.",
+        body: "Tout est créé en pause et n'est activé qu'à la dernière étape.",
       },
       adjust: {
         step: "Ajuster",
         title: "Modifiez le budget et le statut sans ouvrir le gestionnaire de publicités",
-        body: "Chaque écriture est enregistrée et peut être rejouée avec la même Idempotency-Key sans rien dupliquer.",
+        body: "Rejouez l'appel avec la même Idempotency-Key sans rien dupliquer.",
       },
       track: {
         step: "Suivre",
         title: "Sachez quand la plateforme a approuvé l'annonce",
-        body: "Le statut effectif vient directement de la plateforme : votre produit indique si l'annonce est en examen, diffusée ou refusée.",
+        body: "Votre produit indique si l'annonce est en examen, diffusée ou refusée.",
       },
     },
     posts: {
@@ -187,17 +172,17 @@ export const fr: Messages = {
       publish: {
         step: "Publier",
         title: "Publiez sur l'Instagram de votre client",
-        body: "Vous envoyez la légende et le média. Connect publie le contenu avec le compte que votre client a déjà connecté et s'occupe de la publication.",
+        body: "Envoyez la légende et le média. Connect publie avec le compte que votre client a connecté.",
       },
       track: {
         step: "Suivre",
         title: "Sachez quand le post est en ligne",
-        body: "Consultez-le par son uuid ou par votre propre référence. La réponse indique le statut de chaque média et le lien du post publié.",
+        body: "La réponse indique le statut de chaque média et le lien du post publié.",
       },
       facebook: {
         step: "Facebook",
         title: "Le même appel pour une Page Facebook",
-        body: "Changez d'intégration et le même format publie sur la Page de votre client. Pas de nouvelle API à apprendre pour chaque réseau.",
+        body: "Changez d'intégration et le même format publie sur la Page de votre client.",
       },
     },
   },
@@ -207,69 +192,35 @@ export const fr: Messages = {
     steps: [
       {
         title: "Connectez les comptes",
-        body: (n) => `Choisissez parmi ${n} intégrations et demandez à votre client d'autoriser les comptes à utiliser.`,
+        body: (n) => `Choisissez parmi ${num(n)} intégrations et demandez à votre client d'autoriser les comptes.`,
       },
       {
         title: "Interrogez l'API",
-        body: () => "Intégrez votre système à Connect et interrogez les métriques disponibles dans les comptes connectés.",
+        body: () => "Votre système interroge les métriques des comptes connectés.",
       },
       {
         title: "Utilisez-les dans votre produit",
-        body: () =>
-          "Combinez les métriques avec vos données internes et créez des rapports, tableaux de bord et analyses pour vos clients.",
+        body: () => "Créez des rapports, tableaux de bord et analyses pour vos clients.",
       },
     ],
-    flowCaption: "Flux des données : comptes connectés sur les plateformes, Reportei Connect et votre produit.",
-    connected: "Comptes connectés",
-    connectedHint: "Google Ads, Meta Ads, CRM et e-commerce",
-    product: "Votre produit",
-    productHint: "Rapports, tableaux de bord et analyses",
   },
   problems: {
     eyebrow: "Ce dont nous nous chargeons",
     title: "Le travail que vous n'avez pas à faire.",
-    copy: "Intégrer une plateforme est la partie facile. Maintenir l'intégration fonctionnelle pour des centaines de comptes, c'est ce qui occupe l'équipe.",
+    copy: "Maintenir les intégrations fonctionnelles pour des centaines de comptes, c'est ce qui occupe l'équipe.",
     items: [
-      {
-        problem: "Validation de l'app sur chaque plateforme",
-        solution:
-          "Les intégrations natives standard utilisent des apps maintenues par Connect, déjà validées par les plateformes. Les toolkits OAuth nécessitent l'enregistrement de l'app de votre produit.",
-      },
-      {
-        problem: "Un parcours OAuth par réseau",
-        solution:
-          "Vous générez un lien et votre client autorise les comptes sur un écran hébergé par Connect. Pour les toolkits OAuth, vous enregistrez d'abord les identifiants de l'app de votre produit.",
-      },
-      {
-        problem: "Des tokens qui expirent",
-        solution:
-          "Connect gère le renouvellement pour les intégrations qui le permettent. Les comptes connectés via votre propre app Meta doivent être reconnectés lorsque leur token devient invalide.",
-      },
-      {
-        problem: "Des connexions qui tombent sans prévenir",
-        solution:
-          "Quand une connexion change de statut ou est supprimée, votre système reçoit un webhook et peut prévenir le client immédiatement.",
-      },
-      {
-        problem: "Chaque API renvoie un format différent",
-        solution:
-          "Les métriques de toutes les plateformes arrivent dans le même format, avec la valeur de la période et celle de la période précédente.",
-      },
-      {
-        problem: "Des API qui changent sans arrêt",
-        solution:
-          "Nouvelles versions, champs obsolètes et limites de requêtes sont gérés par l'équipe Reportei, qui maintient des intégrations marketing depuis plus de 10 ans.",
-      },
+      { problem: "Validation de l'app sur chaque plateforme", solution: "Les intégrations natives utilisent les apps de Connect, déjà validées par les plateformes." },
+      { problem: "Un parcours OAuth par réseau", solution: "Vous générez un lien et votre client autorise les comptes sur un écran Connect." },
+      { problem: "Des tokens qui expirent", solution: "Connect renouvelle les tokens pour les intégrations qui le permettent." },
+      { problem: "Des connexions qui tombent sans prévenir", solution: "Votre système reçoit un webhook quand une connexion change de statut." },
+      { problem: "Chaque API renvoie un format différent", solution: "Les métriques de toutes les plateformes arrivent dans le même format." },
+      { problem: "Des API qui changent sans arrêt", solution: "Les nouvelles versions et les champs obsolètes sont gérés par l'équipe Reportei." },
     ],
   },
   caseStudy: {
-    eyebrow: "Connect en pratique · Leadster",
-    title: "Les données média dans le tableau de bord de Leadster.",
-    paragraphs: [
-      "Leadster réunissait déjà les données de leads et d'interactions de ses chatbots. Il manquait le lien entre ces résultats et l'investissement média.",
-      "Avec Reportei Connect, l'entreprise croise désormais ses données internes avec Google Ads, Meta Ads et LinkedIn Ads dans son Super Dashboard.",
-      "Coût par conversion, CPM et performance par campagne, dans une vue consolidée des canaux.",
-    ],
+    badge: "Étude de cas client",
+    title: "Leadster montre désormais à ses clients ce que coûte chaque lead sur chaque canal.",
+    body: "Avec Reportei Connect, son Super Dashboard croise les leads des chatbots avec Google Ads, Meta Ads et LinkedIn Ads.",
     readCase: "Lire l'étude de cas complète (en portugais)",
     watch: "Voir la présentation",
   },
@@ -288,15 +239,14 @@ export const fr: Messages = {
   },
   networks: {
     title: "{n} intégrations pour votre produit",
-    copy: "Médias payants, réseaux sociaux, CRM et e-commerce pour interroger les métriques, et des toolkits pour exécuter des actions dans des apps comme WhatsApp, Slack et ClickUp. Trouvez les plateformes dont vous avez besoin et utilisez-les toutes via l'API Reportei Connect.",
+    copy: "Les métriques des médias payants, réseaux sociaux, CRM et e-commerce, et des actions dans des apps comme WhatsApp, Slack et ClickUp.",
     searchLabel: "Rechercher une intégration",
     searchPlaceholder: "Ex. : Google Ads, HubSpot ou Shopify",
     filterLabel: "Filtrer les intégrations par catégorie",
     all: "Toutes ({n})",
     found: { one: "1 intégration trouvée", other: "{n} intégrations trouvées" },
-    note: "Une intégration est une plateforme disponible dans le catalogue. Une connexion est un compte de cette plateforme relié à Connect, qu'il s'agisse d'une intégration native ou d'un toolkit, et c'est l'unité utilisée pour la facturation.",
-    seePlan: "Voir comment fonctionne l'offre.",
-    details: "Détails de chaque intégration.",
+    seeAll: "Voir les {n} intégrations",
+    showAll: "Afficher les {n} trouvées",
     toolkitBadge: "Toolkit",
     toolkitHint: "Exécute des actions, sans métriques",
   },
@@ -319,8 +269,7 @@ export const fr: Messages = {
   ai: {
     eyebrow: "Implémentez avec l'IA",
     title: "Votre agent de code fait l'intégration.",
-    copy: "Copiez le prompt et collez-le dans Claude Code, Cursor ou Codex. Il guide l'agent pour ouvrir votre inscription, lire la spécification de l'API et implémenter l'intégration dans le backend de votre projet.",
-    note: "Vous renseignez vos informations quand l'agent les demande et relisez l'implémentation avant de la publier.",
+    copy: "Copiez le prompt et collez-le dans Claude Code, Cursor ou Codex. L'agent ouvre votre inscription, lit la spécification de l'API et implémente l'intégration.",
     windowTitle: "votre-projet · agent de code",
     promptEcho: "> Je dois intégrer Reportei Connect à ce projet…",
     transcript: [
@@ -336,17 +285,14 @@ export const fr: Messages = {
     resources: {
       docs: {
         title: "Documentation de l'API",
-        body: "Endpoints, authentification, erreurs et exemples pour chaque ressource.",
         cta: "Voir la documentation",
       },
       openapi: {
         title: "Spécification OpenAPI",
-        body: "Le contrat de l'API dans un seul fichier, à faire lire à votre agent avant d'écrire du code.",
         cta: "Ouvrir openapi.json",
       },
       explorer: {
         title: "Connect Explorer",
-        body: "Connectez un compte, choisissez les métriques et copiez le payload prêt pour votre code.",
         cta: "Essayer dans l'Explorer",
       },
     },
@@ -361,21 +307,12 @@ export const fr: Messages = {
   pricing: {
     eyebrow: "Offres et tarifs",
     title: "Grandissez avec vos clients. Connect suit le rythme.",
-    copy: "Une offre avec des connexions incluses et un prix fixe par connexion supplémentaire, identique pour toutes les plateformes du catalogue. Sans frais de mise en place.",
-    connectionTitle: "Qu'est-ce qui compte comme une connexion ?",
-    connectionBody:
-      "Chaque compte que votre client relie à Connect vaut une connexion. Un même client peut en avoir plusieurs.",
-    exampleTitle: "Exemple : un client de votre logiciel",
-    example: ["1 profil Instagram", "1 compte Google Ads", "1 espace de travail Notion (toolkit)"],
-    oneConnection: "1 connexion",
-    exampleTotal: "1 client, 3 comptes connectés = 3 connexions",
-    footer:
-      "Toutes les intégrations sont disponibles dans l'offre. L'abonnement mensuel varie selon le nombre de comptes connectés par vos clients.",
-    billingQuestions: "Questions sur la facturation",
+    copy: "Une offre avec des connexions incluses et un prix fixe par connexion supplémentaire. Sans frais de mise en place.",
+    connectionLine: "1 connexion = 1 compte connecté (par exemple, un profil Instagram).",
+    howWeBill: "Comment nous facturons",
     embedTitle: "Offres et tarifs de Reportei Connect",
     fallbackTitle: "Offre Connect",
-    fallbackBody:
-      "Des connexions incluses dans l'offre et un prix fixe par connexion supplémentaire, identique sur toutes les plateformes. Consultez les tarifs et simulez votre facture.",
+    fallbackBody: "Consultez les tarifs et simulez votre facture.",
     fallbackCta: "Voir les offres et tarifs",
   },
   faq: {
@@ -387,123 +324,66 @@ export const fr: Messages = {
     product: [
       {
         q: () => "Que peut-on faire avec Reportei Connect ?",
-        a: (n, toolkits): Rich[] => [
-          [
-            `Connecter les comptes de vos clients sur ${n} plateformes marketing, CRM et e-commerce et interroger leurs métriques via une seule API.`,
-          ],
-          [
-            "Vous pouvez aussi publier sur Instagram, Facebook, Threads, LinkedIn, Pinterest et YouTube Shorts pour vos clients, et créer et gérer des campagnes, ensembles et annonces Meta Ads, Google Ads et TikTok Ads, selon les autorisations des comptes connectés.",
-          ],
-          [
-            `Avec les toolkits, votre produit exécute des actions dans ${num(toolkits)} autres apps de vos clients, comme envoyer des messages WhatsApp, créer des tâches dans ClickUp ou prévenir un canal Slack. Les toolkits n'apportent pas de métriques.`,
-          ],
+        a: (n, toolkits) => [
+          [`Interroger les métriques de ${n} plateformes marketing, CRM et e-commerce, publier des posts, gérer des annonces et exécuter des actions dans ${num(toolkits)} autres apps de vos clients, le tout via une API.`],
         ],
       },
       {
         q: () => "Dois-je créer et faire valider une app sur chaque plateforme ?",
-        a: (): Rich[] => [
-          [
-            "Les intégrations natives standard utilisent des apps maintenues par Connect, sans enregistrer votre propre app sur chaque réseau. Les toolkits OAuth exigent d'enregistrer les identifiants de l'app de votre produit dans Connect et de respecter les exigences de la plateforme. Votre client doit toujours autoriser l'accès. Les autres modes de connexion utilisent les identifiants exigés par l'app.",
-          ],
+        a: () => [
+          ["Pas pour les intégrations natives : vous utilisez les apps maintenues par Connect. Les toolkits OAuth nécessitent l'app de votre produit."],
         ],
       },
       {
         q: () => "Mes clients doivent-ils avoir un compte Reportei ?",
-        a: (): Rich[] => [
-          [
-            "Non. Votre système génère un lien de connexion et le client autorise les comptes sur un écran Connect prêt à l'emploi. Ensuite, il continue à utiliser uniquement votre produit.",
-          ],
-        ],
-      },
-      {
-        q: () => "Quelles données puis-je interroger ?",
-        a: (): Rich[] => [
-          [
-            "Les métriques prises en charge sur chaque plateforme, dans la limite des autorisations du compte connecté. Le catalogue de métriques de chaque intégration se trouve dans l'API et dans le Connect Explorer, où vous testez la requête avant d'écrire du code.",
-          ],
+        a: () => [
+          ["Non. Votre client autorise les comptes sur un écran Connect et continue d'utiliser uniquement votre produit."],
         ],
       },
       {
         q: () => "Comment les tokens de mes clients sont-ils stockés ?",
-        a: (): Rich[] => [
-          [
-            "Connect stocke les identifiants chiffrés et les utilise pour les requêtes et actions autorisées. Le renouvellement dépend du mode de connexion et du fournisseur. Avec votre propre app Meta, Connect ne vérifie ni ne renouvelle les tokens émis par cette app ; le compte doit être reconnecté s'ils deviennent invalides.",
-          ],
-        ],
-      },
-      {
-        q: () => "Et si la connexion d'un client perd l'accès ?",
-        a: (): Rich[] => [
-          [
-            "Pour les intégrations natives gérées, Connect vérifie régulièrement les connexions et envoie un webhook lorsqu'elles changent de statut ou sont supprimées. Votre système doit aussi traiter les erreurs d'autorisation des appels et demander une reconnexion si nécessaire. Les tokens de votre propre app Meta ne sont pas vérifiés automatiquement.",
-          ],
+        a: () => [
+          ["Connect stocke les identifiants chiffrés et ne les utilise que pour les requêtes et actions autorisées."],
         ],
       },
       {
         q: () => "Puis-je l'implémenter avec un agent IA ?",
-        a: (): Rich[] => [
+        a: () => [
           [
             "Oui. Le prompt de la section ",
             { link: "ia", text: "Implémentez avec l'IA" },
-            " guide Claude Code, Cursor ou Codex pour ouvrir votre inscription, lire la spécification OpenAPI et implémenter l'intégration dans le backend de votre projet.",
+            " guide Claude Code, Cursor ou Codex pour implémenter l'intégration dans votre projet.",
           ],
         ],
       },
     ],
     pricing: [
       {
-        q: () => "Quelle est la différence entre un client et une connexion ?",
-        a: (): Rich[] => [
-          [
-            "Un client final de votre produit peut avoir plusieurs connexions. Chaque connexion correspond à un compte de ce client sur une plateforme. S'il connecte un compte Instagram, un compte Google Ads et un espace de travail Notion, cela fait trois connexions : les toolkits comptent comme les intégrations natives.",
-          ],
-        ],
-      },
-      {
-        q: (n) => `Les ${n} intégrations sont-elles incluses dans l'offre ?`,
-        a: (): Rich[] => [
-          [
-            "Oui. Elles sont toutes disponibles dans la même offre, au même prix par connexion. L'accès dépend des autorisations du compte connecté et se limite aux données et métriques prises en charge par Connect.",
-          ],
-        ],
-      },
-      {
-        q: () => "Comment sont comptés plusieurs comptes d'une même plateforme ?",
-        a: (): Rich[] => [
-          [
-            "Chaque compte connecté compte comme une connexion, même s'il appartient au même client. Par exemple, trois comptes Google Ads représentent trois connexions.",
-          ],
+        q: () => "Toutes les intégrations sont-elles incluses dans l'offre ?",
+        a: () => [
+          ["Oui. Elles sont toutes dans la même offre, au même prix par connexion."],
         ],
       },
       {
         q: () => "Comment le montant facturé est-il calculé ?",
-        a: (): Rich[] => [
+        a: () => [
           [
-            "La quantité facturée est la moyenne quotidienne des connexions actives sur le cycle, arrondie à l'unité supérieure. Les connexions au-delà de celles incluses dans l'offre sont facturées au prix supplémentaire de la grille tarifaire.",
-          ],
-          [
-            "Si l'offre inclut 10 connexions et que la moyenne arrondie du cycle est de 14, vous payez l'offre plus 4 connexions supplémentaires.",
-          ],
-        ],
-      },
-      {
-        q: () => "Si je supprime un compte, le montant baisse-t-il ?",
-        a: (): Rich[] => [
-          [
-            "Supprimer un compte réduit le nombre de connexions actives. L'effet sur la facture dépend du nombre de jours où il a été actif dans le cycle et de la moyenne quotidienne finale, arrondie à l'unité supérieure. Le prix de base de l'offre inclut toujours les connexions de l'offre.",
+            "L'offre inclut un nombre de connexions et chaque connexion supplémentaire a un prix fixe. Les détails se trouvent dans ",
+            { link: "billing", text: "Comment nous facturons" },
+            ".",
           ],
         ],
       },
       {
         q: () => "Puis-je essayer sans carte bancaire ?",
-        a: (): Rich[] => [["Oui. Vous pouvez essayer Reportei Connect pendant 15 jours sans enregistrer de carte bancaire."]],
+        a: () => [
+          ["Oui. L'essai dure 15 jours, sans carte bancaire."],
+        ],
       },
       {
         q: () => "Puis-je résilier à tout moment ?",
-        a: (): Rich[] => [
-          [
-            "Oui. La résiliation peut être demandée à tout moment et prend effet à la fin du cycle de facturation en cours.",
-          ],
+        a: () => [
+          ["Oui. La résiliation prend effet à la fin du cycle de facturation en cours."],
         ],
       },
     ],
@@ -516,9 +396,9 @@ export const fr: Messages = {
   },
   integrationsPage: {
     eyebrow: "Intégrations",
-    title: (n) => `${n} plateformes dans une API pour votre produit`,
+    title: (n) => `${num(n)} plateformes dans une API pour votre produit`,
     copy: (n, toolkits) =>
-      `Vos clients connectent leurs comptes de médias payants, réseaux sociaux, CRM et e-commerce. Votre système interroge les métriques de ces ${n} plateformes via la même API, dans le même format, et exécute des actions dans ${num(toolkits)} autres apps avec les toolkits.`,
+      `Les métriques de ${n} plateformes de médias payants, réseaux sociaux, CRM et e-commerce dans le même format, et des actions dans ${num(toolkits)} autres apps avec les toolkits.`,
     popular: "API les plus demandées",
     apiOf: (platform) => `API ${platform}`,
     catalog: "Catalogue complet",
@@ -668,7 +548,7 @@ export const fr: Messages = {
     home: {
       eyebrow: "Fonctionnalités",
       title: "Au-delà de la lecture : publiez, faites de la publicité et appelez des LLM via la même API",
-      copy: "Utilisez les comptes connectés de vos clients pour publier des posts, gérer Meta Ads, Google Ads et TikTok Ads et consulter les métriques. Pour appeler des modèles d'IA, enregistrez votre propre clé du fournisseur. Chaque action a une page avec un exemple d'appel.",
+      copy: "Publiez des posts et gérez des annonces dans les comptes connectés de vos clients, et appelez des modèles d'IA avec votre propre clé.",
       cards: {
         posts: "Publiez sur Instagram, Facebook, Threads, LinkedIn, Pinterest et YouTube Shorts.",
         ads: "Créez, boostez et gérez les publicités Meta Ads, Google Ads et TikTok Ads de vos clients.",

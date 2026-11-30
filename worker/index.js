@@ -48,6 +48,22 @@ export default {
         return new Response(null, { status: response.status, headers })
       }
     }
-    return response
+    return withCacheHeaders(response, assetUrl.pathname)
   },
+}
+
+// reportei.com runs Cloudflare APO for WordPress. APO caches any HTML on the zone for up to 30 days, the pages of
+// this Worker included, ignores Cache-Control and is only purged by the WordPress plugin: after a deploy, visitors
+// kept getting the previous HTML until a hard reload, which sends the no-cache that APO does honor.
+// `cf-edge-cache: no-cache` is APO's documented opt-out for the non-WordPress parts of a site.
+function withCacheHeaders(response, pathname) {
+  const html = (response.headers.get("Content-Type") || "").includes("text/html")
+  // Next puts a content hash in every file name under /_next/static, so those never change in place.
+  const hashed = response.status === 200 && pathname.startsWith("/_next/static/")
+  if (!html && !hashed) return response
+
+  const headers = new Headers(response.headers)
+  if (html) headers.set("cf-edge-cache", "no-cache")
+  if (hashed) headers.set("Cache-Control", "public, max-age=31536000, immutable")
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers })
 }

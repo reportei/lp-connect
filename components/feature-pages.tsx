@@ -167,7 +167,7 @@ export function FeaturesHomeSection({ locale }: { locale: Locale }) {
                 </a>
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{area === "metrics" ? t.cards.metrics(NATIVE_COUNT) : t.cards[area]}</p>
-              <ul className="mt-5 space-y-2 text-sm">
+              <ul className="mt-5 hidden space-y-2 text-sm md:block">
                 {HOME_PICKS[area]
                   .map((slug) => findCapability(area, slug))
                   .filter((capability): capability is Capability => Boolean(capability))

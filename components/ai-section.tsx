@@ -30,7 +30,6 @@ export function AiSection({ locale }: { locale: Locale }) {
             <div className="mt-8">
               <DelegateToAI t={m.delegate} />
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t.note}</p>
           </div>
 
           <figure className="min-w-0 overflow-hidden rounded-xl border bg-[#0f1229] text-[#e6e8f5]">
@@ -55,14 +54,13 @@ export function AiSection({ locale }: { locale: Locale }) {
           </figure>
         </div>
 
-        <ul className="mt-14 grid gap-px overflow-hidden rounded-xl border bg-border md:grid-cols-3">
+        <ul className="mt-12 grid gap-px overflow-hidden rounded-xl border bg-border md:grid-cols-3">
           {RESOURCES.map((resource) => (
-            <li key={resource.key} className="flex flex-col bg-white p-7">
+            <li key={resource.key} className="flex flex-col bg-white p-6">
               <h3 className="text-lg font-semibold tracking-tight">{t.resources[resource.key].title}</h3>
-              <p className="mt-2 flex-1 leading-relaxed text-muted-foreground">{t.resources[resource.key].body}</p>
               <a
                 href={resource.href.startsWith("/") ? appUrl(locale, resource.href) : resource.href}
-                className="lp-link mt-5 inline-flex items-center gap-1.5 text-sm"
+                className="lp-link mt-3 inline-flex items-center gap-1.5 text-sm"
               >
                 {t.resources[resource.key].cta}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
