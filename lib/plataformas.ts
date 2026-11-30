@@ -343,7 +343,7 @@ export const PLATFORM_PAGES: PlatformPage[] = [
     faq: [
       {
         q: "Tem o Universal Analytics e o Search Console também?",
-        a: "Sim. O catálogo tem Google Analytics, Google Analytics 4, Google Search Console e Perfil da Empresa no Google.",
+        a: "O Search Console, sim. O Universal Analytics, não: o Google descontinuou essa versão. O catálogo tem o Google Analytics 4, o Google Search Console e o Perfil da Empresa no Google.",
       },
       ...COMMON_FAQ,
     ],

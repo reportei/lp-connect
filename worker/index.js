@@ -6,6 +6,8 @@ const PUBLIC_ORIGIN = "https://reportei.com"
 const OLD_HOST = "lp.connect.reportei.com"
 // `wrangler dev` serves over http and rewrites https redirects back to http, so local hosts skip the https step.
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1"])
+// Pages of integrations that left the catalog, each sent to the page that replaces it, in the same language.
+const RETIRED_PAGES = new Map([["/metrics/google-analytics", "/metrics/google-analytics-4"]])
 
 export default {
   async fetch(request, env) {
@@ -31,6 +33,12 @@ export default {
       // The route is reportei.com/connect* (an exact /connect pattern misses /connect?utm=...), so it also
       // catches paths like /connections. Those belong to WordPress: send them to the origin untouched.
       return local ? Response.redirect(`${url.origin}${BASE}`, 302) : fetch(request)
+    }
+
+    const [, lang = "", page] = url.pathname.slice(BASE.length).match(/^(\/(?:en|es|fr))?(\/.*?)\/?$/) ?? []
+    const successor = RETIRED_PAGES.get(page)
+    if (successor) {
+      return Response.redirect(`${url.origin}${BASE}${lang}${successor}${url.search}`, 301)
     }
 
     const assetUrl = new URL(url)
