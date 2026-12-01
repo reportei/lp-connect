@@ -5,8 +5,10 @@ import {
   LOCALES,
   localePath,
   pagePath,
+  partialPagePath,
   type AlternatePath,
   type Locale,
+  type PartialPage,
   type TranslatedPage,
 } from "@/lib/i18n"
 
@@ -35,6 +37,18 @@ export function languageAlternates(page: TranslatedPage | AlternatePath) {
   return languages
 }
 
+// hreflang of a page that exists in some languages only. x-default is the English version when there is one.
+export function partialAlternates(page: PartialPage) {
+  const languages: Record<string, string> = {}
+  for (const locale of LOCALES) {
+    const path = partialPagePath(locale, page)
+    if (path) languages[LOCALE_INFO[locale].hreflang] = absoluteUrl(path)
+  }
+  const fallback = partialPagePath("en", page) ?? partialPagePath(DEFAULT_LOCALE, page)
+  if (fallback) languages["x-default"] = absoluteUrl(fallback)
+  return languages
+}
+
 // Next replaces openGraph and twitter wholesale when a page sets them, so every page builds all three here.
 // URLs are absolute: resolving "/x" against a metadataBase that has a path would drop the /connect segment.
 // `canonical` sends search engines to another address when that one is the official copy of the page.
@@ -44,6 +58,7 @@ export function pageMetadata({
   path,
   locale = DEFAULT_LOCALE,
   page,
+  partial,
   imageAlt,
   canonical,
 }: {
@@ -53,6 +68,8 @@ export function pageMetadata({
   locale?: Locale
   // Set on pages that exist in every language, so they announce their translations.
   page?: TranslatedPage | AlternatePath
+  // Set on pages that exist in some languages only.
+  partial?: PartialPage
   imageAlt?: string
   canonical?: string
 }): Metadata {
@@ -61,7 +78,10 @@ export function pageMetadata({
   return {
     title,
     description,
-    alternates: { canonical: url, ...(page ? { languages: languageAlternates(page) } : {}) },
+    alternates: {
+      canonical: url,
+      ...(page ? { languages: languageAlternates(page) } : partial ? { languages: partialAlternates(partial) } : {}),
+    },
     openGraph: {
       type: "website",
       locale: LOCALE_INFO[locale].og,

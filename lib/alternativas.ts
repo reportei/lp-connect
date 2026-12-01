@@ -1,8 +1,12 @@
 // "Alternativa a X" pages for the competitor terms the Connect buys on Google.
 // Every competitor cell comes from that company's own site; update each page's checkedAt and sources when re-checking it.
-// No price comparison on purpose: the Connect price lives in the app embed, and a cheaper-than claim needs both prices side by side.
+// A price comparison only where both prices are written side by side with the date they were read (today, the Zernio page).
+// The Connect price always comes from lib/pricing.ts.
 
 import { NATIVE_COUNT, TOOLKIT_COUNT } from "@/lib/catalog"
+import { BREAK_EVEN, CHEAPER_FROM } from "@/lib/articles/zernio-alternative"
+import { zernioPrice } from "@/lib/articles/unified-marketing-apis"
+import { PRICING, money, monthlyPrice } from "@/lib/pricing"
 import type { PlatformFaq } from "@/lib/plataformas"
 
 export const CHECKED_AT = "27/10/2026"
@@ -46,19 +50,27 @@ const CONNECT_CURRENT = {
   billing: "Em reais, por plano e quantidade de conexões, conforme os valores e condições vigentes.",
 }
 
+// "R$ 299 por mês com 10 conexões e R$ 16 por conexão adicional", and the same in dollars.
+const priceLine = (currency: "BRL" | "USD") =>
+  `${money(currency, PRICING[currency].base, "pt")} por mês com ${PRICING[currency].included} conexões e ${money(currency, PRICING[currency].extra, "pt")} por conexão adicional`
+
+export const CONNECT_PRICE_PT = `${priceLine("BRL")}. Para contas de fora do Brasil, ${priceLine("USD")}.`
+
+const usdAt = (accounts: number) => money("USD", monthlyPrice("USD", accounts), "pt")
+
 export const ALTERNATIVE_PAGES: AlternativePage[] = [
   {
     slug: "alternativa-zernio",
     competitor: "Zernio",
     competitorUrl: "https://zernio.com",
-    checkedAt: "11/11/2026",
+    checkedAt: "01/12/2026",
     sources: [
       { label: "Plataformas Zernio", href: "https://docs.zernio.com/platforms" },
       { label: "Contas de clientes Zernio", href: "https://docs.zernio.com/multi-tenant" },
       { label: "Preços Zernio", href: "https://zernio.com/pricing" },
       { label: "Documentação Connect", href: "https://developers.reportei.com/connect" },
     ],
-    title: "Alternativa à Zernio para SaaS no Brasil | Reportei Connect",
+    title: "Compare Zernio e Reportei Connect em 9 critérios (preços 2026)",
     description:
       "Compare Reportei Connect e Zernio para integrar métricas, publicações e ações ao seu SaaS. Veja os recursos, a autenticação e a cobrança de cada API.",
     h1: "Alternativa à Zernio para conectar marketing, CRM e e-commerce ao seu produto",
@@ -97,8 +109,8 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
       },
       {
         label: "Cobrança",
-        connect: CONNECT_CURRENT.billing,
-        competitor: "Em dólar, por contas conectadas e usos específicos, conforme a tabela vigente.",
+        connect: `${CONNECT_PRICE_PT} Sem cobrança por chamada de API.`,
+        competitor: "Em dólar, por conta conectada: 2 contas grátis, US$ 6 por conta da 3ª à 10ª, US$ 3 da 11ª à 100ª e US$ 1 acima de 100. Mensagens enviadas e anúncios gerenciados acima da franquia são cobrados à parte.",
       },
       { label: "Idioma", connect: CONNECT.language, competitor: "Documentação técnica pública em inglês. Consulte os canais de suporte disponíveis." },
       { label: "Teste", connect: CONNECT.trial, competitor: "Duas contas conectadas grátis, sem cartão." },
@@ -117,6 +129,10 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
       {
         q: "O Reportei Connect também publica nas redes sociais?",
         a: "Sim. Posts permite publicar em Instagram, Facebook, Threads, LinkedIn e Pinterest, além de Shorts no YouTube. Os formatos, campos e permissões variam por rede. A área Ads permite criar e gerenciar campanhas, conjuntos e anúncios no Meta Ads.",
+      },
+      {
+        q: "O Reportei Connect custa menos que a Zernio?",
+        a: `Na tabela em dólar, sim, de ${CHEAPER_FROM} a ${BREAK_EVEN - 1} contas conectadas. Com 10 contas, o Connect custa ${usdAt(10)} por mês e a Zernio, US$ ${zernioPrice(10)}. Com 50, ${usdAt(50)} e US$ ${zernioPrice(50)}. Com 100, ${usdAt(100)} e US$ ${zernioPrice(100)}. A Zernio custa menos com 1 ou 2 contas, que são grátis, e acima de ${BREAK_EVEN} contas, quando a faixa de US$ 1 por conta alcança o Connect. Valores das páginas públicas em 01/12/2026, sem os adicionais da Zernio por mensagens e anúncios.`,
       },
       {
         q: "O Connect substitui todas as funções da Zernio?",

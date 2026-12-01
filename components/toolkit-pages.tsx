@@ -571,6 +571,11 @@ export function ToolkitToolsPage({ locale, slug }: { locale: Locale; slug: strin
 
 // ---------- Tool: /toolkit/{toolkit}/tool/{tool} ----------
 
+// Titles rewritten by hand for tool pages that rank but get few clicks. The rest use the generated title.
+const TOOL_TITLES: Partial<Record<Locale, Record<string, string>>> = {
+  en: { gmail_update_message_labels: "Update Gmail Labels via 1 API Call (OAuth & Sample Request)" },
+}
+
 export function toolMetadata(locale: Locale, slug: string, toolSlug: string) {
   const toolkit = findToolkit(slug)
   const tool = toolkit && findTool(toolkit, toolSlug)
@@ -578,7 +583,7 @@ export function toolMetadata(locale: Locale, slug: string, toolSlug: string) {
   const t = getMessages(locale).toolkits.tool
   const text = toolText(toolkit, tool, locale)
   return pageMetadata({
-    title: withBrand(t.metaTitle(text.name, toolkit.name)),
+    title: TOOL_TITLES[locale]?.[tool.slug] ?? withBrand(t.metaTitle(text.name, toolkit.name)),
     description: reviewedToolExample(tool.slug, locale)?.metaDescription ?? truncate(toolDescription(locale, toolkit, text.description), 160),
     path: localePath(locale, toolPath(toolkit, tool)),
     locale,

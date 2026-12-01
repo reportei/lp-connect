@@ -3,6 +3,7 @@ import { AlternativePageView } from "@/components/alternative-page"
 import { PlatformPageView } from "@/components/platform-page"
 import { ALTERNATIVE_PAGES, findAlternativePage } from "@/lib/alternativas"
 import { PLATFORM_PAGES, findPlatformPage } from "@/lib/plataformas"
+import { partialPageForSlug } from "@/lib/i18n"
 import { pageMetadata } from "@/lib/seo"
 
 // Static export: only the slugs below exist, anything else is the 404 page.
@@ -17,7 +18,12 @@ type Props = { params: { slug: string } }
 export function generateMetadata({ params }: Props) {
   const page = findPlatformPage(params.slug) ?? findAlternativePage(params.slug)
   if (!page) return {}
-  return pageMetadata({ title: page.title, description: page.description, path: `/${page.slug}` })
+  return pageMetadata({
+    title: page.title,
+    description: page.description,
+    path: `/${page.slug}`,
+    partial: partialPageForSlug(page.slug),
+  })
 }
 
 export default function SlugPage({ params }: Props) {

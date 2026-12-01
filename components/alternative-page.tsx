@@ -4,17 +4,19 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { CTASection } from "@/components/cta-section"
 import { FaqList, JsonLd, breadcrumbJsonLd, faqJsonLd } from "@/components/platform-page"
-import { CHECKED_AT, type AlternativePage } from "@/lib/alternativas"
+import { CHECKED_AT, CONNECT_PRICE_PT, type AlternativePage } from "@/lib/alternativas"
 import type { PlatformFaq } from "@/lib/plataformas"
+import { partialPageForSlug, pricingHref } from "@/lib/i18n"
 import { SIGNUP_URL } from "@/lib/seo"
 
 const PRICE_FAQ: PlatformFaq = {
   q: "Quanto custa o Reportei Connect?",
-  a: "O plano é cobrado em reais, inclui um número de conexões e tem valor fixo por conexão adicional, igual em qualquer plataforma. Os valores atualizados estão na seção de preços da página inicial. O teste é de 15 dias, sem cartão de crédito.",
+  a: `O plano custa ${CONNECT_PRICE_PT} O valor por conexão é igual em qualquer integração nativa, e o teste é de 15 dias, sem cartão de crédito. A tabela completa está na página de preços.`,
 }
 
 export function AlternativePageView({ page }: { page: AlternativePage }) {
   const faq = [...page.faq, PRICE_FAQ]
+  const partial = partialPageForSlug(page.slug)
 
   return (
     <div className="connect-page min-h-screen">
@@ -25,7 +27,7 @@ export function AlternativePageView({ page }: { page: AlternativePage }) {
           { name: `Alternativa à ${page.competitor}`, path: `/${page.slug}` },
         ])}
       />
-      <Header />
+      <Header partial={partial} />
       <main>
         <section className="lp-hero">
           <div className="lp-container">
@@ -47,6 +49,9 @@ export function AlternativePageView({ page }: { page: AlternativePage }) {
               </a>
               <a href={withBase("/integracoes")} className="lp-link text-sm">
                 Ver as integrações
+              </a>
+              <a href={pricingHref("pt")} className="lp-link text-sm">
+                Ver os preços
               </a>
             </div>
             <p className="mt-5 text-sm text-muted-foreground">15 dias para testar. Sem cartão de crédito.</p>
@@ -155,7 +160,7 @@ export function AlternativePageView({ page }: { page: AlternativePage }) {
 
         <CTASection />
       </main>
-      <Footer />
+      <Footer partial={partial} />
     </div>
   )
 }

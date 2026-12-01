@@ -1,6 +1,6 @@
 import { HeaderBar } from "@/components/header-bar"
 import { withBase } from "@/lib/base-path"
-import { appUrl, DEFAULT_LOCALE, languageLinks, localePath, pageHref, type AlternatePath, type Locale, type TranslatedPage } from "@/lib/i18n"
+import { appUrl, DEFAULT_LOCALE, languageLinks, localePath, pageHref, pricingHref, type AlternatePath, type Locale, type PartialPage, type TranslatedPage } from "@/lib/i18n"
 import { getMessages } from "@/lib/messages"
 
 type HeaderProps = {
@@ -9,9 +9,11 @@ type HeaderProps = {
   page?: TranslatedPage
   // For pages generated per slug, the same page in each language.
   alternatePath?: AlternatePath
+  // For pages that exist in some languages only.
+  partial?: PartialPage
 }
 
-export function Header({ locale = DEFAULT_LOCALE, page, alternatePath }: HeaderProps) {
+export function Header({ locale = DEFAULT_LOCALE, page, alternatePath, partial }: HeaderProps) {
   const m = getMessages(locale)
   const t = m.header
   const home = (hash: string) => pageHref(locale, "home", hash)
@@ -26,14 +28,14 @@ export function Header({ locale = DEFAULT_LOCALE, page, alternatePath }: HeaderP
         { href: withBase(localePath(locale, "/toolkits")), label: m.footer.toolkits },
         { href: home("#clientes"), label: t.nav.clients },
         { href: home("#ia"), label: t.nav.ai },
-        { href: home("#precos"), label: t.nav.pricing },
+        { href: pricingHref(locale), label: t.nav.pricing },
         { href: "https://developers.reportei.com/connect", label: t.nav.docs },
       ]}
       login={{ href: appUrl(locale, "/login"), label: t.login }}
       signup={{ href: appUrl(locale, "/signup"), label: t.signup }}
       menuLabels={{ open: t.openMenu, close: t.closeMenu }}
       languageLabel={m.language.label}
-      languageLinks={languageLinks(page, alternatePath)}
+      languageLinks={languageLinks(page, alternatePath, partial)}
     />
   )
 }
