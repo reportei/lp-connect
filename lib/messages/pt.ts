@@ -575,7 +575,7 @@ export const pt = {
         `Métricas normalizadas, publicação em redes sociais, gestão de anúncios e ${tools} ações prontas nas contas conectadas dos seus clientes.`,
       cards: {
         posts: "Publique no Instagram, Facebook, Threads, LinkedIn, Pinterest e YouTube Shorts.",
-        ads: "Crie, impulsione e gerencie anúncios no Meta Ads, no Google Ads e no TikTok Ads dos seus clientes.",
+        ads: "Crie campanhas e anúncios no Meta Ads, no Google Ads e no TikTok Ads dos seus clientes. No Meta Ads, também impulsione posts e gerencie o que está no ar.",
         metrics: (n: number) => `Números, gráficos e tabelas de ${n} plataformas no mesmo formato.`,
         toolkits: (tools: number, toolkits: number) =>
           `Execute ${num(tools)} ações em ${num(toolkits)} apps como WhatsApp, Slack, Notion, Jira e Mercado Livre pela mesma API.`,

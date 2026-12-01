@@ -569,7 +569,7 @@ export const fr: Messages = {
         `Métriques normalisées, publication sur les réseaux sociaux, gestion des annonces et ${tools} actions prêtes à l'emploi dans les comptes connectés de vos clients.`,
       cards: {
         posts: "Publiez sur Instagram, Facebook, Threads, LinkedIn, Pinterest et YouTube Shorts.",
-        ads: "Créez, boostez et gérez les publicités Meta Ads, Google Ads et TikTok Ads de vos clients.",
+        ads: "Créez des campagnes et des publicités Meta Ads, Google Ads et TikTok Ads pour vos clients. Sur Meta Ads, boostez aussi des posts et gérez ce qui est en ligne.",
         metrics: (n) => `Chiffres, graphiques et tableaux de ${n} plateformes au même format.`,
         toolkits: (tools, toolkits) =>
           `Exécutez ${num(tools)} actions dans ${num(toolkits)} apps comme WhatsApp, Slack, Notion, Jira et Mercado Livre via la même API.`,
