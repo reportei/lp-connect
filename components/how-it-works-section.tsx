@@ -9,7 +9,6 @@ export function HowItWorksSection({ locale }: { locale: Locale }) {
     <section id="how-it-works" className="lp-section bg-muted/40">
       <div className="lp-container">
         <h2 className="lp-title">{t.title}</h2>
-        <p className="lp-copy mt-5">{t.copy}</p>
 
         <ol className="mt-12 grid gap-9 md:grid-cols-3 md:gap-10">
           {t.steps.map((step, i) => (

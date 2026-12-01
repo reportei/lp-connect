@@ -67,10 +67,10 @@ export const fr: Messages = {
   hero: {
     title: (total) => `Connectez votre SaaS ou agent IA à ${num(total)} plateformes avec 1 API.`,
     copy: (n, toolkits, tools) =>
-      `Des métriques normalisées de ${n} plateformes marketing et ${num(tools)} actions dans ${num(toolkits)} apps de vos clients, sans attendre des mois de validation chez Meta et Google.`,
+      `Les métriques de ${n} plateformes marketing et ${num(tools)} actions dans ${num(toolkits)} apps, sans attendre des mois de validation chez Meta et Google.`,
     signup: "Commencer l'essai gratuit",
     demo: "Réserver une démo",
-    trial: "15 jours gratuits, sans carte bancaire et sans limite de clients ni de connexions.",
+    trial: "15 jours gratuits. Sans carte bancaire.",
     buildWith: "Implémentez avec",
     seePrompt: "Voir le prompt",
   },
@@ -102,8 +102,8 @@ export const fr: Messages = {
   },
   whatIs: {
     title: "Qu'est-ce que Reportei Connect ?",
-    copy: (n, toolkits, tools) =>
-      `Une seule API pour que votre SaaS ou agent IA lise les métriques de ${n} plateformes marketing, publie, gère des annonces et exécute ${num(tools)} actions dans ${num(toolkits)} autres apps de vos clients.`,
+    copy: () =>
+      `Une seule API pour que votre SaaS ou agent IA lise des métriques, publie, diffuse des annonces et exécute des actions dans les apps de vos clients.`,
     about:
       "Créé par Reportei, fort de plus de 10 ans d'expérience dans le reporting marketing et de plus de 10 000 clients actifs.",
   },
@@ -197,19 +197,18 @@ export const fr: Messages = {
   },
   howItWorks: {
     title: "Comment ça marche en pratique",
-    copy: "Des comptes de vos clients aux fonctionnalités de votre système.",
     steps: [
       {
         title: "Connectez les comptes",
-        body: (n) => `Choisissez parmi ${num(n)} intégrations et générez un lien pour que votre client autorise ses comptes en quelques secondes.`,
+        body: (n) => `Choisissez parmi ${num(n)} intégrations et envoyez un lien pour que votre client autorise ses comptes.`,
       },
       {
-        title: "Appelez l'API (ou laissez votre agent le faire)",
-        body: () => "Lisez des métriques normalisées, publiez des posts, gérez des annonces ou exécutez des actions sur les comptes connectés.",
+        title: "Appelez l'API ou utilisez votre agent",
+        body: () => "Lisez des métriques, publiez des posts, gérez des annonces ou exécutez des actions.",
       },
       {
         title: "Mettez en ligne en quelques jours",
-        body: () => "Livrez des tableaux de bord, des automatisations ou des agents IA dans votre produit sans passer des mois à maintenir des intégrations.",
+        body: () => "Livrez des tableaux de bord, des automatisations ou des agents IA sans maintenir d'intégrations.",
       },
     ],
   },
@@ -316,7 +315,7 @@ export const fr: Messages = {
   pricing: {
     eyebrow: "Offres et tarifs",
     title: "Grandissez avec vos clients. Connect suit le rythme.",
-    copy: `À partir de ${price.base} par mois avec ${price.included} connexions incluses et ${price.extra} par mois par connexion supplémentaire. Sans facturation à l'appel d'API et sans frais de mise en place.`,
+    copy: `À partir de ${price.base} par mois avec ${price.included} connexions incluses et ${price.extra} par mois par connexion supplémentaire. Sans frais de mise en place.`,
     fullTable: "Voir la grille tarifaire complète",
     connectionLine: "1 connexion = 1 compte connecté (par exemple, un profil Instagram).",
     howWeBill: "Comment nous facturons",
@@ -342,7 +341,7 @@ export const fr: Messages = {
         q: () => "Dois-je créer et faire valider une app sur chaque plateforme ?",
         a: (n) => [
           [
-            `Pas pour les ${n} intégrations natives : vous utilisez les apps approuvées de Connect. Pour les toolkits avec OAuth, vous enregistrez l'app de votre produit une fois et Connect gère l'autorisation et les tokens.`,
+            `Pas pour les ${n} intégrations natives : vous utilisez les apps approuvées de Connect. Les toolkits OAuth demandent l'app de votre produit, enregistrée une fois.`,
           ],
         ],
       },
@@ -373,14 +372,14 @@ export const fr: Messages = {
       {
         q: () => "Toutes les intégrations sont-elles incluses dans l'offre ?",
         a: () => [
-          ["Oui, elles sont toutes dans la même offre. Les intégrations natives ont le même prix par connexion, et aujourd'hui les connexions de toolkit ne sont pas comptées."],
+          ["Oui. Aujourd'hui, seules les connexions aux intégrations natives sont comptées, toutes au même prix."],
         ],
       },
       {
         q: () => "Comment le montant facturé est-il calculé ?",
         a: () => [
           [
-            `L'offre coûte ${price.base} par mois avec ${price.included} connexions actives incluses et ${price.extra} par mois par connexion supplémentaire, sans facturation au volume d'appels. Les détails se trouvent dans `,
+            `L'offre coûte ${price.base} par mois avec ${price.included} connexions et ${price.extra} par mois par connexion supplémentaire. Les détails se trouvent dans `,
             { link: "billing", text: "Comment nous facturons" },
             ".",
           ],
@@ -424,9 +423,9 @@ export const fr: Messages = {
       eyebrow: "Toolkits",
       title: (n) => `Au-delà des données : ${num(n)} apps que votre produit pilote`,
       flows: [
-        "Un agent média lit le ROAS dans Meta Ads et envoie une alerte sur Slack ou WhatsApp.",
+        "Un agent média lit le ROAS dans Meta Ads et alerte sur Slack ou WhatsApp.",
         "Un SaaS de vente met à jour les opportunités dans Capsule et ouvre des tâches dans Jira ou Asana.",
-        "Un agent e-commerce croise les commandes Mercado Livre et les ventes Shopify avec les campagnes publicitaires.",
+        "Un agent e-commerce croise les commandes Mercado Livre et les ventes Shopify avec les annonces.",
       ],
       cta: (n) => `Voir les ${num(n)} toolkits`,
     },
@@ -563,14 +562,12 @@ export const fr: Messages = {
     home: {
       eyebrow: "Fonctionnalités",
       title: "Lisez des données, publiez, gérez des annonces et exécutez des actions via la même API",
-      copy: (tools) =>
-        `Métriques normalisées, publication sur les réseaux sociaux, gestion des annonces et ${tools} actions prêtes à l'emploi dans les comptes connectés de vos clients.`,
       cards: {
         posts: "Publiez sur Instagram, Facebook, Threads, LinkedIn, Pinterest et YouTube Shorts.",
-        ads: "Créez des campagnes et des publicités Meta Ads, Google Ads et TikTok Ads pour vos clients. Sur Meta Ads, boostez aussi des posts et gérez ce qui est en ligne.",
+        ads: "Créez des publicités sur Meta Ads, Google Ads et TikTok Ads. Sur Meta Ads, boostez des posts et gérez les campagnes.",
         metrics: (n) => `Chiffres, graphiques et tableaux de ${n} plateformes au même format.`,
         toolkits: (tools, toolkits) =>
-          `Exécutez ${num(tools)} actions dans ${num(toolkits)} apps comme WhatsApp, Slack, Notion, Jira et Mercado Livre via la même API.`,
+          `${num(tools)} actions dans ${num(toolkits)} apps, comme WhatsApp, Slack, Notion et Jira.`,
       },
       seeAll: (area) => `Tout ${area}`,
       toolkitsCta: () => "Voir tous les Toolkits",

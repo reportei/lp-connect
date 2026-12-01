@@ -171,8 +171,7 @@ export function FeaturesHomeSection({ locale }: { locale: Locale }) {
       <div className="lp-container">
         <div className="mb-10 max-w-3xl">
           <p className="lp-eyebrow mb-3">{t.eyebrow}</p>
-          <h2 className="lp-title mb-5">{t.title}</h2>
-          <p className="text-lg leading-relaxed text-muted-foreground">{t.copy(formatNumber(locale, HOME_TOOL_COUNT))}</p>
+          <h2 className="lp-title">{t.title}</h2>
         </div>
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {HOME_AREAS.map((area) => (
