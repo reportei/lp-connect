@@ -147,7 +147,7 @@ export const UNIFIED_APIS_GUIDE: Article = {
               `**${usd(10)}/mo**`,
               `**${usd(50)}/mo**`,
               `**${usd(100)}/mo**`,
-              "Same price for every integration, no charge per API call",
+              "Same price for every native integration, no charge per API call. Toolkit connections are not counted today",
             ],
             [
               "**Zernio**",

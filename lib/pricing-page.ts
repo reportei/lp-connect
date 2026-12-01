@@ -1,6 +1,8 @@
 // Text of the price page, /precos and /en/pricing. Every value is built from lib/pricing.ts and lib/catalog.ts:
 // nothing here is a literal price. The billing rules repeat what the app's own price page says
 // (resources/js/i18n/*/pricing.js in connect-app); check it before changing a sentence.
+// Toolkit connections are not billed while `bill_toolkits` is off in connect-app's config/billing.php. The text says
+// so ("hoje" / "today"). When that switch turns on, the app's price copy changes and these sentences change with it.
 
 import { CATALOG_COUNT, NATIVE_COUNT, TOOLKIT_COUNT } from "@/lib/catalog"
 import { formatNumber } from "@/lib/i18n"
@@ -29,7 +31,7 @@ export function pricingPageText(locale: PricingLocale) {
       breadcrumb: "Preços",
       eyebrow: "Planos e preços",
       h1: `Conecte ${total} plataformas ao seu produto a partir de ${brl(locale, BRL.base)}/mês`,
-      answer: `O Reportei Connect custa ${brl(locale, BRL.base)} por mês com ${BRL.included} conexões incluídas e ${brl(locale, BRL.extra)} por mês por conexão adicional, sem cobrança por chamada de API. As ${total} plataformas (${NATIVE_COUNT} integrações nativas de métricas e ${toolkits} toolkits de ação) estão no mesmo plano, com o mesmo preço por conexão. O teste é de ${TRIAL_DAYS} dias, sem cartão de crédito.`,
+      answer: `O Reportei Connect custa ${brl(locale, BRL.base)} por mês com ${BRL.included} conexões incluídas e ${brl(locale, BRL.extra)} por mês por conexão adicional, sem cobrança por chamada de API. As ${NATIVE_COUNT} integrações nativas de métricas têm o mesmo preço por conexão. Os ${toolkits} toolkits de ação estão incluídos no plano, e hoje as conexões de toolkit não entram na contagem. O teste é de ${TRIAL_DAYS} dias, sem cartão de crédito.`,
       signup: "Começar teste grátis",
       simulate: "Simular meu valor",
       tableTitle: "Quanto custa de 10 a 200 conexões",
@@ -44,7 +46,7 @@ export function pricingPageText(locale: PricingLocale) {
       calculatorCopy: "A calculadora usa os mesmos valores da tabela acima.",
       connectionTitle: "O que conta como 1 conexão",
       connectionLines: [
-        "1 conexão é 1 conta conectada de 1 cliente seu, como um perfil do Instagram ou uma conta do Meta Ads.",
+        "1 conexão é 1 conta de 1 cliente seu conectada a uma integração nativa, como um perfil do Instagram ou uma conta do Meta Ads.",
         "Um cliente com Instagram, Facebook e Meta Ads soma 3 conexões.",
         "A quantidade do mês é a média diária das conexões ativas, arredondada para cima.",
       ],
@@ -65,7 +67,7 @@ export function pricingPageText(locale: PricingLocale) {
         },
         {
           q: "Todas as integrações têm o mesmo preço?",
-          a: `Sim. As ${total} plataformas estão no mesmo plano, com o mesmo preço por conexão.`,
+          a: `As ${NATIVE_COUNT} integrações nativas têm o mesmo preço por conexão. Os ${toolkits} toolkits estão incluídos no plano, e hoje as conexões de toolkit não entram na contagem cobrada.`,
         },
         {
           q: "Posso testar antes de pagar?",
@@ -87,7 +89,7 @@ export function pricingPageText(locale: PricingLocale) {
     breadcrumb: "Pricing",
     eyebrow: "Plans and pricing",
     h1: `Connect ${total} platforms to your product starting at ${usd(locale, USD.base)}/month`,
-    answer: `Reportei Connect costs ${usd(locale, USD.base)} per month with ${USD.included} connections included and ${usd(locale, USD.extra)} per month for each additional connection, with no charge per API call. All ${total} platforms (${NATIVE_COUNT} native metrics integrations and ${toolkits} action toolkits) are in the same plan, at the same price per connection. The free trial lasts ${TRIAL_DAYS} days and needs no credit card.`,
+    answer: `Reportei Connect costs ${usd(locale, USD.base)} per month with ${USD.included} connections included and ${usd(locale, USD.extra)} per month for each additional connection, with no charge per API call. The ${NATIVE_COUNT} native metrics integrations all cost the same per connection. The ${toolkits} action toolkits are included in the plan, and toolkit connections are not counted today. The free trial lasts ${TRIAL_DAYS} days and needs no credit card.`,
     signup: "Start free trial",
     simulate: "Estimate my price",
     tableTitle: "What 10 to 200 connections cost",
@@ -102,7 +104,7 @@ export function pricingPageText(locale: PricingLocale) {
     calculatorCopy: "The calculator uses the same prices as the table above.",
     connectionTitle: "What counts as 1 connection",
     connectionLines: [
-      "1 connection is 1 connected account of 1 of your customers, such as an Instagram profile or a Meta Ads account.",
+      "1 connection is 1 account of 1 of your customers connected to a native integration, such as an Instagram profile or a Meta Ads account.",
       "A customer with Instagram, Facebook, and Meta Ads adds up to 3 connections.",
       "The month's quantity is the daily average of active connections, rounded up.",
     ],
@@ -123,7 +125,7 @@ export function pricingPageText(locale: PricingLocale) {
       },
       {
         q: "Do all integrations cost the same?",
-        a: `Yes. All ${total} platforms are in the same plan, at the same price per connection.`,
+        a: `The ${NATIVE_COUNT} native integrations all cost the same per connection. The ${toolkits} toolkits are included in the plan, and toolkit connections are not counted toward the bill today.`,
       },
       {
         q: "Is there a free trial?",
