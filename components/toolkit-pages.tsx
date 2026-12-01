@@ -223,8 +223,7 @@ export function ToolkitsHomeSection({ locale }: { locale: Locale }) {
       <div className="lp-container">
         <div className="mb-10 max-w-3xl">
           <p className="lp-eyebrow mb-3">{t.eyebrow}</p>
-          <h2 className="lp-title mb-5">{t.title(TOOLKIT_COUNT)}</h2>
-          <p className="text-lg leading-relaxed text-muted-foreground">{t.copy(formatNumber(locale, HOME_TOOL_COUNT))}</p>
+          <h2 className="lp-title">{t.title(TOOLKIT_COUNT)}</h2>
         </div>
         {/* Flows rather than logos: the catalog right above this section already shows the apps. */}
         <ol className="grid gap-4 md:grid-cols-3">

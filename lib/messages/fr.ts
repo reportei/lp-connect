@@ -342,7 +342,7 @@ export const fr: Messages = {
         q: () => "Dois-je créer et faire valider une app sur chaque plateforme ?",
         a: (n) => [
           [
-            `Pour les ${n} intégrations natives (Meta, Google, Instagram, HubSpot et d'autres), non : vous utilisez les apps approuvées de Connect. Pour les toolkits avec OAuth, vous enregistrez les identifiants de votre app une seule fois et Connect gère le flux d'autorisation, conserve les tokens chiffrés et les renouvelle quand le fournisseur le permet.`,
+            `Pas pour les ${n} intégrations natives : vous utilisez les apps approuvées de Connect. Pour les toolkits avec OAuth, vous enregistrez l'app de votre produit une fois et Connect gère l'autorisation et les tokens.`,
           ],
         ],
       },
@@ -373,7 +373,7 @@ export const fr: Messages = {
       {
         q: () => "Toutes les intégrations sont-elles incluses dans l'offre ?",
         a: () => [
-          ["Oui. Elles sont toutes dans la même offre, au même prix par connexion."],
+          ["Oui, elles sont toutes dans la même offre. Les intégrations natives ont le même prix par connexion, et aujourd'hui les connexions de toolkit ne sont pas comptées."],
         ],
       },
       {
@@ -423,8 +423,6 @@ export const fr: Messages = {
     home: {
       eyebrow: "Toolkits",
       title: (n) => `Au-delà des données : ${num(n)} apps que votre produit pilote`,
-      copy: (tools) =>
-        `${tools} tools que votre produit et vos agents IA exécutent sur le compte de votre client, via la même API.`,
       flows: [
         "Un agent média lit le ROAS dans Meta Ads et envoie une alerte sur Slack ou WhatsApp.",
         "Un SaaS de vente met à jour les opportunités dans Capsule et ouvre des tâches dans Jira ou Asana.",
