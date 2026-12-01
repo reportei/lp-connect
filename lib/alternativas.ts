@@ -39,7 +39,7 @@ const CONNECT = {
 // Current product scope for the comparisons rechecked on 11/11/2026.
 // Keep the older comparisons unchanged until their own review.
 const CONNECT_CURRENT = {
-  focus: `Métricas de ${NATIVE_COUNT} plataformas de marketing, CRM e e-commerce; publicação de posts; gestão de Meta Ads; e ações em ${TOOLKIT_COUNT} apps por toolkits.`,
+  focus: `Métricas de ${NATIVE_COUNT} plataformas de marketing, CRM e e-commerce; publicação de posts; gestão de Meta Ads; e ações em ${TOOLKIT_COUNT.toLocaleString("pt-BR")} apps por toolkits.`,
   postsAndAds: "Posts em Instagram, Facebook, Threads, LinkedIn e Pinterest, além de Shorts no YouTube. Criação e gestão de campanhas, conjuntos e anúncios no Meta Ads. Os formatos variam por rede.",
   data: "Metrics entrega as métricas suportadas em uma estrutura comum. Toolkits usam parâmetros próprios por operação e, em caso de sucesso, retornam o status e o corpo da resposta do app.",
   auth: "Integrações que usam o app Reportei dispensam um app próprio. Toolkits OAuth exigem o app do seu produto; outros modos usam as credenciais previstas no catálogo.",
@@ -63,7 +63,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
       "Compare Reportei Connect e Zernio para integrar métricas, publicações e ações ao seu SaaS. Veja os recursos, a autenticação e a cobrança de cada API.",
     h1: "Alternativa à Zernio para conectar marketing, CRM e e-commerce ao seu produto",
     intro:
-      `A Zernio reúne publicação, mensagens, anúncios e análise de redes sociais em uma API. O Reportei Connect combina métricas de ${NATIVE_COUNT} plataformas de marketing, CRM e e-commerce com publicação de posts, gestão de Meta Ads e toolkits para executar ações em ${TOOLKIT_COUNT} apps dos seus clientes.`,
+      `A Zernio reúne publicação, mensagens, anúncios e análise de redes sociais em uma API. O Reportei Connect combina métricas de ${NATIVE_COUNT} plataformas de marketing, CRM e e-commerce com publicação de posts, gestão de Meta Ads e toolkits para executar ações em ${TOOLKIT_COUNT.toLocaleString("pt-BR")} apps dos seus clientes.`,
     rows: [
       {
         label: "Escopo",
@@ -145,7 +145,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
       "Compare Reportei Connect e Composio para seu SaaS ou agente de IA. Entenda métricas, toolkits, autenticação e cobrança para escolher a integração.",
     h1: "Alternativa à Composio para integrar dados de marketing e ações ao seu produto",
     intro:
-      `A Composio oferece ferramentas e autenticação para agentes e aplicações acessarem contas dos usuários em diversos apps. O Reportei Connect reúne métricas de ${NATIVE_COUNT} plataformas de marketing, CRM e e-commerce e também permite publicar posts, gerenciar Meta Ads e executar ações em ${TOOLKIT_COUNT} apps por toolkits.`,
+      `A Composio oferece ferramentas e autenticação para agentes e aplicações acessarem contas dos usuários em diversos apps. O Reportei Connect reúne métricas de ${NATIVE_COUNT} plataformas de marketing, CRM e e-commerce e também permite publicar posts, gerenciar Meta Ads e executar ações em ${TOOLKIT_COUNT.toLocaleString("pt-BR")} apps por toolkits.`,
     rows: [
       {
         label: "Escopo",

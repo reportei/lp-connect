@@ -2,14 +2,19 @@
 
 import { fill } from "@/lib/fill"
 import type { Messages } from "@/lib/messages"
-import { Plug, Search } from "lucide-react"
+import { ArrowRight, Plug, Search } from "lucide-react"
 import { useMemo, useState } from "react"
 import { INTEGRATION_CATEGORIES, type CatalogEntry, type IntegrationCategory } from "@/lib/integrations"
+
+// Cards shown before "see all": a dozen on a phone, four rows of five from the tablet up.
+// The whole catalog lives on the integrations page, so the home never grows with it.
+const MOBILE_LIMIT = 12
+const DESKTOP_LIMIT = 20
 
 function normalize(text: string) {
   return text
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
 }
 
@@ -55,6 +60,9 @@ type NetworksSectionProps = {
 export function NetworksSection({ t, categories, entries, total, integrationsHref }: NetworksSectionProps) {
   const [query, setQuery] = useState("")
   const [category, setCategory] = useState<IntegrationCategory | null>(null)
+  const [expanded, setExpanded] = useState(false)
+
+  const filtering = Boolean(category || query.trim())
 
   const filtered = useMemo(() => {
     const q = normalize(query.trim())
@@ -65,46 +73,63 @@ export function NetworksSection({ t, categories, entries, total, integrationsHre
     )
   }, [query, category, entries])
 
+  const visible = expanded ? filtered : filtered.slice(0, DESKTOP_LIMIT)
+  const hiddenOnPhone = !expanded && filtered.length > MOBILE_LIMIT
+  const hiddenOnDesktop = !expanded && filtered.length > DESKTOP_LIMIT
+
   const chip = (selected: boolean) =>
-    `rounded-md border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+    `shrink-0 whitespace-nowrap rounded-md border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
       selected ? "border-primary bg-primary text-white" : "border-border bg-white text-muted-foreground hover:bg-muted"
     }`
+
+  function pick(next: IntegrationCategory | null) {
+    setCategory(next)
+    setExpanded(false)
+  }
 
   return (
     <section id="networks" aria-labelledby="integrations-title" className="lp-section">
       <div className="lp-container">
-        <div className="mb-10 max-w-3xl">
+        <div className="mb-8 max-w-3xl">
           <h2 id="integrations-title" className="lp-title mb-5">
             {fill(t.title, { n: total })}
           </h2>
           <p className="text-lg leading-relaxed text-muted-foreground">{t.copy}</p>
         </div>
 
-        <label htmlFor="integration-search" className="mb-2 block text-sm font-medium">
+        <label htmlFor="integration-search" className="sr-only">
           {t.searchLabel}
         </label>
-        <div className="relative mb-5">
+        <div className="relative mb-4">
           <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
           <input
             id="integration-search"
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              setExpanded(false)
+            }}
             placeholder={t.searchPlaceholder}
             className="w-full rounded-md border border-input bg-white py-3 pl-12 pr-4 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           />
         </div>
 
-        <div role="group" aria-label={t.filterLabel} className="mb-5 flex flex-wrap gap-2">
-          <button type="button" aria-pressed={!category} onClick={() => setCategory(null)} className={chip(!category)}>
-            {fill(t.all, { n: entries.length })}
+        {/* One swipeable row on a phone, where ten wrapped chips would take a screen of their own. */}
+        <div
+          role="group"
+          aria-label={t.filterLabel}
+          className="-mx-5 mb-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+        >
+          <button type="button" aria-pressed={!category} onClick={() => pick(null)} className={chip(!category)}>
+            {fill(t.all, { n: total })}
           </button>
           {INTEGRATION_CATEGORIES.map((c) => (
             <button
               key={c}
               type="button"
               aria-pressed={category === c}
-              onClick={() => setCategory(category === c ? null : c)}
+              onClick={() => pick(category === c ? null : c)}
               className={chip(category === c)}
             >
               {categories[c]}
@@ -112,27 +137,36 @@ export function NetworksSection({ t, categories, entries, total, integrationsHre
           ))}
         </div>
 
-        <p className="mb-4 text-sm text-muted-foreground" aria-live="polite">
-          {filtered.length === 1 ? t.found.one : fill(t.found.other, { n: filtered.length })}
+        <p className={`text-sm text-muted-foreground ${filtering ? "mb-4" : "sr-only"}`} aria-live="polite">
+          {filtering && (filtered.length === 1 ? t.found.one : fill(t.found.other, { n: filtered.length }))}
         </p>
 
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {filtered.map((item) => (
-            <li key={`${item.toolkit ? "toolkit" : "native"}-${item.name}`}>
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5">
+          {visible.map((item, i) => (
+            <li
+              key={`${item.toolkit ? "toolkit" : "native"}-${item.name}`}
+              className={!expanded && i >= MOBILE_LIMIT ? "max-sm:hidden" : undefined}
+            >
               <IntegrationCard item={item} badge={t.toolkitBadge} hint={t.toolkitHint} />
             </li>
           ))}
         </ul>
 
-        <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
-          {t.note}{" "}
-          <a href="#precos" className="text-primary underline underline-offset-4">
-            {t.seePlan}
-          </a>{" "}
-          <a href={integrationsHref} className="text-primary underline underline-offset-4">
-            {t.details}
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <a href={integrationsHref} className="lp-button max-sm:w-full">
+            {fill(t.seeAll, { n: total })}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
-        </p>
+          {filtering && hiddenOnPhone && (
+            <button
+              type="button"
+              onClick={() => setExpanded(true)}
+              className={`lp-link text-sm ${hiddenOnDesktop ? "" : "sm:hidden"}`}
+            >
+              {fill(t.showAll, { n: filtered.length })}
+            </button>
+          )}
+        </div>
       </div>
     </section>
   )

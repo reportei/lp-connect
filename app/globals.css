@@ -76,7 +76,8 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-dm-sans), Arial, sans-serif;
+  --font-sans: var(--font-inter), Arial, sans-serif;
+  --font-heading: var(--font-quicksand), var(--font-inter), Arial, sans-serif;
   --font-mono: var(--font-geist-mono);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -122,6 +123,13 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  /* Headings in Quicksand, as on reportei.com. Spelled out because @theme inline does not emit --font-heading. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-quicksand), var(--font-inter), Arial, sans-serif;
   }
   /* Tailwind v4 resets buttons to the default cursor; every button here is clickable. */
   button:not(:disabled),
@@ -171,9 +179,9 @@
 }
 
 .lp-title {
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   font-size: clamp(2rem, 3.5vw, 3rem);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.12;
   text-wrap: balance;
 }
@@ -227,10 +235,10 @@
 }
 
 .lp-hero-title {
-  max-width: 10.7ch;
-  letter-spacing: -0.055em;
+  max-width: 13ch;
+  letter-spacing: -0.03em;
   font-size: clamp(2.2rem, 5.2vw + 1rem, 4.6rem);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.04;
 }
 

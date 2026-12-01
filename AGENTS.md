@@ -12,6 +12,7 @@ Landing page do Reportei Connect, com página de documentação e formulário de
 - O `next.config.mjs` usa `basePath: '/connect'`. Links e imagens comuns (`<a>`, `<img>`) passam por `withBase()` de `lib/base-path.ts`, porque o Next só prefixa os próprios assets e o `next/link`.
 - `worker/index.js` roda antes dos assets: redireciona `lp.connect.reportei.com` para `reportei.com/connect`, força https e tira o prefixo `/connect` antes de ler os arquivos de `out/`.
 - As rotas `reportei.com/connect*` e `reportei.com/connect/*` apontam para o Worker `lp-connect`. A primeira tem curinga de propósito: o padrão exato `reportei.com/connect` não casa com `/connect?utm_source=...` e mandava essas visitas para o WordPress, que dava 404. O curinga também pega caminhos como `/connections`, que o Worker devolve intactos para a origem. Foram criadas uma vez na zona `reportei.com` e **não** ficam no `wrangler.toml`, para o token do deploy não precisar de acesso à zona. O domínio `lp.connect.reportei.com` continua ligado ao Worker.
+- **Cache:** a zona `reportei.com` usa o APO do Cloudflare para o WordPress, que guarda por até 30 dias qualquer HTML da zona, ignora `Cache-Control` e só é limpo pelo plugin do WordPress. Sem tratamento, o visitante continuava vendo o HTML anterior depois de um deploy (o hard reload passava porque manda `no-cache`). Por isso o Worker responde todo HTML com `cf-edge-cache: no-cache`, a saída documentada do APO, e marca `/_next/static/*` como `immutable`. Para conferir em produção: `curl -sI https://reportei.com/connect` deve trazer `cf-apo-via: origin,no-cache` e nunca `tcache`.
 - No WordPress, o Yoast tem um redirect antigo de `/connect` para `lp.connect`. A rota do Worker passa na frente dele e ele nunca é alcançado. Não precisa remover.
 - A tabela de preços é um iframe de `app.connect.reportei.com/prices/embed`. O app só deixa ser emoldurado pelas origens em `EMBED_FRAME_ANCESTORS` (repo `connect-app`, `config/embed.php`). Se a origem da LP não estiver lá, a seção mostra um link para `/prices`.
 
@@ -28,14 +29,22 @@ A home, a página de integrações e as páginas de toolkits existem em portugu�
 - **Seletor de idioma:** `components/language-switcher.tsx`, na navbar e no rodapé. Leva para a mesma página no outro idioma quando ela é traduzida, e para a home do idioma nas demais.
 - **Página nova traduzida:** acrescentar a entrada em `TRANSLATED_PAGES`, os textos nos quatro arquivos e um arquivo de rota em cada route group.
 
+## Texto, fonte e preços
+
+- **A LP vende, a central de ajuda explica.** Cada seção da home tem um título, uma ou duas frases e o CTA. Justificativa, exceção e regra de cobrança não entram: vão para a ajuda ou para a documentação.
+- **Fonte:** a mesma dupla do reportei.com, Quicksand nos títulos (`h1` a `h4`) e Inter no texto, carregadas em `components/root-document.tsx`.
+- **Preços:** nenhum valor é escrito neste repo. Plano, conexões incluídas e calculadora vêm do embed do app, que lê `config/billing.php` do `connect-app`. Preço novo se troca lá e aparece aqui sozinho.
+- **"Como cobramos":** o destino do link fica em `lib/links.ts` (`billingHelpUrl`). Enquanto o artigo da central de ajuda não existe, aponta para `/prices` do app.
+
 ## Catálogo e contagens
 
 O catálogo tem dois tipos de integração: as **nativas** (`INTEGRATIONS` em `lib/integrations.ts`), que trazem métricas, e os **toolkits** (`TOOLKITS` em `lib/toolkits`), que executam ações nos apps do cliente e não trazem métricas.
 
-- `lib/catalog.ts` junta as duas listas: `NATIVE_COUNT`, `TOOLKIT_COUNT`, `CATALOG_COUNT` (a soma) e `catalogEntries(locale)`, que alimenta o catálogo da home (`NetworksSection`) e o de `/integracoes`, com a etiqueta "Toolkit". Só no servidor, porque `lib/toolkits` lê arquivos.
-- **Qual contagem usar:** frase sobre métricas ("métricas de N plataformas", FAQ, JSON-LD, páginas de plataforma, comparativos) usa `NATIVE_COUNT`. Frase sobre integrações em geral (título do topo, catálogo, `/integracoes`) usa `CATALOG_COUNT`. Nunca escrever o número fixo no texto.
+- `lib/catalog.ts` tem as contagens oficiais: `NATIVE_COUNT` (as nativas de `INTEGRATIONS`), `TOOLKIT_COUNT` (o total de toolkits no ar no Connect, escrito à mão, hoje 1.100) e `CATALOG_COUNT` (a soma, hoje 1.159). `catalogEntries(locale)` alimenta o catálogo da home (`NetworksSection`) e o de `/integracoes`, com a etiqueta "Toolkit", e lista só os toolkits sincronizados em `lib/toolkits`. Só no servidor, porque `lib/toolkits` lê arquivos.
+- **Qual contagem usar:** frase sobre métricas ("métricas de N plataformas", FAQ, JSON-LD, páginas de plataforma, comparativos) usa `NATIVE_COUNT`. Frase sobre integrações em geral (título do topo, catálogo, `/integracoes`) usa `CATALOG_COUNT`, e "mais N apps" usa `TOOLKIT_COUNT`. Nunca escrever o número fixo no texto, e formatar com `num()` ou `formatNumber()` para o separador de milhar de cada idioma. Só as páginas geradas por toolkit (`/toolkits` e filhas) contam `TOOLKITS.length`, porque listam exatamente os sincronizados.
+- **Home enxuta:** a seção de integrações da home mostra 12 cards no celular e 20 a partir do tablet (`MOBILE_LIMIT` e `DESKTOP_LIMIT` em `components/networks-section.tsx`) e manda o resto para `/integracoes`. Não voltar a listar o catálogo inteiro na home.
 - Nativa nova: entrada em `INTEGRATIONS` e logo em `public/images/integrations/{logo}.svg`. Toolkit novo: só o sync descrito abaixo. A categoria de cada toolkit no filtro vem de `TOOLKIT_GROUPS` em `lib/catalog.ts`.
-- As imagens de compartilhamento `public/og.png` (pt) e `public/og-{en,es,fr}.png` têm o número escrito nelas. Ao mudar o catálogo, as quatro precisam de versão nova e o `v` delas em `ogImageBase` (`lib/seo.ts`) sobe, senão o X segue mostrando a antiga.
+- As imagens de compartilhamento `public/og.png` (pt) e `public/og-{en,es,fr}.png` têm o número escrito nelas, em Quicksand. Ao mudar o catálogo, as quatro precisam de versão nova e o `v` delas em `ogImageBase` (`lib/seo.ts`) sobe, senão o X segue mostrando a antiga.
 
 ## Toolkits (pSEO)
 

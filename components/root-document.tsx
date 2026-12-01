@@ -1,7 +1,7 @@
 import { withBase } from "@/lib/base-path"
 import type React from "react"
 import type { Metadata } from "next"
-import { DM_Sans } from "next/font/google"
+import { Inter, Quicksand } from "next/font/google"
 import { Suspense } from "react"
 import "@/app/globals.css"
 import { GoogleTagManager, GoogleTagManagerNoScript, SignupCampaignParams } from "@/components/tracking"
@@ -10,7 +10,9 @@ import { getMessages } from "@/lib/messages"
 import { CATALOG_COUNT, NATIVE_COUNT, TOOLKIT_COUNT } from "@/lib/catalog"
 import { SITE_NAME, ogImageBase } from "@/lib/seo"
 
-const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" })
+// The pair reportei.com uses: Quicksand on headings, Inter on text.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" })
+const quicksand = Quicksand({ subsets: ["latin"], variable: "--font-quicksand", display: "swap" })
 
 // Each language is its own root layout (a route group per locale), which is what lets <html lang> differ.
 // Pages set their own canonical through pageMetadata; the layout only holds what every page shares.
@@ -39,7 +41,7 @@ export function rootMetadata(locale: Locale): Metadata {
 export function RootDocument({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   return (
     <html lang={LOCALE_INFO[locale].hreflang}>
-      <body className={`${dmSans.variable} font-sans`}>
+      <body className={`${inter.variable} ${quicksand.variable} font-sans`}>
         <GoogleTagManagerNoScript />
         <Suspense fallback={null}>{children}</Suspense>
         <GoogleTagManager />

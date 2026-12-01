@@ -18,11 +18,14 @@ export function ProblemsSection({ locale }: { locale: Locale }) {
           {t.items.map(({ problem, solution }, i) => {
             const Icon = ICONS[i]
             return (
-            <li key={problem} className="bg-white p-7">
-              <Icon className="h-6 w-6 text-primary" aria-hidden="true" />
-              <h3 className="mt-5 text-lg font-semibold tracking-tight">{problem}</h3>
-              <p className="mt-2 leading-relaxed text-muted-foreground">{solution}</p>
-            </li>
+              <li key={problem} className="bg-white p-5 md:p-7">
+                {/* Icon beside the title on a phone, above it from the tablet up. */}
+                <div className="flex items-center gap-3 md:block">
+                  <Icon className="h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
+                  <h3 className="text-lg font-semibold tracking-tight md:mt-5">{problem}</h3>
+                </div>
+                <p className="mt-2 leading-relaxed text-muted-foreground">{solution}</p>
+              </li>
             )
           })}
         </ul>
