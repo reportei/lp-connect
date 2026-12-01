@@ -1,6 +1,14 @@
 import type { Messages, Rich } from "@/lib/messages/pt"
+import { PRICING, money } from "@/lib/pricing"
 
 const num = (value: number) => value.toLocaleString("en-US")
+
+// The plan's price in this language's currency, from the single source in lib/pricing.ts.
+const price = {
+  base: money("USD", PRICING.USD.base),
+  extra: money("USD", PRICING.USD.extra),
+  included: PRICING.USD.included,
+}
 
 export const en: Messages = {
   meta: {
@@ -57,12 +65,12 @@ export const en: Messages = {
     terms: "Terms of service",
   },
   hero: {
-    title: (total) => `Integrate ${num(total)} platforms into your system with a single API.`,
-    copy: (n, toolkits) =>
-      `Metrics from ${n} marketing, CRM and e-commerce platforms and actions in ${num(toolkits)} more of your customers' apps.`,
+    title: (total) => `Connect your SaaS or AI agent to ${num(total)} platforms with 1 API.`,
+    copy: (n, toolkits, tools) =>
+      `Normalized metrics from ${n} marketing platforms and ${num(tools)} actions across ${num(toolkits)} of your customers' apps, with no Meta or Google app review to wait for.`,
     signup: "Start free trial",
     demo: "Book a demo",
-    trial: "15-day trial. No credit card required.",
+    trial: "15-day free trial. No credit card, and no limit on customers or connections.",
     buildWith: "Build it with",
     seePrompt: "See the prompt",
   },
@@ -93,7 +101,8 @@ export const en: Messages = {
   },
   whatIs: {
     title: "What is Reportei Connect?",
-    copy: (n) => `An API that brings your customers' metrics from ${n} platforms into your system.`,
+    copy: (n, toolkits, tools) =>
+      `A single API for your SaaS or AI agent to read metrics from ${n} marketing platforms, publish content, manage ads and execute ${num(tools)} actions across ${num(toolkits)} more of your customers' apps.`,
     about:
       "Built by Reportei, with more than 10 years of experience in marketing reports and over 10,000 active customers.",
   },
@@ -112,7 +121,7 @@ export const en: Messages = {
     metrics: {
       label: "Metrics",
       step: "Query",
-      title: "Request the metrics of a connected account",
+      title: "Fetch metrics from any connected account",
       body: "Choose the connection, the period and the metrics. The response comes in the same format for every integration.",
       inProduct: "In your product",
       account: "Your customer's Meta Ads · September",
@@ -191,15 +200,15 @@ export const en: Messages = {
     steps: [
       {
         title: "Connect the accounts",
-        body: (n) => `Choose among ${num(n)} integrations and ask your customer to authorize the accounts.`,
+        body: (n) => `Choose from ${num(n)} integrations and send a link for your customer to authorize their accounts in seconds.`,
       },
       {
-        title: "Query the API",
-        body: () => "Your system queries the metrics of the connected accounts.",
+        title: "Call the API (or let your agent call it)",
+        body: () => "Read normalized metrics, publish posts, manage ads or trigger actions on connected accounts.",
       },
       {
-        title: "Use it in your product",
-        body: () => "Build reports, dashboards and analyses for your customers.",
+        title: "Ship in days",
+        body: () => "Launch dashboards, automations or AI agents inside your product without spending months maintaining integrations.",
       },
     ],
   },
@@ -306,7 +315,8 @@ export const en: Messages = {
   pricing: {
     eyebrow: "Plans and pricing",
     title: "Grow with your customers. Connect keeps up.",
-    copy: "One plan with connections included and a fixed price per additional connection. No setup fee.",
+    copy: `Starting at ${price.base}/month with ${price.included} connections included and ${price.extra}/month per additional connection. No charge per API call and no setup fee.`,
+    fullTable: "See full pricing breakdown",
     connectionLine: "1 connection = 1 connected account (e.g. an Instagram profile).",
     howWeBill: "How we bill",
     embedTitle: "Reportei Connect plans and pricing",
@@ -329,8 +339,10 @@ export const en: Messages = {
       },
       {
         q: () => "Do I need to create and get an app approved on each platform?",
-        a: () => [
-          ["Not for native integrations: you use the apps maintained by Connect. OAuth toolkits require your product's own app."],
+        a: (n) => [
+          [
+            `Not for the ${n} native integrations (Meta, Google, Instagram, HubSpot and others), where you use Connect's approved apps. For OAuth toolkits, you register your app's credentials once and Connect runs the authorization flow, stores the tokens encrypted and renews them when the provider allows it.`,
+          ],
         ],
       },
       {
@@ -367,7 +379,7 @@ export const en: Messages = {
         q: () => "How is the bill calculated?",
         a: () => [
           [
-            "The plan includes a number of connections and each additional connection has a fixed price. The details are in ",
+            `The plan costs ${price.base}/month with ${price.included} active connections included and ${price.extra}/month per additional connection, with no charge per API call. Full details are in `,
             { link: "billing", text: "How we bill" },
             ".",
           ],
@@ -411,7 +423,12 @@ export const en: Messages = {
       eyebrow: "Toolkits",
       title: (n) => `Beyond data: ${num(n)} apps your product operates`,
       copy: (tools) =>
-        `Send WhatsApp messages, create Jira issues, book on Google Calendar. ${tools} tools your product and your AI agents run on your customer's account, through the same API.`,
+        `${tools} tools your product and your AI agents run on your customer's account, through the same API.`,
+      flows: [
+        "A marketing agent reads Meta Ads ROAS and sends an alert to Slack or WhatsApp.",
+        "A sales SaaS updates opportunities in Capsule and opens follow-up tasks in Jira or Asana.",
+        "An e-commerce agent pairs Mercado Livre orders and Shopify sales with ad campaign spend.",
+      ],
       cta: (n) => `See all ${num(n)} toolkits`,
     },
     hub: {
@@ -546,15 +563,18 @@ export const en: Messages = {
   features: {
     home: {
       eyebrow: "Features",
-      title: "Beyond reading data: publish, advertise and call LLMs through the same API",
-      copy: "Publish posts and manage ads in your customers' connected accounts, and call AI models with your own key.",
+      title: "Read data, publish, manage ads and run actions through one API",
+      copy: (tools) =>
+        `Normalized metrics, social publishing, ads management and ${tools} ready-to-run actions across your customers' connected accounts.`,
       cards: {
         posts: "Publish to Instagram, Facebook, Threads, LinkedIn, Pinterest and YouTube Shorts.",
         ads: "Create, boost and manage ads in your customers' Meta Ads, Google Ads and TikTok Ads.",
         metrics: (n) => `Numbers, charts and tables from ${n} platforms in the same format.`,
-        llm: "OpenAI, Anthropic and Meta in the OpenAI format, with your own key.",
+        toolkits: (tools, toolkits) =>
+          `Run ${num(tools)} actions in ${num(toolkits)} apps such as WhatsApp, Slack, Notion, Jira and Mercado Livre through the same API.`,
       },
-      seeAll: (area) => `All of ${area}`,
+      seeAll: (area) => `Explore ${area} API`,
+      toolkitsCta: (n) => `Explore ${num(n)} Toolkits`,
     },
     nav: "Features",
     breadcrumbLabel: "Breadcrumb",

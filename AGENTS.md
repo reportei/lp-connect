@@ -33,6 +33,7 @@ A home, a página de integrações e as páginas de toolkits existem em portugu�
 ## Texto, fonte e preços
 
 - **A LP vende, a central de ajuda explica.** Cada seção da home tem um título, uma ou duas frases e o CTA. Justificativa, exceção e regra de cobrança não entram: vão para a ajuda ou para a documentação.
+- **Home para SaaS e agentes de IA:** a seção de funcionalidades mostra Metrics, Posts, Ads e um card de Toolkits (`HOME_AREAS` em `components/feature-pages.tsx`). LLM fica só no rodapé e nas páginas próprias. A seção de toolkits mostra três fluxos de uso (`toolkits.home.flows`), não logos: cada app citado num fluxo precisa existir como integração nativa ou toolkit sincronizado.
 - **Fonte:** a mesma dupla do reportei.com, Quicksand nos títulos (`h1` a `h4`) e Inter no texto, carregadas em `components/root-document.tsx`.
 - **Preços:** os valores ficam em um arquivo só, `lib/pricing.ts`, cópia de `config/billing.php` do `connect-app` (plano, conexões incluídas, conexão adicional, em reais e em dólar). Quem cobra é o app: preço novo se troca lá e aqui no mesmo release. Nenhum texto escreve valor à mão; página de preços, comparativos e FAQ montam as frases com `money()` e `monthlyPrice()`. A calculadora continua sendo o embed do app. O preço também aparece em HTML puro (`/precos` e `/en/pricing`) para buscadores e assistentes de IA, que não leem o iframe.
 - **"Como cobramos":** o destino do link fica em `lib/links.ts` (`billingHelpUrl`). Enquanto o artigo da central de ajuda não existe, aponta para `/prices` do app.

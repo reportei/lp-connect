@@ -235,7 +235,7 @@
 }
 
 .lp-hero-title {
-  max-width: 13ch;
+  max-width: 18ch;
   letter-spacing: -0.03em;
   font-size: clamp(2.2rem, 5.2vw + 1rem, 4.6rem);
   font-weight: 700;
@@ -284,7 +284,7 @@
     padding-block: 44px 48px;
   }
   .lp-hero-title {
-    max-width: 13ch;
+    max-width: 18ch;
   }
   .lp-product-figure {
     padding: 18px;

@@ -3,11 +3,11 @@ import { ArrowRight, Check, CheckCircle2, Info, Plug, X } from "lucide-react"
 import { FaqList, faqJsonLd } from "@/components/platform-page"
 import { Breadcrumb, Page, breadcrumbJsonLd, truncate, withBrand } from "@/components/toolkit-pages"
 import { withBase } from "@/lib/base-path"
-import { NATIVE_COUNT } from "@/lib/catalog"
+import { HOME_TOOL_COUNT, NATIVE_COUNT, TOOLKIT_COUNT } from "@/lib/catalog"
 import { appUrl, formatNumber, localePath, type Locale } from "@/lib/i18n"
 import { getMessages } from "@/lib/messages"
 import { absoluteUrl, pageMetadata } from "@/lib/seo"
-import { TOOLKITS } from "@/lib/toolkits"
+import { TOOLKITS, findTool, findToolkit, toolPath, toolText, toolkitsHubPath } from "@/lib/toolkits"
 import {
   FEATURE_AREAS,
   LLM_MODELS,
@@ -147,19 +147,35 @@ const HOME_PICKS: Record<FeatureArea, string[]> = {
   llm: ["model-fallback", "streaming", "function-calling"],
 }
 
+// The home shows three areas and the toolkits; the LLM area stays in the footer and in the docs.
+const HOME_AREAS = ["metrics", "posts", "ads"] as const
+
+// Tools linked from the toolkits card, as [toolkit, tool] URL slugs.
+const HOME_TOOL_PICKS = [
+  ["whatsapp", "send-message"],
+  ["jira", "create-issue"],
+  ["google-calendar", "create-event"],
+] as const
+
 export function FeaturesHomeSection({ locale }: { locale: Locale }) {
-  const m = getMessages(locale).features
+  const messages = getMessages(locale)
+  const m = messages.features
   const t = m.home
+  const toolLinks = HOME_TOOL_PICKS.flatMap(([toolkitSlug, toolSlug]) => {
+    const toolkit = findToolkit(toolkitSlug)
+    const tool = toolkit && findTool(toolkit, toolSlug)
+    return toolkit && tool ? [{ path: toolPath(toolkit, tool), label: `${toolkit.name}: ${toolText(toolkit, tool, locale).name}` }] : []
+  })
   return (
     <section id="funcionalidades" className="lp-section border-t">
       <div className="lp-container">
         <div className="mb-10 max-w-3xl">
           <p className="lp-eyebrow mb-3">{t.eyebrow}</p>
           <h2 className="lp-title mb-5">{t.title}</h2>
-          <p className="text-lg leading-relaxed text-muted-foreground">{t.copy}</p>
+          <p className="text-lg leading-relaxed text-muted-foreground">{t.copy(formatNumber(locale, HOME_TOOL_COUNT))}</p>
         </div>
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {FEATURE_AREAS.map((area) => (
+          {HOME_AREAS.map((area) => (
             <li key={area} className="flex flex-col rounded-xl border bg-white p-6">
               <h3 className="text-lg font-semibold tracking-tight">
                 <a href={href(locale, areaPath(area))} className="hover:text-primary">
@@ -185,6 +201,27 @@ export function FeaturesHomeSection({ locale }: { locale: Locale }) {
               </a>
             </li>
           ))}
+          <li className="flex flex-col rounded-xl border bg-white p-6">
+            <h3 className="text-lg font-semibold tracking-tight">
+              <a href={href(locale, toolkitsHubPath())} className="hover:text-primary">
+                {messages.toolkits.home.eyebrow}
+              </a>
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.cards.toolkits(HOME_TOOL_COUNT, TOOLKIT_COUNT)}</p>
+            <ul className="mt-5 hidden space-y-2 text-sm md:block">
+              {toolLinks.map((link) => (
+                <li key={link.path}>
+                  <a href={href(locale, link.path)} className="lp-link">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a href={href(locale, toolkitsHubPath())} className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-primary">
+              {t.toolkitsCta(TOOLKIT_COUNT)}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </li>
         </ul>
       </div>
     </section>

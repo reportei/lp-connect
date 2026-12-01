@@ -1,3 +1,5 @@
+import { PRICING, money } from "@/lib/pricing"
+
 // A paragraph with inline links. `link` names a destination the component resolves for the current locale.
 export type Rich = (string | { link: "ia" | "precos" | "terms" | "billing"; text: string })[]
 
@@ -6,6 +8,13 @@ type Faq = { q: (integrations: number) => string; a: (integrations: number, tool
 const faqs = (items: Faq[]) => items
 
 const num = (value: number) => value.toLocaleString("pt-BR")
+
+// The plan's price in this language's currency, from the single source in lib/pricing.ts.
+const price = {
+  base: money("BRL", PRICING.BRL.base),
+  extra: money("BRL", PRICING.BRL.extra),
+  included: PRICING.BRL.included,
+}
 
 // Strings that reach client components must be plain data, so those use {placeholders} filled by `fill`.
 export const pt = {
@@ -63,12 +72,12 @@ export const pt = {
     terms: "Termos de serviço",
   },
   hero: {
-    title: (total: number) => `Integre ${num(total)} plataformas ao seu sistema com uma única API.`,
-    copy: (n: number, toolkits: number) =>
-      `Métricas de ${n} plataformas de marketing, CRM e e-commerce e ações em mais ${num(toolkits)} apps dos seus clientes.`,
+    title: (total: number) => `Conecte seu SaaS ou agente de IA a ${num(total)} plataformas com 1 API.`,
+    copy: (n: number, toolkits: number, tools: number) =>
+      `Métricas normalizadas de ${n} plataformas de marketing e ${num(tools)} ações em ${num(toolkits)} apps dos seus clientes, sem meses de aprovação na Meta e no Google.`,
     signup: "Começar teste grátis",
     demo: "Agendar demonstração",
-    trial: "15 dias para testar. Sem cartão de crédito.",
+    trial: "15 dias grátis, sem cartão de crédito e sem limite de clientes ou conexões.",
     buildWith: "Implemente com",
     seePrompt: "Ver o prompt",
   },
@@ -100,7 +109,8 @@ export const pt = {
   },
   whatIs: {
     title: "O que é o Reportei Connect?",
-    copy: (n: number) => `Uma API para levar as métricas de ${n} plataformas dos seus clientes ao seu sistema.`,
+    copy: (n: number, toolkits: number, tools: number) =>
+      `Uma única API para o seu SaaS ou agente de IA ler métricas de ${n} plataformas de marketing, publicar, gerenciar anúncios e executar ${num(tools)} ações em outros ${num(toolkits)} apps dos seus clientes.`,
     about:
       "Criado pelo Reportei, que tem mais de 10 anos de experiência em relatórios de marketing e atende mais de 10 mil clientes ativos.",
   },
@@ -198,15 +208,15 @@ export const pt = {
     steps: [
       {
         title: "Conecte as contas",
-        body: (n: number) => `Escolha entre ${num(n)} integrações e peça ao seu cliente para autorizar as contas.`,
+        body: (n: number) => `Escolha entre ${num(n)} integrações e gere um link para o seu cliente autorizar as contas em segundos.`,
       },
       {
-        title: "Consulte a API",
-        body: () => "Seu sistema consulta as métricas das contas conectadas.",
+        title: "Chame a API (ou deixe seu agente chamar)",
+        body: () => "Leia métricas normalizadas, publique posts, gerencie anúncios ou execute ações nas contas conectadas.",
       },
       {
-        title: "Use no seu produto",
-        body: () => "Crie relatórios, dashboards e análises para os seus clientes.",
+        title: "Coloque no ar em dias",
+        body: () => "Entregue dashboards, automações ou agentes de IA no seu produto sem perder meses mantendo integrações.",
       },
     ],
   },
@@ -282,7 +292,7 @@ export const pt = {
       "Conta criada. Chave salva em CONNECT_API_KEY no .env",
       "Lendo a especificação em /openapi.json",
       "Criando customers e o link de conexão no backend",
-      "Teste de fumaça: métricas de uma conta conectada",
+      "Teste rápido: puxando métricas de uma conta conectada",
     ],
     transcriptCaption:
       "Exemplo do que o agente faz ao seguir o prompt: lê as instruções, espera o cadastro, guarda a chave no .env, lê a especificação e implementa a integração.",
@@ -311,7 +321,8 @@ export const pt = {
   pricing: {
     eyebrow: "Planos e preços",
     title: "Cresça com seus clientes. O Connect acompanha.",
-    copy: "Um plano com conexões incluídas e preço fixo por conexão adicional. Sem custo de implantação.",
+    copy: `A partir de ${price.base}/mês com ${price.included} conexões incluídas e ${price.extra}/mês por conexão adicional. Sem cobrança por chamada de API e sem custo de implantação.`,
+    fullTable: "Ver tabela completa de preços",
     connectionLine: "1 conexão = 1 conta conectada (ex.: um perfil do Instagram).",
     howWeBill: "Como cobramos",
     embedTitle: "Planos e preços do Reportei Connect",
@@ -334,8 +345,10 @@ export const pt = {
       },
       {
         q: () => "Preciso criar e aprovar um app em cada plataforma?",
-        a: (): Rich[] => [
-          ["Nas integrações nativas, não: você usa os apps mantidos pelo Connect. Toolkits com OAuth pedem o app do seu produto."],
+        a: (n: number): Rich[] => [
+          [
+            `Nas ${n} integrações nativas (Meta, Google, Instagram, RD Station etc.), não: você já sai usando os apps aprovados do Connect. Nos toolkits com OAuth, você cadastra as credenciais do seu app uma única vez e o Connect cuida do fluxo de autorização, guarda os tokens criptografados e renova quando o provedor permite.`,
+          ],
         ],
       },
       {
@@ -372,7 +385,7 @@ export const pt = {
         q: () => "Como é calculado o valor da cobrança?",
         a: (): Rich[] => [
           [
-            "O plano inclui um número de conexões e cada conexão adicional tem preço fixo. Os detalhes estão em ",
+            `O plano custa ${price.base}/mês com ${price.included} conexões ativas incluídas e ${price.extra}/mês por conexão adicional, sem cobrança por volume de chamadas. Os detalhes estão em `,
             { link: "billing", text: "Como cobramos" },
             ".",
           ],
@@ -416,7 +429,12 @@ export const pt = {
       eyebrow: "Toolkits",
       title: (n: number) => `Além dos dados: ${num(n)} apps que o seu produto opera`,
       copy: (tools: string) =>
-        `Envie mensagens no WhatsApp, crie tarefas no Jira, agende no Google Calendar. São ${tools} tools que o seu produto e os seus agentes de IA executam na conta do cliente, pela mesma API.`,
+        `São ${tools} tools que o seu produto e os seus agentes de IA executam na conta do cliente, pela mesma API.`,
+      flows: [
+        "Agente de mídia lê o ROAS no Meta Ads e envia um alerta no Slack ou no WhatsApp.",
+        "SaaS de vendas cria ou atualiza negócios no Agendor e abre tarefas no Jira ou no Asana.",
+        "Agente de e-commerce cruza os pedidos do Mercado Livre e as vendas do Shopify com as campanhas de anúncios.",
+      ],
       cta: (n: number) => `Ver os ${num(n)} toolkits`,
     },
     hub: {
@@ -552,15 +570,18 @@ export const pt = {
   features: {
     home: {
       eyebrow: "Funcionalidades",
-      title: "Além de ler dados: publique, anuncie e chame LLMs pela mesma API",
-      copy: "Publique posts e gerencie anúncios nas contas conectadas dos seus clientes, e chame modelos de IA com a sua chave.",
+      title: "Leia dados, publique, gerencie anúncios e execute ações pela mesma API",
+      copy: (tools: string) =>
+        `Métricas normalizadas, publicação em redes sociais, gestão de anúncios e ${tools} ações prontas nas contas conectadas dos seus clientes.`,
       cards: {
         posts: "Publique no Instagram, Facebook, Threads, LinkedIn, Pinterest e YouTube Shorts.",
         ads: "Crie, impulsione e gerencie anúncios no Meta Ads, no Google Ads e no TikTok Ads dos seus clientes.",
         metrics: (n: number) => `Números, gráficos e tabelas de ${n} plataformas no mesmo formato.`,
-        llm: "OpenAI, Anthropic e Meta no formato da OpenAI, com a sua chave.",
+        toolkits: (tools: number, toolkits: number) =>
+          `Execute ${num(tools)} ações em ${num(toolkits)} apps como WhatsApp, Slack, Notion, Jira e Mercado Livre pela mesma API.`,
       },
       seeAll: (area: string) => `Tudo de ${area}`,
+      toolkitsCta: (n: number) => "Ver todos os Toolkits",
     },
     nav: "Funcionalidades",
     breadcrumbLabel: "Trilha",
