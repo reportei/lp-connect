@@ -1,6 +1,6 @@
 import { withBase } from "@/lib/base-path"
 import { LanguageSwitcher } from "@/components/language-switcher"
-import { appUrl, DEFAULT_LOCALE, languageLinks, localePath, pageHref, type AlternatePath, type Locale, type TranslatedPage } from "@/lib/i18n"
+import { appUrl, DEFAULT_LOCALE, languageLinks, localePath, pageHref, pricingHref, type AlternatePath, type Locale, type PartialPage, type TranslatedPage } from "@/lib/i18n"
 import { NATIVE_COUNT, TOOLKIT_COUNT } from "@/lib/catalog"
 import { getMessages } from "@/lib/messages"
 
@@ -8,14 +8,18 @@ type FooterProps = {
   locale?: Locale
   page?: TranslatedPage
   alternatePath?: AlternatePath
+  // For pages that exist in some languages only.
+  partial?: PartialPage
 }
 
-export function Footer({ locale = DEFAULT_LOCALE, page, alternatePath }: FooterProps) {
+export function Footer({ locale = DEFAULT_LOCALE, page, alternatePath, partial }: FooterProps) {
   const m = getMessages(locale)
   const t = m.footer
   const home = (hash: string) => pageHref(locale, "home", hash)
   // The customer story, comparisons, platform pages and guides exist only in Portuguese.
   const portuguese = locale === DEFAULT_LOCALE
+  // The comparison guide and the "alternative" pages exist only in English.
+  const english = locale === "en"
 
   const columns = [
     {
@@ -24,7 +28,7 @@ export function Footer({ locale = DEFAULT_LOCALE, page, alternatePath }: FooterP
         { href: home("#what-is"), label: t.whatIs },
         { href: home("#na-pratica"), label: t.practice },
         { href: home("#networks"), label: t.integrations },
-        { href: home("#precos"), label: t.pricing },
+        { href: pricingHref(locale), label: t.pricing },
         { href: home("#faq"), label: t.faq },
       ],
     },
@@ -34,6 +38,13 @@ export function Footer({ locale = DEFAULT_LOCALE, page, alternatePath }: FooterP
         { href: "https://reportei.com", label: t.about },
         { href: portuguese ? withBase("/clientes/leadster") : home("#case-study"), label: t.stories },
         ...(portuguese ? [{ href: withBase("/integracoes#comparativos"), label: t.comparisons }] : []),
+        ...(english
+          ? [
+              { href: withBase("/en/composio-alternative"), label: "Composio alternative" },
+              { href: withBase("/en/ayrshare-alternative"), label: "Ayrshare alternative" },
+              { href: withBase("/en/zernio-alternative"), label: "Zernio alternative" },
+            ]
+          : []),
         { href: "mailto:connect@reportei.com", label: t.contact },
       ],
     },
@@ -51,6 +62,7 @@ export function Footer({ locale = DEFAULT_LOCALE, page, alternatePath }: FooterP
         { href: pageHref(locale, "integrations"), label: t.allIntegrations },
         { href: withBase(localePath(locale, "/toolkits")), label: t.toolkits },
         ...(portuguese ? [{ href: withBase("/guias"), label: t.guides }] : []),
+        ...(english ? [{ href: withBase("/en/guides/unified-marketing-apis"), label: "Unified marketing APIs guide" }] : []),
       ],
     },
     {
@@ -108,7 +120,7 @@ export function Footer({ locale = DEFAULT_LOCALE, page, alternatePath }: FooterP
               {t.terms}
             </a>
             <div className="text-foreground">
-              <LanguageSwitcher locale={locale} links={languageLinks(page, alternatePath)} label={m.language.label} side="top" />
+              <LanguageSwitcher locale={locale} links={languageLinks(page, alternatePath, partial)} label={m.language.label} side="top" />
             </div>
           </div>
         </div>

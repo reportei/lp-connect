@@ -12,13 +12,13 @@ Landing page do Reportei Connect, com página de documentação e formulário de
 - O `next.config.mjs` usa `basePath: '/connect'`. Links e imagens comuns (`<a>`, `<img>`) passam por `withBase()` de `lib/base-path.ts`, porque o Next só prefixa os próprios assets e o `next/link`.
 - `worker/index.js` roda antes dos assets: redireciona `lp.connect.reportei.com` para `reportei.com/connect`, força https e tira o prefixo `/connect` antes de ler os arquivos de `out/`.
 - As rotas `reportei.com/connect*` e `reportei.com/connect/*` apontam para o Worker `lp-connect`. A primeira tem curinga de propósito: o padrão exato `reportei.com/connect` não casa com `/connect?utm_source=...` e mandava essas visitas para o WordPress, que dava 404. O curinga também pega caminhos como `/connections`, que o Worker devolve intactos para a origem. Foram criadas uma vez na zona `reportei.com` e **não** ficam no `wrangler.toml`, para o token do deploy não precisar de acesso à zona. O domínio `lp.connect.reportei.com` continua ligado ao Worker.
-- **Cache:** a zona `reportei.com` usa o APO do Cloudflare para o WordPress, que guarda por até 30 dias qualquer HTML da zona, ignora `Cache-Control` e só é limpo pelo plugin do WordPress. Sem tratamento, o visitante continuava vendo o HTML anterior depois de um deploy (o hard reload passava porque manda `no-cache`). Por isso o Worker responde todo HTML com `cf-edge-cache: no-cache`, a saída documentada do APO, e marca `/_next/static/*` como `immutable`. Para conferir em produção: `curl -sI https://reportei.com/connect` deve trazer `cf-apo-via: origin,no-cache` e nunca `tcache`.
+- **Cache:** a zona `reportei.com` usa o APO do Cloudflare para o WordPress, que guarda por até 30 dias qualquer HTML da zona e ignora `Cache-Control`. O Worker responde todo HTML com `cf-edge-cache: no-cache`, a saída documentada do APO, mas em produção ela **não funcionou** (conferido em 01/12/2026): depois de um purge, a página volta a `cf-apo-via: tcache` na segunda visita. Enquanto não houver uma regra de cache na zona tirando `/connect` e `/connect/*` do cache, todo deploy que muda HTML precisa de um purge por URL das páginas alteradas (`POST /zones/{zona}/purge_cache` com `files`, 30 por chamada), senão o visitante segue vendo a versão anterior. O `immutable` em `/_next/static/*` funciona. Para conferir: `curl -sI https://reportei.com/connect` e olhar `cf-apo-via`.
 - No WordPress, o Yoast tem um redirect antigo de `/connect` para `lp.connect`. A rota do Worker passa na frente dele e ele nunca é alcançado. Não precisa remover.
 - A tabela de preços é um iframe de `app.connect.reportei.com/prices/embed`. O app só deixa ser emoldurado pelas origens em `EMBED_FRAME_ANCESTORS` (repo `connect-app`, `config/embed.php`). Se a origem da LP não estiver lá, a seção mostra um link para `/prices`.
 
 ## Idiomas
 
-A home, a página de integrações e as páginas de toolkits existem em português (raiz), inglês (`/connect/en`), espanhol (`/connect/es`) e francês (`/connect/fr`). As demais páginas (APIs por plataforma, comparativos, guias, case da Leadster, documentação, teste gratuito) são só em português.
+A home, a página de integrações e as páginas de toolkits existem em português (raiz), inglês (`/connect/en`), espanhol (`/connect/es`) e francês (`/connect/fr`). As demais páginas (APIs por plataforma, comparativos, guias, case da Leadster, documentação, teste gratuito) são só em português, com as exceções de "Página em só alguns idiomas", abaixo.
 
 - **Rotas:** cada idioma é um route group com layout raiz próprio (`app/(pt)`, `app/(en)/en`, `app/(es)/es`, `app/(fr)/fr`), o que permite o `<html lang>` certo. Os arquivos de rota são finos; o conteúdo fica em `components/home-page.tsx` e `components/integrations-page.tsx`. O caminho de cada página por idioma está em `TRANSLATED_PAGES` (`lib/i18n.ts`): por exemplo, `/integracoes`, `/en/integrations`, `/es/integraciones`.
 - **Textos:** em `lib/messages/{pt,en,es,fr}.ts`. O `pt.ts` define o tipo `Messages`; os outros são tipados por ele, então chave faltando aparece no `npx tsc --noEmit` (o build ignora erros de tipo). Textos que vão para client components usam `{placeholders}` preenchidos por `fill()`, porque função não atravessa a fronteira servidor/cliente.
@@ -28,13 +28,22 @@ A home, a página de integrações e as páginas de toolkits existem em portugu�
 - **Embed de preços:** `appEmbedUrl(locale, path)` manda `?lang=` sempre, inclusive `pt_BR`. Sem ele, o iframe na página em português seguia o idioma da conta logada ou da sessão de quem visitava, e aparecia em inglês.
 - **Seletor de idioma:** `components/language-switcher.tsx`, na navbar e no rodapé. Leva para a mesma página no outro idioma quando ela é traduzida, e para a home do idioma nas demais.
 - **Página nova traduzida:** acrescentar a entrada em `TRANSLATED_PAGES`, os textos nos quatro arquivos e um arquivo de rota em cada route group.
+- **Página em só alguns idiomas:** a página de preços (`/precos`, `/en/pricing`) e os comparativos em inglês (`/en/composio-alternative`, `/en/ayrshare-alternative`, `/en/zernio-alternative`, `/en/guides/unified-marketing-apis`) ficam em `PARTIAL_PAGES` (`lib/i18n.ts`). Elas passam `partial` ao `pageMetadata`, ao `Header` e ao `Footer`: o `hreflang` lista só os idiomas que existem e o seletor leva os outros para a home do idioma. O sitemap lista essas páginas com `lastmod` (`PARTIAL_PAGES_UPDATED` em `app/sitemap.ts`).
 
 ## Texto, fonte e preços
 
 - **A LP vende, a central de ajuda explica.** Cada seção da home tem um título, uma ou duas frases e o CTA. Justificativa, exceção e regra de cobrança não entram: vão para a ajuda ou para a documentação.
 - **Fonte:** a mesma dupla do reportei.com, Quicksand nos títulos (`h1` a `h4`) e Inter no texto, carregadas em `components/root-document.tsx`.
-- **Preços:** nenhum valor é escrito neste repo. Plano, conexões incluídas e calculadora vêm do embed do app, que lê `config/billing.php` do `connect-app`. Preço novo se troca lá e aparece aqui sozinho.
+- **Preços:** os valores ficam em um arquivo só, `lib/pricing.ts`, cópia de `config/billing.php` do `connect-app` (plano, conexões incluídas, conexão adicional, em reais e em dólar). Quem cobra é o app: preço novo se troca lá e aqui no mesmo release. Nenhum texto escreve valor à mão; página de preços, comparativos e FAQ montam as frases com `money()` e `monthlyPrice()`. A calculadora continua sendo o embed do app. O preço também aparece em HTML puro (`/precos` e `/en/pricing`) para buscadores e assistentes de IA, que não leem o iframe.
 - **"Como cobramos":** o destino do link fica em `lib/links.ts` (`billingHelpUrl`). Enquanto o artigo da central de ajuda não existe, aponta para `/prices` do app.
+
+## Comparativos em inglês
+
+O guia `/en/guides/unified-marketing-apis` e as páginas `/en/{composio,ayrshare,zernio}-alternative` são artigos em `lib/articles/*.ts`, renderizados por `components/article-page.tsx`. O texto aceita `**negrito**` e `[rótulo](url)`.
+
+- **O que se diz do Connect** fica em `lib/articles/connect-facts.ts`, para as quatro páginas não divergirem. Mercado Livre, Mercado Pago, Asaas e Conta Azul são toolkits, não métricas nativas. O Connect não tem servidor MCP hospedado nem agendamento de post. Em Ads, a criação vale para Meta, Google e TikTok; o resto da gestão é só Meta Ads.
+- **O que se diz do concorrente** vem do site dele, lido na data de `UPDATED`. Antes de mudar um número, reler as páginas de `sources` e mover a data. Os totais e o ponto de virada da Zernio são calculados (`zernioPrice`, `breakEven`), então acompanham uma troca de preço.
+- A Composio tem duas páginas de preço; os planos Hobby e Pro são os de `composio.dev/pricing/platform`.
 
 ## Catálogo e contagens
 

@@ -3,8 +3,8 @@ import { appEmbedUrl, appUrl, type Locale } from "@/lib/i18n"
 import { billingHelpUrl } from "@/lib/links"
 import { getMessages } from "@/lib/messages"
 
-// No price is written in this repo. Plan, included connections and the calculator come from the app's embed,
-// which reads config/billing.php in connect-app: a new price list changes there and shows up here by itself.
+// The plan and the calculator come from the app's embed, which reads config/billing.php in connect-app.
+// The price in plain HTML lives on the price page, built from lib/pricing.ts.
 export function PlansPricingSection({ locale }: { locale: Locale }) {
   const t = getMessages(locale).pricing
 

@@ -161,7 +161,7 @@ export const PLATFORM_PAGES: PlatformPage[] = [
     slug: "api-google-ads",
     platform: "Google Ads",
     logo: "google_ads",
-    title: "API do Google Ads para o seu produto | Reportei Connect",
+    title: "Integre a API do Google Ads em 1 chamada, sem Google Cloud",
     description:
       "Cliques, impressões, custo, conversões e palavras-chave das contas de Google Ads dos seus clientes no seu sistema, sem projeto no Google Cloud nem pedido de nível de acesso.",
     h1: "API do Google Ads: dados das contas dos seus clientes no seu produto",
@@ -353,7 +353,7 @@ export const PLATFORM_PAGES: PlatformPage[] = [
     slug: "api-rd-station",
     platform: "RD Station",
     logo: "rd",
-    title: "API do RD Station Marketing e CRM para o seu produto | Reportei Connect",
+    title: "Integre a API do RD Station em 1 passo: Marketing e CRM",
     description:
       "Leads, conversões, oportunidades e e-mails do RD Station Marketing e do RD Station CRM dos seus clientes no seu sistema, por uma API em português.",
     h1: "API do RD Station: leads e conversões dos seus clientes no seu produto",

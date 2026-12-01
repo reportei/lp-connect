@@ -23,6 +23,31 @@ export const TRANSLATED_PAGES = {
 
 export type TranslatedPage = keyof typeof TRANSLATED_PAGES
 
+// Pages that exist in some languages only, each with its path per locale (without the locale prefix).
+// In the other languages the picker goes to that language's home.
+export const PARTIAL_PAGES = {
+  pricing: { pt: "/precos", en: "/pricing" },
+  zernioAlternative: { pt: "/alternativa-zernio", en: "/zernio-alternative" },
+  composioAlternative: { pt: "/alternativa-composio", en: "/composio-alternative" },
+  ayrshareAlternative: { en: "/ayrshare-alternative" },
+  unifiedApisGuide: { en: "/guides/unified-marketing-apis" },
+} satisfies Record<string, Partial<Record<Locale, string>>>
+
+export type PartialPage = keyof typeof PARTIAL_PAGES
+
+// Path inside the site of a partial page in one language, or null when it has no version there.
+export function partialPagePath(locale: Locale, page: PartialPage) {
+  const path = (PARTIAL_PAGES[page] as Partial<Record<Locale, string>>)[locale]
+  return path ? localePath(locale, path) : null
+}
+
+// The partial page whose Portuguese version lives at this slug, if any.
+export function partialPageForSlug(slug: string) {
+  return (Object.keys(PARTIAL_PAGES) as PartialPage[]).find(
+    (page) => (PARTIAL_PAGES[page] as Partial<Record<Locale, string>>).pt === `/${slug}`,
+  )
+}
+
 // Path inside the site, without the /connect base.
 export function localePath(locale: Locale, path: string) {
   if (locale === DEFAULT_LOCALE) return path
@@ -61,11 +86,24 @@ export function formatNumber(locale: Locale, value: number) {
 export type AlternatePath = (locale: Locale) => string
 
 // Where the language picker sends each locale: the same page when it is translated, else that language's home.
-export function languageLinks(page?: TranslatedPage, alternatePath?: AlternatePath): Record<Locale, string> {
+export function languageLinks(
+  page?: TranslatedPage,
+  alternatePath?: AlternatePath,
+  partial?: PartialPage,
+): Record<Locale, string> {
   return Object.fromEntries(
-    LOCALES.map((locale) => [
-      locale,
-      alternatePath ? withBase(localePath(locale, alternatePath(locale))) : pageHref(locale, page ?? "home"),
-    ]),
+    LOCALES.map((locale) => {
+      if (partial) {
+        const path = partialPagePath(locale, partial)
+        return [locale, path ? withBase(path) : pageHref(locale, "home")]
+      }
+      return [locale, alternatePath ? withBase(localePath(locale, alternatePath(locale))) : pageHref(locale, page ?? "home")]
+    }),
   ) as Record<Locale, string>
+}
+
+// The price page where it exists, the price section of the home elsewhere.
+export function pricingHref(locale: Locale) {
+  const path = partialPagePath(locale, "pricing")
+  return path ? withBase(path) : pageHref(locale, "home", "#precos")
 }
