@@ -1,6 +1,8 @@
 // One landing page per platform, matched to the "api <platform>" searches the Connect buys on Google.
 // Metric lists are examples taken from the Reportei catalog; the full catalog lives in the Connect Explorer.
 
+import { PRICING, TRIAL_DAYS, money } from "@/lib/pricing"
+
 export type PlatformFaq = { q: string; a: string }
 
 export type PlatformPage = {
@@ -24,7 +26,7 @@ export type PlatformPage = {
 const COMMON_FAQ: PlatformFaq[] = [
   {
     q: "Quanto custa?",
-    a: "O plano do Connect inclui um número de conexões e cobra um valor fixo por conexão adicional, igual em qualquer plataforma do catálogo. Cada conta conectada por um cliente seu conta como uma conexão. Os valores atualizados estão na seção de preços da página inicial. Você testa por 15 dias sem cartão de crédito.",
+    a: `O plano custa ${money("BRL", PRICING.BRL.base, "pt")} por mês com ${PRICING.BRL.included} conexões de integrações nativas, e cada conexão adicional custa ${money("BRL", PRICING.BRL.extra, "pt")}. Hoje as conexões de toolkit não entram na contagem. Você testa por ${TRIAL_DAYS} dias sem cartão de crédito.`,
   },
   {
     q: "Meu cliente precisa ter conta no Reportei?",

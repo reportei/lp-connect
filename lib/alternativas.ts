@@ -44,10 +44,9 @@ const CONNECT = {
 // Keep the older comparisons unchanged until their own review.
 const CONNECT_CURRENT = {
   focus: `Métricas de ${NATIVE_COUNT} plataformas de marketing, CRM e e-commerce; publicação de posts; gestão de Meta Ads; e ações em ${TOOLKIT_COUNT.toLocaleString("pt-BR")} apps por toolkits.`,
-  postsAndAds: "Posts em Instagram, Facebook, Threads, LinkedIn e Pinterest, além de Shorts no YouTube. Criação e gestão de campanhas, conjuntos e anúncios no Meta Ads. Os formatos variam por rede.",
+  postsAndAds: "Posts em Instagram, Facebook, Threads, LinkedIn e Pinterest, além de Shorts no YouTube. Criação de campanhas, conjuntos e anúncios no Meta Ads, no Google Ads e no TikTok Ads; no Meta Ads, também impulsionar posts, pausar e editar orçamentos. Os formatos variam por rede.",
   data: "Metrics entrega as métricas suportadas em uma estrutura comum. Toolkits usam parâmetros próprios por operação e, em caso de sucesso, retornam o status e o corpo da resposta do app.",
   auth: "Integrações que usam o app Reportei dispensam um app próprio. Toolkits OAuth exigem o app do seu produto; outros modos usam as credenciais previstas no catálogo.",
-  billing: "Em reais, por plano e quantidade de conexões, conforme os valores e condições vigentes.",
 }
 
 // "R$ 299 por mês com 10 conexões e R$ 16 por conexão adicional", and the same in dollars.
@@ -193,7 +192,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
         connect: CONNECT.brazil,
         competitor: "Consulte o catálogo para confirmar os apps, as tools e os requisitos necessários ao seu produto.",
       },
-      { label: "Cobrança", connect: CONNECT_CURRENT.billing, competitor: "Em dólar, com franquias e cobrança por uso. Chamadas, eventos, conexões gerenciadas e adicionais seguem regras próprias." },
+      { label: "Cobrança", connect: `${CONNECT_PRICE_PT} Sem cobrança por chamada de API.`, competitor: "Em dólar, com franquias e cobrança por uso. Chamadas, eventos, conexões gerenciadas e adicionais seguem regras próprias." },
       { label: "Idioma", connect: CONNECT.language, competitor: "Documentação técnica pública em inglês. Suporte e recursos adicionais dependem da oferta contratada." },
     ],
     whenCompetitor: [

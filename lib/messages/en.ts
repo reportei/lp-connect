@@ -17,7 +17,7 @@ export const en: Messages = {
       `Connect your SaaS or AI agent to ${num(n + toolkits)} platforms with one API: metrics, posts, ads and actions in your customers' apps.`,
     softwareDescription: (n) =>
       `An API that brings your customers' metrics from ${n} marketing, CRM and e-commerce platforms into your product.`,
-    integrationsTitle: (n) => `Reportei Connect integrations: ${num(n)} platforms in one API`,
+    integrationsTitle: (n) => `Connect your product to ${num(n)} platforms through one API`,
     integrationsDescription: (n) =>
       `Meta Ads, Google Ads, Instagram, HubSpot, Shopify, WhatsApp, Slack and more: the ${num(n)} platforms your product reaches through a single API.`,
     ogImageAlt: (n) => `Reportei Connect: ${num(n)} integrations in one API`,
@@ -67,7 +67,7 @@ export const en: Messages = {
   hero: {
     title: (total) => `Connect your SaaS or AI agent to ${num(total)} platforms with 1 API.`,
     copy: (n, toolkits, tools) =>
-      `Metrics from ${n} marketing platforms and ${num(tools)} actions across ${num(toolkits)} apps, with no Meta or Google app review to wait for.`,
+      `Metrics from ${n} marketing platforms with no Meta or Google app review to wait for, plus ${num(tools)} actions across ${num(toolkits)} apps.`,
     signup: "Start free trial",
     demo: "Book a demo",
     trial: "15-day free trial. No credit card.",
@@ -199,7 +199,7 @@ export const en: Messages = {
     steps: [
       {
         title: "Connect the accounts",
-        body: (n) => `Choose from ${num(n)} integrations and send your customer a link to authorize the accounts.`,
+        body: (n) => `Choose the platform and send your customer the link to authorize the accounts.`,
       },
       {
         title: "Call the API or let your agent call it",
@@ -220,7 +220,7 @@ export const en: Messages = {
       { problem: "One OAuth flow per network", solution: "You generate a link and your customer authorizes the accounts on a Connect screen." },
       { problem: "Tokens that expire", solution: "Connect renews tokens on the integrations that support renewal." },
       { problem: "Connections that drop without warning", solution: "Your system receives a webhook when a connection changes status." },
-      { problem: "Every API returns a different format", solution: "Metrics from every platform arrive in the same format." },
+      { problem: "Every API returns a different format", solution: "Metrics from every native integration arrive in the same format." },
       { problem: "APIs that change all the time", solution: "New versions and deprecated fields are handled by the Reportei team." },
     ],
   },
@@ -245,14 +245,14 @@ export const en: Messages = {
     ],
   },
   networks: {
-    title: "{n} integrations for your product",
+    title: "{n} platforms for your product",
     copy: "Metrics from paid media, social networks, CRM and e-commerce, and actions in apps such as WhatsApp, Slack and ClickUp.",
     searchLabel: "Search integrations",
     searchPlaceholder: "E.g. Google Ads, HubSpot or Shopify",
     filterLabel: "Filter integrations by category",
-    all: "All ({n})",
+    all: "All",
     found: { one: "1 integration found", other: "{n} integrations found" },
-    seeAll: "See all {n} integrations",
+    seeAll: "Explore the platforms",
     showAll: "Show all {n} found",
     toolkitBadge: "Toolkit",
     toolkitHint: "Runs actions, no metrics",
@@ -340,7 +340,7 @@ export const en: Messages = {
         q: () => "Do I need to create and get an app approved on each platform?",
         a: (n) => [
           [
-            `Not for the ${n} native integrations: you use Connect's approved apps. OAuth toolkits need your product's app, registered once.`,
+            `Not for native integrations: you use Connect's approved apps. OAuth toolkits need your product's app, registered once.`,
           ],
         ],
       },
@@ -406,12 +406,13 @@ export const en: Messages = {
   },
   integrationsPage: {
     eyebrow: "Integrations",
-    title: (n) => `${num(n)} platforms in one API for your product`,
+    title: (n) => `Connect your product to ${num(n)} platforms through one API`,
     copy: (n, toolkits) =>
       `Metrics from ${n} paid media, social, CRM and e-commerce platforms in the same format, and actions in ${num(toolkits)} more apps with toolkits.`,
     popular: "Most requested APIs",
     apiOf: (platform) => `${platform} API`,
-    catalog: "Full catalog",
+    catalog: "Platforms by category",
+    catalogNote: (toolkits) => `The list shows the native integrations and the toolkits that have a page on this site. All ${num(toolkits)} apps work through the same endpoint.`,
     comparisons: "Comparisons",
     versus: (competitor) => `Connect or ${competitor}`,
   },
@@ -426,7 +427,7 @@ export const en: Messages = {
         "A sales SaaS updates opportunities in Capsule and opens tasks in Jira or Asana.",
         "An e-commerce agent pairs Mercado Livre orders and Shopify sales with ad spend.",
       ],
-      cta: (n) => `See all ${num(n)} toolkits`,
+      cta: (n) => "Explore the toolkits",
     },
     hub: {
       metaTitle: (n, tools) => `Run ${tools} Actions in ${num(n)} Customer Apps Through One API`,
@@ -434,7 +435,7 @@ export const en: Messages = {
         `WhatsApp, Notion, Jira, Stripe and more apps: ${tools} actions your product and your AI agents run on your customers' accounts.`,
       eyebrow: "Toolkits",
       h1: (n) => `${num(n)} apps your product and your AI agents operate through one API`,
-      copy: "Your customer connects the app account once. Your system sends messages, creates tasks, reads contacts and books meetings by calling the tools through the same endpoint, without building each app's API.",
+      copy: "Your customer connects the app account once. Through the same API, your product sends messages, creates tasks, reads contacts and books meetings, without building each app's API.",
       toolCount: (n) => (n === 1 ? "1 tool" : `${n} tools`),
       stats: (n) => `Below are the toolkits with a page on this site. All ${num(n)} Connect apps work through the same endpoint.`,
     },
@@ -569,31 +570,31 @@ export const en: Messages = {
           `${num(tools)} actions in ${num(toolkits)} apps, such as WhatsApp, Slack, Notion and Jira.`,
       },
       seeAll: (area) => `Explore ${area} API`,
-      toolkitsCta: (n) => `Explore ${num(n)} Toolkits`,
+      toolkitsCta: (n) => "Explore the toolkits",
     },
     nav: "Features",
     breadcrumbLabel: "Breadcrumb",
     areas: {
       posts: {
         name: "Posts",
-        metaTitle: "Social media publishing API for SaaS",
+        metaTitle: "Publish to 6 Social Networks Through One API",
         metaDescription: "Publish carousels, reels, stories, pins and Shorts to your customers' Instagram, Facebook, Threads, LinkedIn, Pinterest and YouTube accounts through one API.",
-        h1: "Publish to your customers' social accounts through one API",
+        h1: "Publish to 6 of your customers' social networks through one API",
         intro: "Your customer connects the accounts once. Your product publishes to Instagram, Facebook, Threads, LinkedIn, Pinterest and YouTube Shorts through the same endpoint, and follows each post to the end.",
       },
       ads: {
         name: "Ads",
-        metaTitle: "Meta Ads, Google Ads and TikTok Ads API to create and manage ads",
-        metaDescription: "Create campaigns, ad sets and ads in your customers' Meta Ads, Google Ads and TikTok Ads accounts, boost posts, target audiences and edit budgets through one API.",
-        h1: "Create and manage ads in your customers' Meta Ads, Google Ads and TikTok Ads through one API",
+        metaTitle: "Create Ads on 3 Platforms: Meta, Google and TikTok Ads",
+        metaDescription: "Create campaigns, ad sets and ads in your customers' Meta Ads, Google Ads and TikTok Ads accounts. On Meta Ads, also boost posts, pause campaigns and edit budgets through one API.",
+        h1: "Create ads on 3 platforms and manage Meta Ads campaigns through one API",
         intro: "Everything is created paused, every write is idempotent and a failure midway undoes what was already created. Your product runs your customer's ad account without going through Meta's app review.",
       },
       metrics: {
         name: "Metrics",
-        metaTitle: "Marketing metrics API for SaaS",
+        metaTitle: "Query Metrics From {n} Platforms Through One API",
         metaDescription: (n) => `Metrics from ${n} marketing, CRM and e-commerce platforms of your customers through one API: numbers, charts, tables and period comparison.`,
-        h1: "Your customers' marketing metrics through one API",
-        intro: "Your customer connects the accounts and your product queries numbers, charts and tables in the same format, from any platform in the catalog, right away or by webhook.",
+        h1: "Query your customers' metrics from {n} platforms through one API",
+        intro: "Your customer connects the accounts and your product queries numbers, charts and tables in the same format, from any native integration, right away or by webhook.",
       },
       llm: {
         name: "LLM",
