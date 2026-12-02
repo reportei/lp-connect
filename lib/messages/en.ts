@@ -14,7 +14,7 @@ export const en: Messages = {
   meta: {
     homeTitle: (total: number) => `Marketing data API: integrate ${num(total)} platforms | Reportei Connect`,
     homeDescription: (n, toolkits) =>
-      `Integrate ${num(n + toolkits)} platforms into your software with a single API: metrics from ${n} marketing, CRM and e-commerce platforms and actions in ${num(toolkits)} more of your customers' apps.`,
+      `Connect your SaaS or AI agent to ${num(n + toolkits)} platforms with one API: metrics, posts, ads and actions in your customers' apps.`,
     softwareDescription: (n) =>
       `An API that brings your customers' metrics from ${n} marketing, CRM and e-commerce platforms into your product.`,
     integrationsTitle: (n) => `Reportei Connect integrations: ${num(n)} platforms in one API`,
@@ -41,7 +41,7 @@ export const en: Messages = {
   },
   footer: {
     tagline: (n, toolkits) =>
-      `Metrics from ${n} marketing, CRM and e-commerce platforms and actions in ${num(toolkits)} more apps, in one API for your system.`,
+      `One API for your SaaS or AI agent to connect to ${num(n + toolkits)} platforms.`,
     product: "Product",
     company: "Company",
     apis: "APIs",
@@ -429,14 +429,14 @@ export const en: Messages = {
       cta: (n) => `See all ${num(n)} toolkits`,
     },
     hub: {
-      metaTitle: (n, tools) => `Reportei Connect toolkits: ${n} apps and ${tools} tools in one API`,
+      metaTitle: (n, tools) => `Run ${tools} Actions in ${num(n)} Customer Apps Through One API`,
       metaDescription: (n, tools) =>
-        `WhatsApp, Notion, Jira, Stripe and ${n - 4} more apps: ${tools} tools your product and your AI agents run on your customers' accounts.`,
+        `WhatsApp, Notion, Jira, Stripe and more apps: ${tools} actions your product and your AI agents run on your customers' accounts.`,
       eyebrow: "Toolkits",
-      h1: (n) => `${n} apps your product and your AI agents operate through one API`,
+      h1: (n) => `${num(n)} apps your product and your AI agents operate through one API`,
       copy: "Your customer connects the app account once. Your system sends messages, creates tasks, reads contacts and books meetings by calling the tools through the same endpoint, without building each app's API.",
       toolCount: (n) => (n === 1 ? "1 tool" : `${n} tools`),
-      stats: (n, tools) => `${n} toolkits · ${tools} tools`,
+      stats: (n) => `Below are the toolkits with a page on this site. All ${num(n)} Connect apps work through the same endpoint.`,
     },
     categories: {
       communication: "Communication",
@@ -519,7 +519,7 @@ export const en: Messages = {
         },
       ],
       relatedTitle: "Toolkits in the same category",
-      allToolkits: (n) => `See all ${n} toolkits`,
+      allToolkits: () => "See the toolkit list",
       officialDocs: (name) => `Official ${name} documentation`,
     },
     toolsPage: {

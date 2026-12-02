@@ -21,7 +21,7 @@ export const pt = {
   meta: {
     homeTitle: (total: number) => `API de dados de marketing: integre ${num(total)} plataformas | Reportei Connect`,
     homeDescription: (n: number, toolkits: number) =>
-      `Integre ${num(n + toolkits)} plataformas ao seu software com uma única API: métricas de ${n} plataformas de marketing, CRM e e-commerce e ações em mais ${num(toolkits)} apps dos seus clientes.`,
+      `Conecte seu SaaS ou agente de IA a ${num(n + toolkits)} plataformas com uma API: métricas, posts, anúncios e ações nos apps dos seus clientes.`,
     softwareDescription: (n: number) =>
       `API para levar ao seu produto as métricas de ${n} plataformas de marketing, CRM e e-commerce dos seus clientes.`,
     integrationsTitle: (n: number) => `Integrações do Reportei Connect: ${num(n)} plataformas em uma API`,
@@ -48,7 +48,7 @@ export const pt = {
   },
   footer: {
     tagline: (n: number, toolkits: number) =>
-      `Métricas de ${n} plataformas de marketing, CRM e e-commerce e ações em mais ${num(toolkits)} apps, em uma API para o seu sistema.`,
+      `Uma API para o seu SaaS ou agente de IA se conectar a ${num(n + toolkits)} plataformas.`,
     product: "Produto",
     company: "Empresa",
     apis: "APIs",
@@ -435,14 +435,14 @@ export const pt = {
       cta: (n: number) => `Ver os ${num(n)} toolkits`,
     },
     hub: {
-      metaTitle: (n: number, tools: string) => `Toolkits do Reportei Connect: ${n} apps e ${tools} tools por uma API`,
+      metaTitle: (n: number, tools: string) => `Opere ${num(n)} apps dos seus clientes com ${tools} ações por API`,
       metaDescription: (n: number, tools: string) =>
-        `WhatsApp, Notion, Jira, Stripe e mais ${n - 4} apps: ${tools} tools que o seu produto e os seus agentes de IA executam na conta dos clientes.`,
+        `WhatsApp, Notion, Jira, Stripe e outros apps: ${tools} ações que o seu produto e os seus agentes de IA executam nas contas dos clientes.`,
       eyebrow: "Toolkits",
-      h1: (n: number) => `${n} apps que o seu produto e os seus agentes de IA operam por uma API`,
+      h1: (n: number) => `${num(n)} apps que o seu produto e os seus agentes de IA operam por uma API`,
       copy: "Seu cliente conecta a conta do app uma vez. Seu sistema envia mensagens, cria tarefas, lê contatos e agenda reuniões chamando as tools pelo mesmo endpoint, sem implementar a API de cada app.",
       toolCount: (n: number) => (n === 1 ? "1 tool" : `${n} tools`),
-      stats: (n: number, tools: string) => `${n} toolkits · ${tools} tools`,
+      stats: (n: number) => `Abaixo estão os toolkits com página no site. Os ${num(n)} apps do Connect funcionam pelo mesmo endpoint.`,
     },
     categories: {
       communication: "Comunicação",
@@ -526,7 +526,7 @@ export const pt = {
         },
       ],
       relatedTitle: "Toolkits da mesma categoria",
-      allToolkits: (n: number) => `Ver os ${n} toolkits`,
+      allToolkits: () => "Ver a lista de toolkits",
       officialDocs: (name: string) => `Documentação oficial do ${name}`,
     },
     toolsPage: {

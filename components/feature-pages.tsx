@@ -126,7 +126,7 @@ function OtherAreas({ locale, current }: { locale: Locale; current: FeatureArea 
             </li>
           ))}
           <li>
-            <LinkCard href={href(locale, "/toolkits")} title="Toolkits" body={getMessages(locale).toolkits.hub.h1(TOOLKITS.length)} />
+            <LinkCard href={href(locale, "/toolkits")} title="Toolkits" body={getMessages(locale).toolkits.hub.h1(TOOLKIT_COUNT)} />
           </li>
         </ul>
       </div>
@@ -231,7 +231,7 @@ export function FeaturesHomeSection({ locale }: { locale: Locale }) {
 
 export function areaMetadata(locale: Locale, area: FeatureArea) {
   const t = getMessages(locale).features.areas[area]
-  const description = typeof t.metaDescription === "function" ? t.metaDescription(METRICS_INTEGRATIONS.length) : t.metaDescription
+  const description = typeof t.metaDescription === "function" ? t.metaDescription(NATIVE_COUNT) : t.metaDescription
   return pageMetadata({
     title: withBrand(t.metaTitle),
     description,

@@ -3,8 +3,8 @@ import { ArrowRight, CheckCircle2, ChevronDown, XCircle } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { CTASection } from "@/components/cta-section"
-import { CATALOG_COUNT } from "@/lib/catalog"
-import { INTEGRATIONS, integrationLogoSrc } from "@/lib/integrations"
+import { CATALOG_COUNT, NATIVE_COUNT } from "@/lib/catalog"
+import { integrationLogoSrc } from "@/lib/integrations"
 import { GUIDES } from "@/lib/guias"
 import { findPlatformPage, type PlatformFaq, type PlatformPage } from "@/lib/plataformas"
 import { SIGNUP_URL, absoluteUrl } from "@/lib/seo"
@@ -13,7 +13,7 @@ const WITH_CONNECT = [
   "Seu cliente autoriza a conta numa tela pronta, hospedada pelo Connect.",
   "Você consulta as métricas por uma API REST, com a mesma chave para todas as plataformas.",
   "O Connect renova os tokens e avisa seu sistema por webhook quando uma conexão perde o acesso.",
-  `A resposta tem o mesmo formato nas ${INTEGRATIONS.length} integrações do catálogo.`,
+  `A resposta tem o mesmo formato nas ${NATIVE_COUNT} integrações de métricas do catálogo.`,
 ]
 
 export function FaqList({ items }: { items: PlatformFaq[] }) {

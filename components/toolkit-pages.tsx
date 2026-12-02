@@ -11,7 +11,6 @@ import { getMessages } from "@/lib/messages"
 import { absoluteUrl, pageMetadata } from "@/lib/seo"
 import { reviewedToolExample } from "@/lib/toolkits/examples"
 import {
-  TOOL_COUNT,
   TOOLKIT_CATEGORIES,
   TOOLKITS,
   findTool,
@@ -206,7 +205,7 @@ function RelatedToolkits({ locale, toolkit }: { locale: Locale; toolkit: Toolkit
         ))}
       </ul>
       <a href={href(locale, toolkitsHubPath())} className="lp-link mt-6 inline-flex items-center gap-1.5 text-sm">
-        {t.toolkit.allToolkits(TOOLKITS.length)}
+        {t.toolkit.allToolkits()}
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </a>
     </div>
@@ -250,8 +249,8 @@ export function ToolkitsHomeSection({ locale }: { locale: Locale }) {
 export function toolkitsHubMetadata(locale: Locale) {
   const t = getMessages(locale).toolkits.hub
   return pageMetadata({
-    title: t.metaTitle(TOOLKITS.length, formatNumber(locale, TOOL_COUNT)),
-    description: t.metaDescription(TOOLKITS.length, formatNumber(locale, TOOL_COUNT)),
+    title: t.metaTitle(TOOLKIT_COUNT, formatNumber(locale, HOME_TOOL_COUNT)),
+    description: t.metaDescription(TOOLKIT_COUNT, formatNumber(locale, HOME_TOOL_COUNT)),
     path: localePath(locale, toolkitsHubPath()),
     locale,
     page: toolkitsHubPath,
@@ -263,7 +262,7 @@ export function ToolkitsHubPage({ locale }: { locale: Locale }) {
   const itemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: t.hub.metaTitle(TOOLKITS.length, formatNumber(locale, TOOL_COUNT)),
+    name: t.hub.metaTitle(TOOLKIT_COUNT, formatNumber(locale, HOME_TOOL_COUNT)),
     numberOfItems: TOOLKITS.length,
     itemListElement: TOOLKITS.map((toolkit, i) => ({
       "@type": "ListItem",
@@ -278,9 +277,9 @@ export function ToolkitsHubPage({ locale }: { locale: Locale }) {
       <section className="lp-hero">
         <div className="lp-container">
           <p className="lp-eyebrow mb-4">{t.hub.eyebrow}</p>
-          <h1 className="lp-title max-w-[24ch] text-[clamp(2.2rem,4vw,3.4rem)]">{t.hub.h1(TOOLKITS.length)}</h1>
+          <h1 className="lp-title max-w-[24ch] text-[clamp(2.2rem,4vw,3.4rem)]">{t.hub.h1(TOOLKIT_COUNT)}</h1>
           <p className="lp-copy mt-6">{t.hub.copy}</p>
-          <p className="mt-6 text-sm font-medium text-muted-foreground">{t.hub.stats(TOOLKITS.length, formatNumber(locale, TOOL_COUNT))}</p>
+          <p className="mt-6 text-sm font-medium text-muted-foreground">{t.hub.stats(TOOLKIT_COUNT)}</p>
         </div>
       </section>
 

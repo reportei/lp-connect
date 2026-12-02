@@ -26,7 +26,7 @@ export function pricingPageText(locale: PricingLocale) {
 
   if (locale === "pt") {
     return {
-      title: `Veja o preço do Reportei Connect: ${total} apps por ${brl(locale, BRL.base)}/mês`,
+      title: `Veja os preços do Connect: ${total} plataformas por ${brl(locale, BRL.base)}/mês`,
       description: `O Reportei Connect custa ${brl(locale, BRL.base)} por mês com ${BRL.included} conexões e ${brl(locale, BRL.extra)} por conexão adicional. Veja a tabela de 10 a 200 conexões e simule o seu valor.`,
       breadcrumb: "Preços",
       eyebrow: "Planos e preços",
