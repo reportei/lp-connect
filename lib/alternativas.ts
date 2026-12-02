@@ -44,7 +44,7 @@ const CONNECT = {
 // Keep the older comparisons unchanged until their own review.
 const CONNECT_CURRENT = {
   focus: `Métricas de ${NATIVE_COUNT} plataformas de marketing, CRM e e-commerce; publicação de posts; gestão de Meta Ads; e ações em ${TOOLKIT_COUNT.toLocaleString("pt-BR")} apps por toolkits.`,
-  postsAndAds: "Posts em Instagram, Facebook, Threads, LinkedIn e Pinterest, além de Shorts no YouTube. Criação de campanhas, conjuntos e anúncios no Meta Ads, no Google Ads e no TikTok Ads; no Meta Ads, também impulsionar posts, pausar e editar orçamentos. Os formatos variam por rede.",
+  postsAndAds: "Posts em Instagram, Facebook, Threads, LinkedIn e Pinterest, além de Shorts no YouTube. Criação de campanhas e anúncios no Meta Ads, no Google Ads e no TikTok Ads. No Meta Ads, também impulsionar posts, pausar campanhas e editar orçamentos. Os formatos variam por rede.",
   data: "Metrics entrega as métricas suportadas em uma estrutura comum. Toolkits usam parâmetros próprios por operação e, em caso de sucesso, retornam o status e o corpo da resposta do app.",
   auth: "Integrações que usam o app Reportei dispensam um app próprio. Toolkits OAuth exigem o app do seu produto; outros modos usam as credenciais previstas no catálogo.",
 }

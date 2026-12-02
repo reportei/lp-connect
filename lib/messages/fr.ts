@@ -595,7 +595,7 @@ export const fr: Messages = {
         metaTitle: "Consultez les métriques de {n} plateformes via une API",
         metaDescription: (n) => `Les métriques de ${n} plateformes marketing, CRM et e-commerce de vos clients via une API : chiffres, graphiques, tableaux et comparaison de périodes.`,
         h1: "Consultez les métriques de {n} plateformes de vos clients via une API",
-        intro: "Votre client connecte ses comptes et votre produit interroge chiffres, graphiques et tableaux au même format, depuis n'importe quelle intégration native, en direct ou par webhook.",
+        intro: "Votre client connecte ses comptes et votre produit interroge chiffres, graphiques et tableaux au même format, depuis n'importe quelle intégration native, immédiatement ou par webhook.",
       },
       llm: {
         name: "LLM",

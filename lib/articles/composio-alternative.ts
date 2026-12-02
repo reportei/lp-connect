@@ -85,7 +85,7 @@ export const COMPOSIO_ALTERNATIVE: Article = {
             ["**Many accounts, few calls** (500 accounts, 10 calls each a month)", `${usd(500)}/mo`, "**$29/mo**: 5,000 calls fit inside the plan", "**Composio**, which bills calls, not accounts"],
           ],
         },
-        { note: `Prices read on the public pages on ${UPDATED.label}. Reportei Connect estimates count every connected account as an active connection. Composio charges $0.0003 per tool call above 100K a month, plus per-call fees on managed apps above 20K.` },
+        { note: `Prices read on the public pages on ${UPDATED.label}. Reportei Connect estimates assume every account is an active connection on a native integration. Composio charges $0.0003 per tool call above 100K a month, plus per-call fees on managed apps above 20K.` },
       ],
     },
     {

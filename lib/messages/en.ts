@@ -579,7 +579,7 @@ export const en: Messages = {
         name: "Posts",
         metaTitle: "Publish to 6 Social Networks Through One API",
         metaDescription: "Publish carousels, reels, stories, pins and Shorts to your customers' Instagram, Facebook, Threads, LinkedIn, Pinterest and YouTube accounts through one API.",
-        h1: "Publish to 6 of your customers' social networks through one API",
+        h1: "Publish to your customers' accounts on 6 social networks through one API",
         intro: "Your customer connects the accounts once. Your product publishes to Instagram, Facebook, Threads, LinkedIn, Pinterest and YouTube Shorts through the same endpoint, and follows each post to the end.",
       },
       ads: {
