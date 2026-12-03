@@ -120,8 +120,8 @@
         "body": "Uma rede de lojas publica o mesmo comunicado, com fotos, em dezenas de Páginas."
       },
       {
-        "title": "Agente de IA",
-        "body": "Um agente resume uma notícia e publica o texto com o link na Página do cliente."
+        "title": "Portal de notícias",
+        "body": "Cada matéria nova sai na Página do portal como post com facebook.link e sem mídia."
       }
     ],
     "faq": [
@@ -167,8 +167,8 @@
         "body": "A store chain publishes the same announcement, with photos, on dozens of Pages."
       },
       {
-        "title": "AI agent",
-        "body": "An agent summarizes a news item and publishes the text with the link on the customer's Page."
+        "title": "News site",
+        "body": "Each new article goes out on the site's Page as a post with facebook.link and no media."
       }
     ],
     "faq": [
@@ -214,8 +214,8 @@
         "body": "Una cadena de tiendas publica el mismo comunicado, con fotos, en decenas de Páginas."
       },
       {
-        "title": "Agente de IA",
-        "body": "Un agente resume una noticia y publica el texto con el link en la Página del cliente."
+        "title": "Portal de noticias",
+        "body": "Cada nota nueva sale en la Página del portal como post con facebook.link y sin medios."
       }
     ],
     "faq": [
@@ -261,8 +261,8 @@
         "body": "Une chaîne de magasins publie la même annonce, avec photos, sur des dizaines de Pages."
       },
       {
-        "title": "Agent IA",
-        "body": "Un agent résume une actualité et publie le texte avec le lien sur la Page du client."
+        "title": "Site d'actualités",
+        "body": "Chaque nouvel article sort sur la Page du site en post avec facebook.link, sans média."
       }
     ],
     "faq": [

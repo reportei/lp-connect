@@ -37,6 +37,17 @@
       }
     },
     {
+      "name": "integration_slug",
+      "type": "string",
+      "required": false,
+      "description": {
+        "pt": "instagram ou instagram_business para o Instagram, facebook para a Página do Facebook. Vai com source_name quando a chamada não traz customer_integration.",
+        "en": "instagram or instagram_business for Instagram, facebook for a Facebook Page. Goes with source_name when the call has no customer_integration.",
+        "es": "instagram o instagram_business para Instagram, facebook para la Página de Facebook. Va con source_name cuando la llamada no trae customer_integration.",
+        "fr": "instagram ou instagram_business pour Instagram, facebook pour une Page Facebook. S'envoie avec source_name quand l'appel n'a pas de customer_integration."
+      }
+    },
+    {
       "name": "format",
       "type": "string",
       "required": true,
@@ -52,10 +63,10 @@
       "type": "array",
       "required": true,
       "description": {
-        "pt": "Lista de mídias, em ordem. Cada item tem type e url.",
-        "en": "List of media, in order. Each item has type and url.",
-        "es": "Lista de medios, en orden. Cada ítem tiene type y url.",
-        "fr": "Liste des médias, dans l'ordre. Chaque élément a type et url."
+        "pt": "Uma mídia por story, com type e url: 1 imagem ou 1 vídeo.",
+        "en": "One media item per story, with type and url: 1 image or 1 video.",
+        "es": "Un medio por story, con type y url: 1 imagen o 1 video.",
+        "fr": "Un média par story, avec type et url : 1 image ou 1 vidéo."
       }
     },
     {
@@ -85,27 +96,29 @@
       "type": "array",
       "required": false,
       "description": {
-        "pt": "Até 5 usuários convidados como colaboradores, sem @. Vale em feed, reels e story.",
-        "en": "Up to 5 users invited as collaborators, without @. Works on feed, reels and story.",
-        "es": "Hasta 5 usuarios invitados como colaboradores, sin @. Vale en feed, reels y story.",
-        "fr": "Jusqu'à 5 utilisateurs invités comme collaborateurs, sans @. Valable en feed, reels et story."
+        "pt": "Só no Instagram. Até 5 usuários convidados como colaboradores, sem @. Vale em feed, reels e story.",
+        "en": "Instagram only. Up to 5 users invited as collaborators, without @. Works on feed, reels and story.",
+        "es": "Solo en Instagram. Hasta 5 usuarios invitados como colaboradores, sin @. Vale en feed, reels y story.",
+        "fr": "Instagram uniquement. Jusqu'à 5 utilisateurs invités comme collaborateurs, sans @. Valable en feed, reels et story."
       }
     }
   ],
   "pt": {
-    "title": "Publicar stories no Instagram",
-    "tagline": "Publique stories de imagem ou vídeo no Instagram dos seus clientes com POST /posts, sem app review e sem lidar com tokens.",
-    "intro": "Com format story, o Connect publica a mídia como story na conta Instagram conectada pelo seu cliente. É a mesma chamada POST /posts dos outros formatos, para qualquer conta conectada.",
+    "title": "Publicar stories no Instagram e no Facebook",
+    "tagline": "Publique stories de imagem ou vídeo no Instagram e na Página do Facebook dos seus clientes com POST /posts, sem app review e sem lidar com tokens.",
+    "intro": "Com format story, o Connect publica a mídia como story na conta do Instagram ou na Página do Facebook que o seu cliente conectou. A chamada é o mesmo POST /posts dos outros formatos: você escolhe a rede pela conexão.",
     "can": [
       "Publicar um story a partir de uma URL https:// pública de imagem ou vídeo.",
-      "Convidar colaboradores com instagram.collaborators.",
-      "Marcar usuários na mídia com media[].user_tags.",
+      "Publicar no Instagram (contas instagram e instagram_business) e na Página do Facebook (conexão facebook).",
+      "No Instagram, convidar colaboradores com instagram.collaborators.",
+      "No Instagram, marcar usuários na mídia com media[].user_tags.",
       "Usar a conta por customer_integration ou por integration_slug e source_name."
     ],
     "rules": [
-      "Stories não aceitam legenda: não envie caption.",
-      "No bloco instagram, o story aceita apenas collaborators, até 5, sem @.",
-      "Até 10 mídias por chamada, cada uma vira um story, publicadas em ordem. Todos os arquivos são verificados pela rede antes do primeiro sair, então um arquivo com problema não deixa a sequência pela metade.",
+      "Stories não aceitam legenda: não envie caption. O texto vai na própria imagem ou vídeo.",
+      "Cada chamada publica um story, com 1 imagem ou 1 vídeo.",
+      "No Instagram, o bloco instagram do story aceita apenas collaborators, até 5, sem @.",
+      "No Facebook, o story não tem opções: o bloco facebook vale só para feed (link) e reels (title e cover_url).",
       "A resposta é 202: a publicação roda em segundo plano. Acompanhe pelo GET /posts/{uuid}.",
       "external_reference é obrigatório e Idempotency-Key evita duplicar a chamada."
     ],
@@ -119,14 +132,14 @@
         "body": "Gere um story com a arte do evento para cada participante e publique na conta de cada um."
       },
       {
-        "title": "Agente de IA",
-        "body": "Um agente transforma uma notícia da marca em imagem vertical e publica como story automaticamente."
+        "title": "Rede de lojas",
+        "body": "Publique a mesma arte vertical como story no Instagram e na Página do Facebook de cada unidade, uma chamada por conta."
       }
     ],
     "faq": [
       {
-        "q": "Posso colocar legenda em um story?",
-        "a": "Não. Stories não carregam legenda; o texto deve estar na própria imagem ou vídeo."
+        "q": "O que muda entre o story do Instagram e o do Facebook?",
+        "a": "A conexão (instagram ou instagram_business no Instagram, facebook na Página) e as opções: no Instagram dá para convidar colaboradores e marcar usuários na mídia, e no Facebook o story não tem opções."
       },
       {
         "q": "Quais opções do bloco instagram valem no story?",
@@ -139,19 +152,21 @@
     ]
   },
   "en": {
-    "title": "Publish stories on Instagram",
-    "tagline": "Publish image or video stories on your customers' Instagram with POST /posts, with no app review and no token handling.",
-    "intro": "With format story, Connect publishes the media as a story on the Instagram account your customer connected. It is the same POST /posts call as the other formats, for any connected account.",
+    "title": "Publish stories on Instagram and Facebook",
+    "tagline": "Publish image or video stories on your customers' Instagram and Facebook Page with POST /posts, with no app review and no token handling.",
+    "intro": "With format story, Connect publishes the media as a story on the Instagram account or the Facebook Page your customer connected. The call is the same POST /posts as the other formats: you pick the network by the connection.",
     "can": [
       "Publish a story from a public https:// image or video URL.",
-      "Invite collaborators with instagram.collaborators.",
-      "Tag users on the media with media[].user_tags.",
+      "Publish on Instagram (instagram and instagram_business accounts) and on a Facebook Page (facebook connection).",
+      "On Instagram, invite collaborators with instagram.collaborators.",
+      "On Instagram, tag users on the media with media[].user_tags.",
       "Target the account by customer_integration or by integration_slug and source_name."
     ],
     "rules": [
-      "Stories carry no caption: do not send caption.",
-      "In the instagram block, a story accepts only collaborators, up to 5, without @.",
-      "Up to 10 media per call, each one becomes a story, published in order. The network checks every file before the first one goes out, so a broken file never leaves the sequence half published.",
+      "Stories carry no caption: do not send caption. The text goes in the image or video itself.",
+      "Each call publishes one story, with 1 image or 1 video.",
+      "On Instagram, the instagram block of a story accepts only collaborators, up to 5, without @.",
+      "On Facebook, a story has no options: the facebook block only applies to feed (link) and reels (title and cover_url).",
       "The answer is 202: publishing runs in the background. Follow it with GET /posts/{uuid}.",
       "external_reference is required and Idempotency-Key avoids duplicating the call."
     ],
@@ -165,14 +180,14 @@
         "body": "Generate a story with the event artwork for each attendee and publish it on each one's account."
       },
       {
-        "title": "AI agent",
-        "body": "An agent turns a brand news item into a vertical image and publishes it as a story automatically."
+        "title": "Store chain",
+        "body": "Publish the same vertical artwork as a story on each location's Instagram and Facebook Page, one call per account."
       }
     ],
     "faq": [
       {
-        "q": "Can I add a caption to a story?",
-        "a": "No. Stories carry no caption; the text has to be in the image or video itself."
+        "q": "What changes between an Instagram story and a Facebook story?",
+        "a": "The connection (instagram or instagram_business on Instagram, facebook for a Page) and the options: on Instagram you can invite collaborators and tag users on the media, and on Facebook a story has no options."
       },
       {
         "q": "Which instagram block options work on a story?",
@@ -185,19 +200,21 @@
     ]
   },
   "es": {
-    "title": "Publicar stories en Instagram",
-    "tagline": "Publica stories de imagen o video en el Instagram de tus clientes con POST /posts, sin app review y sin manejar tokens.",
-    "intro": "Con format story, Connect publica el medio como story en la cuenta de Instagram que tu cliente conectó. Es la misma llamada POST /posts de los otros formatos, para cualquier cuenta conectada.",
+    "title": "Publicar stories en Instagram y Facebook",
+    "tagline": "Publica stories de imagen o video en el Instagram y la Página de Facebook de tus clientes con POST /posts, sin app review y sin manejar tokens.",
+    "intro": "Con format story, Connect publica el medio como story en la cuenta de Instagram o en la Página de Facebook que tu cliente conectó. La llamada es el mismo POST /posts de los otros formatos: eliges la red por la conexión.",
     "can": [
       "Publicar un story desde una URL https:// pública de imagen o video.",
-      "Invitar colaboradores con instagram.collaborators.",
-      "Etiquetar usuarios en el medio con media[].user_tags.",
+      "Publicar en Instagram (cuentas instagram e instagram_business) y en la Página de Facebook (conexión facebook).",
+      "En Instagram, invitar colaboradores con instagram.collaborators.",
+      "En Instagram, etiquetar usuarios en el medio con media[].user_tags.",
       "Apuntar a la cuenta por customer_integration o por integration_slug y source_name."
     ],
     "rules": [
-      "Los stories no llevan leyenda: no envíes caption.",
-      "En el bloque instagram, el story acepta solo collaborators, hasta 5, sin @.",
-      "Hasta 10 medios por llamada, cada uno se convierte en una story, publicadas en orden. La red verifica todos los archivos antes de que salga el primero, así que un archivo con problemas no deja la secuencia a medias.",
+      "Los stories no llevan leyenda: no envíes caption. El texto va en la propia imagen o video.",
+      "Cada llamada publica un story, con 1 imagen o 1 video.",
+      "En Instagram, el bloque instagram del story acepta solo collaborators, hasta 5, sin @.",
+      "En Facebook, el story no tiene opciones: el bloque facebook vale solo para feed (link) y reels (title y cover_url).",
       "La respuesta es 202: la publicación corre en segundo plano. Síguela con GET /posts/{uuid}.",
       "external_reference es obligatorio e Idempotency-Key evita duplicar la llamada."
     ],
@@ -211,14 +228,14 @@
         "body": "Genera un story con el arte del evento para cada asistente y publícalo en la cuenta de cada uno."
       },
       {
-        "title": "Agente de IA",
-        "body": "Un agente convierte una noticia de la marca en una imagen vertical y la publica como story automáticamente."
+        "title": "Cadena de tiendas",
+        "body": "Publica el mismo arte vertical como story en el Instagram y la Página de Facebook de cada local, una llamada por cuenta."
       }
     ],
     "faq": [
       {
-        "q": "¿Puedo poner leyenda en un story?",
-        "a": "No. Los stories no llevan leyenda; el texto debe ir en la propia imagen o video."
+        "q": "¿Qué cambia entre el story de Instagram y el de Facebook?",
+        "a": "La conexión (instagram o instagram_business en Instagram, facebook en la Página) y las opciones: en Instagram puedes invitar colaboradores y etiquetar usuarios en el medio, y en Facebook el story no tiene opciones."
       },
       {
         "q": "¿Qué opciones del bloque instagram valen en el story?",
@@ -231,19 +248,21 @@
     ]
   },
   "fr": {
-    "title": "Publier des stories sur Instagram",
-    "tagline": "Publiez des stories image ou vidéo sur l'Instagram de vos clients avec POST /posts, sans app review ni gestion de tokens.",
-    "intro": "Avec format story, Connect publie le média en story sur le compte Instagram connecté par votre client. C'est le même appel POST /posts que pour les autres formats, pour tout compte connecté.",
+    "title": "Publier des stories sur Instagram et Facebook",
+    "tagline": "Publiez des stories image ou vidéo sur l'Instagram et la Page Facebook de vos clients avec POST /posts, sans app review ni gestion de tokens.",
+    "intro": "Avec format story, Connect publie le média en story sur le compte Instagram ou la Page Facebook connectés par votre client. L'appel est le même POST /posts que pour les autres formats : vous choisissez le réseau par la connexion.",
     "can": [
       "Publier une story à partir d'une URL https:// publique d'image ou de vidéo.",
-      "Inviter des collaborateurs avec instagram.collaborators.",
-      "Identifier des utilisateurs sur le média avec media[].user_tags.",
+      "Publier sur Instagram (comptes instagram et instagram_business) et sur une Page Facebook (connexion facebook).",
+      "Sur Instagram, inviter des collaborateurs avec instagram.collaborators.",
+      "Sur Instagram, identifier des utilisateurs sur le média avec media[].user_tags.",
       "Cibler le compte par customer_integration ou par integration_slug et source_name."
     ],
     "rules": [
-      "Les stories n'ont pas de légende : n'envoyez pas caption.",
-      "Dans le bloc instagram, une story n'accepte que collaborators, 5 au plus, sans @.",
-      "Jusqu'à 10 médias par appel, chacun devient une story, publiées dans l'ordre. Le réseau vérifie tous les fichiers avant la sortie du premier, donc un fichier défectueux ne laisse jamais la séquence à moitié publiée.",
+      "Les stories n'ont pas de légende : n'envoyez pas caption. Le texte va dans l'image ou la vidéo elle-même.",
+      "Chaque appel publie une story, avec 1 image ou 1 vidéo.",
+      "Sur Instagram, le bloc instagram d'une story n'accepte que collaborators, 5 au plus, sans @.",
+      "Sur Facebook, une story n'a pas d'options : le bloc facebook ne vaut que pour feed (link) et reels (title et cover_url).",
       "La réponse est 202 : la publication tourne en arrière-plan. Suivez-la avec GET /posts/{uuid}.",
       "external_reference est obligatoire et Idempotency-Key évite de dupliquer l'appel."
     ],
@@ -257,14 +276,14 @@
         "body": "Générez une story avec le visuel de l'événement pour chaque participant et publiez-la sur son compte."
       },
       {
-        "title": "Agent IA",
-        "body": "Un agent transforme une actualité de la marque en image verticale et la publie automatiquement en story."
+        "title": "Chaîne de magasins",
+        "body": "Publiez le même visuel vertical en story sur l'Instagram et la Page Facebook de chaque magasin, un appel par compte."
       }
     ],
     "faq": [
       {
-        "q": "Puis-je ajouter une légende à une story ?",
-        "a": "Non. Les stories n'ont pas de légende ; le texte doit être dans l'image ou la vidéo elle-même."
+        "q": "Qu'est-ce qui change entre une story Instagram et une story Facebook ?",
+        "a": "La connexion (instagram ou instagram_business sur Instagram, facebook pour une Page) et les options : sur Instagram, vous pouvez inviter des collaborateurs et identifier des utilisateurs sur le média ; sur Facebook, une story n'a pas d'options."
       },
       {
         "q": "Quelles options du bloc instagram valent pour une story ?",

@@ -1,18 +1,16 @@
 import { withBase } from "@/lib/base-path"
 import { LanguageSwitcher } from "@/components/language-switcher"
-import { appUrl, DEFAULT_LOCALE, languageLinks, localePath, pageHref, pricingHref, type AlternatePath, type Locale, type PartialPage, type TranslatedPage } from "@/lib/i18n"
+import { appUrl, DEFAULT_LOCALE, languageLinks, pageHref, pricingHref, type Locale, type LocalePaths, type SitePage } from "@/lib/i18n"
 import { NATIVE_COUNT, TOOLKIT_COUNT } from "@/lib/catalog"
 import { getMessages } from "@/lib/messages"
 
 type FooterProps = {
   locale?: Locale
-  page?: TranslatedPage
-  alternatePath?: AlternatePath
-  // For pages that exist in some languages only.
-  partial?: PartialPage
+  // The page being shown, when it has versions in other languages (see Header).
+  page?: SitePage | LocalePaths
 }
 
-export function Footer({ locale = DEFAULT_LOCALE, page, alternatePath, partial }: FooterProps) {
+export function Footer({ locale = DEFAULT_LOCALE, page }: FooterProps) {
   const m = getMessages(locale)
   const t = m.footer
   const home = (hash: string) => pageHref(locale, "home", hash)
@@ -60,7 +58,7 @@ export function Footer({ locale = DEFAULT_LOCALE, page, alternatePath, partial }
             ]
           : []),
         { href: pageHref(locale, "integrations"), label: t.allIntegrations },
-        { href: withBase(localePath(locale, "/toolkits")), label: t.toolkits },
+        { href: pageHref(locale, "toolkits"), label: t.toolkits },
         ...(portuguese ? [{ href: withBase("/guias"), label: t.guides }] : []),
         ...(english ? [{ href: withBase("/en/guides/unified-marketing-apis"), label: "Unified marketing APIs guide" }] : []),
       ],
@@ -69,10 +67,10 @@ export function Footer({ locale = DEFAULT_LOCALE, page, alternatePath, partial }
       title: m.features.nav,
       links: [
         ...(["posts", "ads", "metrics", "llm"] as const).map((area) => ({
-          href: withBase(localePath(locale, `/${area}`)),
+          href: pageHref(locale, area),
           label: m.features.areas[area].name,
         })),
-        { href: withBase(localePath(locale, "/toolkits")), label: t.toolkits },
+        { href: pageHref(locale, "toolkits"), label: t.toolkits },
       ],
     },
     {
@@ -120,7 +118,7 @@ export function Footer({ locale = DEFAULT_LOCALE, page, alternatePath, partial }
               {t.terms}
             </a>
             <div className="text-foreground">
-              <LanguageSwitcher locale={locale} links={languageLinks(page, alternatePath, partial)} label={m.language.label} side="top" />
+              <LanguageSwitcher locale={locale} links={languageLinks(page)} label={m.language.label} side="top" />
             </div>
           </div>
         </div>

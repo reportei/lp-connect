@@ -4,5 +4,7 @@ export const BASE_PATH = "/connect"
 
 export function withBase(path: string) {
   if (!path.startsWith("/") || path.startsWith("//")) return path
-  return path === "/" ? BASE_PATH : `${BASE_PATH}${path}`
+  // The home is /connect, without the slash: "/" and "/#section" must not become /connect/, which redirects.
+  if (path === "/" || path.startsWith("/#") || path.startsWith("/?")) return `${BASE_PATH}${path.slice(1)}`
+  return `${BASE_PATH}${path}`
 }

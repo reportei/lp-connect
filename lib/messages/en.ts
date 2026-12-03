@@ -436,8 +436,35 @@ export const en: Messages = {
       eyebrow: "Toolkits",
       h1: (n) => `${num(n)} apps your product and your AI agents operate through one API`,
       copy: "Your customer connects the app account once. Through the same API, your product sends messages, creates tasks, reads contacts and books meetings, without building each app's API.",
+      listName: "Some Reportei Connect toolkits",
       toolCount: (n) => (n === 1 ? "1 tool" : `${n} tools`),
       stats: (n) => `Below are some of the toolkits. All ${num(n)} Connect apps work through the same endpoint.`,
+      howEyebrow: "How it works",
+      howTitle: "From your customer's connection to the first action in 3 steps",
+      steps: [
+        {
+          title: "Your customer connects the app account",
+          body: "Your system opens a Connect session with the toolkit_slug and sends the customer to the session_link. With an API key or a username and password, the connection can also be made with no screen, with POST /api/customer-toolkits.",
+        },
+        {
+          title: "Your product or agent picks the tool",
+          body: "GET /api/toolkits/{toolkit_slug}/tools lists the app's actions. GET /api/tools/{tool_slug} returns the JSON Schema of the arguments, which an AI agent uses as the tool definition.",
+        },
+        {
+          title: "One call runs the action",
+          body: "POST /api/tools/{tool_slug}/execute with the customer's connection and the arguments. The response is the app's, with status and body as they came.",
+        },
+      ],
+      sampleCaption: "Example: the jira_get_issue tool reads an issue on the Jira account your customer connected.",
+      connectEyebrow: "Connection",
+      connectTitle: "3 ways your customer connects the account",
+      controlEyebrow: "Control",
+      controlTitle: "Each connection runs only what you allow",
+      control: [
+        "The allowed_tools field says what the connection can run: by access type (read, create, update, send, delete) or tool by tool. Without it, a new connection allows reading only.",
+        "A tool outside what the connection allows is refused with a 403 before any call reaches the app.",
+        "Every execution is logged: what was asked of the app, what it answered and how long it took, at GET /api/tools/executions/{uuid}.",
+      ],
     },
     categories: {
       communication: "Communication",
@@ -466,7 +493,7 @@ export const en: Messages = {
       oauth2: {
         label: "OAuth with your product's app",
         body: (slug) =>
-          `You register your product's OAuth app once, with POST /api/merchants/credentials/${slug}, and your customer authorizes the account on a consent screen. Connect renews the token when it is about to expire.`,
+          `You register your product's OAuth app once, with POST /api/merchants/credentials/${slug}, and your customer authorizes the account on a consent screen. Before each execution, Connect refreshes a token that is about to expire.`,
       },
     },
     hostParams: (params) => `When connecting, your customer also enters ${params}: the address of their account on the app's API.`,
@@ -607,7 +634,7 @@ export const en: Messages = {
     hub: {
       capabilities: "What you can do",
       integrations: "Metrics by platform",
-      integrationsCopy: "The catalog of each platform, with what you can query and the id of each metric.",
+      integrationsCopy: "Integrations with a fixed catalog of metrics. The catalog of each one, with the id of each metric, comes from the API (GET /api/metrics/{integration_slug}).",
       models: "Available models",
       otherAreas: "Other features",
       sampleCaption: (title) => `Example: ${title}.`,
@@ -630,20 +657,6 @@ export const en: Messages = {
       seeAll: (area) => `See everything you can do with ${area}`,
       signup: "Start free trial",
       docs: "Read the docs",
-    },
-    metricsIntegration: {
-      metaTitle: (name) => `${name} metrics API`,
-      metaDescription: (name, n, examples) => `${n} ${name} metrics of your customers through one API: ${examples} and more. Numbers, charts and tables in the same format.`,
-      h1: (name) => `${name} metrics via API`,
-      intro: (name, n) => `Your customer connects their ${name} account and your product queries ${n} metrics through the same endpoint as every other platform. Each metric has an id (reference_key) that goes in the request.`,
-      groups: { number_v1: "Numbers", chart_v1: "Charts", datatable_v1: "Tables", datagrid_v1: "Tables" },
-      count: (n) => (n === 1 ? "1 metric" : `${n} metrics`),
-      sampleCaption: (title) => `Example: the "${title}" metric of a connected account.`,
-      comparisonCaption: (title) => `Example: "${title}" in October, compared to September.`,
-      examplesTitle: (name) => `More ${name} request examples`,
-      examplesCopy: "The same endpoint for every kind of metric. The metrics and dimensions of each item come from the platform catalog (GET /api/metrics/{integration_slug}).",
-      exampleKinds: { chart_v1: "Chart", datatable_v1: "Table", number_v1: "Number" },
-      others: "Metrics from other platforms",
     },
     llmModel: {
       metaTitle: (name) => `${name} API with your own key`,

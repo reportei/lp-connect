@@ -109,7 +109,7 @@
         "body": "Resuma relatórios, gere legendas ou responda perguntas dos clientes com um modelo à escolha, sem escrever um cliente por provedor."
       },
       {
-        "title": "Agentes de IA",
+        "title": "Agente que troca de modelo por tarefa",
         "body": "Seu agente usa o SDK da OpenAI apontado para o Connect e alterna entre modelos conforme a tarefa."
       },
       {
@@ -156,7 +156,7 @@
         "body": "Summarize reports, write captions or answer customer questions with the model of your choice, without writing one client per provider."
       },
       {
-        "title": "AI agents",
+        "title": "Agent that switches models per task",
         "body": "Your agent uses the OpenAI SDK pointed at Connect and switches models depending on the task."
       },
       {
@@ -203,7 +203,7 @@
         "body": "Resume informes, genera descripciones o responde preguntas de los clientes con el modelo que elijas, sin escribir un cliente por proveedor."
       },
       {
-        "title": "Agentes de IA",
+        "title": "Agente que cambia de modelo por tarea",
         "body": "Tu agente usa el SDK de OpenAI apuntado a Connect y alterna entre modelos según la tarea."
       },
       {
@@ -250,7 +250,7 @@
         "body": "Résumez des rapports, rédigez des légendes ou répondez aux questions des clients avec le modèle de votre choix, sans écrire un client par fournisseur."
       },
       {
-        "title": "Agents IA",
+        "title": "Agent qui change de modèle selon la tâche",
         "body": "Votre agent utilise le SDK OpenAI pointé vers Connect et alterne entre les modèles selon la tâche."
       },
       {

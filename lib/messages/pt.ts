@@ -416,7 +416,7 @@ export const pt = {
     copy: (n: number, toolkits: number) =>
       `Métricas de ${n} plataformas de mídia paga, redes sociais, CRM e e-commerce no mesmo formato, e ações em mais ${num(toolkits)} apps com os toolkits.`,
     popular: "APIs mais procuradas",
-    apiOf: (platform: string) => `API do ${platform}`,
+    apiOf: (platform: string, feminine = false) => `API ${feminine ? "da" : "do"} ${platform}`,
     catalog: "Plataformas por categoria",
     catalogNote: (toolkits: number) => `A lista mostra as integrações nativas e uma parte dos toolkits. Os ${num(toolkits)} apps funcionam pelo mesmo endpoint.`,
     comparisons: "Comparativos",
@@ -431,7 +431,7 @@ export const pt = {
       flows: [
         "Agente de mídia lê o ROAS no Meta Ads e avisa no Slack ou no WhatsApp.",
         "SaaS de vendas atualiza negócios no Agendor e abre tarefas no Jira ou no Asana.",
-        "Agente de e-commerce cruza pedidos do Mercado Livre e vendas do Shopify com os anúncios.",
+        "Agente de e-commerce cruza pedidos do Mercado Livre e vendas da Shopify com os anúncios.",
       ],
       cta: (n: number) => "Explorar os toolkits",
     },
@@ -442,8 +442,35 @@ export const pt = {
       eyebrow: "Toolkits",
       h1: (n: number) => `${num(n)} apps que o seu produto e os seus agentes de IA operam por uma API`,
       copy: "Seu cliente conecta a conta do app uma vez. Pela mesma API, seu produto envia mensagens, cria tarefas, lê contatos e agenda reuniões, sem implementar a API de cada app.",
+      listName: "Alguns toolkits do Reportei Connect",
       toolCount: (n: number) => (n === 1 ? "1 tool" : `${n} tools`),
       stats: (n: number) => `Abaixo está uma parte dos toolkits. Os ${num(n)} apps do Connect funcionam pelo mesmo endpoint.`,
+      howEyebrow: "Como funciona",
+      howTitle: "Da conexão do cliente à primeira ação em 3 passos",
+      steps: [
+        {
+          title: "O cliente conecta a conta do app",
+          body: "Seu sistema abre uma sessão do Connect com o toolkit_slug e envia o cliente para o session_link. Com chave de API ou usuário e senha, a conexão também sai sem tela, por POST /api/customer-toolkits.",
+        },
+        {
+          title: "Seu produto ou agente escolhe a tool",
+          body: "GET /api/toolkits/{toolkit_slug}/tools lista as ações do app. GET /api/tools/{tool_slug} traz o JSON Schema dos argumentos, que um agente de IA usa como definição de tool.",
+        },
+        {
+          title: "Uma chamada executa a ação",
+          body: "POST /api/tools/{tool_slug}/execute com a conexão do cliente e os argumentos. A resposta é a do app, com o status e o corpo como vieram.",
+        },
+      ],
+      sampleCaption: "Exemplo: a tool jira_get_issue lê uma issue na conta do Jira que o cliente conectou.",
+      connectEyebrow: "Conexão",
+      connectTitle: "3 formas de o cliente conectar a conta",
+      controlEyebrow: "Controle",
+      controlTitle: "Cada conexão executa só o que você libera",
+      control: [
+        "O campo allowed_tools diz o que a conexão pode executar: por tipo de acesso (read, create, update, send, delete) ou tool a tool. Sem ele, uma conexão nova só permite leitura.",
+        "Uma tool fora do que a conexão libera é recusada com 403 antes de qualquer chamada ao app.",
+        "Cada execução fica registrada: o que foi pedido ao app, o que ele respondeu e quanto tempo levou, em GET /api/tools/executions/{uuid}.",
+      ],
     },
     categories: {
       communication: "Comunicação",
@@ -472,7 +499,7 @@ export const pt = {
       oauth2: {
         label: "OAuth com o app do seu produto",
         body: (slug: string) =>
-          `Você cadastra o app OAuth do seu produto uma vez, em POST /api/merchants/credentials/${slug}, e o cliente autoriza a conta numa tela de consentimento. O Connect renova o token quando ele está para vencer.`,
+          `Você cadastra o app OAuth do seu produto uma vez, em POST /api/merchants/credentials/${slug}, e o cliente autoriza a conta numa tela de consentimento. Antes de cada execução, o Connect renova o token que está para vencer.`,
       },
     },
     hostParams: (params: string) =>
@@ -614,7 +641,7 @@ export const pt = {
     hub: {
       capabilities: "O que dá para fazer",
       integrations: "Métricas por plataforma",
-      integrationsCopy: "O catálogo de cada plataforma, com o que dá para consultar e o identificador de cada métrica.",
+      integrationsCopy: "Integrações com catálogo fixo de métricas. O catálogo de cada uma, com o identificador de cada métrica, vem da API (GET /api/metrics/{integration_slug}).",
       models: "Modelos disponíveis",
       otherAreas: "Outras funcionalidades",
       sampleCaption: (title: string) => `Exemplo: ${title}.`,
@@ -637,20 +664,6 @@ export const pt = {
       seeAll: (area: string) => `Ver tudo que dá para fazer em ${area}`,
       signup: "Começar teste grátis",
       docs: "Ver documentação",
-    },
-    metricsIntegration: {
-      metaTitle: (name: string) => `Métricas do ${name} pela API`,
-      metaDescription: (name: string, n: number, examples: string) => `${n} métricas do ${name} dos seus clientes por uma API: ${examples} e mais. Números, gráficos e tabelas no mesmo formato.`,
-      h1: (name: string) => `Métricas do ${name} pela API`,
-      intro: (name: string, n: number) => `Seu cliente conecta a conta do ${name} e seu produto consulta ${n} métricas pelo mesmo endpoint das outras plataformas. Cada métrica tem um identificador (reference_key) que vai na chamada.`,
-      groups: { number_v1: "Números", chart_v1: "Gráficos", datatable_v1: "Tabelas", datagrid_v1: "Tabelas" } as Record<string, string>,
-      count: (n: number) => (n === 1 ? "1 métrica" : `${n} métricas`),
-      sampleCaption: (title: string) => `Exemplo: a métrica "${title}" de uma conta conectada.`,
-      comparisonCaption: (title: string) => `Exemplo: "${title}" em outubro, comparado a setembro.`,
-      examplesTitle: (name: string) => `Mais exemplos de chamadas no ${name}`,
-      examplesCopy: "O mesmo endpoint para cada tipo de métrica. Os campos metrics e dimensions de cada item vêm do catálogo da plataforma (GET /api/metrics/{integration_slug}).",
-      exampleKinds: { chart_v1: "Gráfico", datatable_v1: "Tabela", number_v1: "Número" } as Record<string, string>,
-      others: "Métricas de outras plataformas",
     },
     llmModel: {
       metaTitle: (name: string) => `API do ${name} com a sua chave`,

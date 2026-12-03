@@ -151,7 +151,7 @@
   ],
   "pt": {
     "title": "Criar conjunto ou grupo de anúncios no Meta, Google e TikTok Ads",
-    "tagline": "Crie conjuntos no Meta Ads e grupos de anúncios no Google Ads (Demand Gen) e no TikTok Ads (Tráfego, Alcance e Visualizações de vídeo) por API. Nasce pausado e idempotente.",
+    "tagline": "Crie conjuntos no Meta Ads e grupos de anúncios no Google Ads (Demand Gen) e no TikTok Ads (Tráfego, Alcance e Visualizações de vídeo). Pausados e idempotentes.",
     "intro": "Crie o conjunto dentro de uma campanha existente na conta que o cliente conectou: público, agenda, posicionamentos, meta de otimização e lance. Os campos comuns a qualquer plataforma ficam no topo e o que é específico do Meta vai no bloco facebook_ads. Sem app review e sem lidar com tokens. No Google Ads, a mesma rota cria um grupo de anúncios numa campanha Demand Gen. No TikTok Ads, ela cria um grupo de anúncios numa campanha de Tráfego, Alcance ou Visualizações de vídeo, com orçamento diário ou total, local, público e agenda.",
     "can": [
       "Segmentar por países, idade (age_min e age_max) e gêneros.",
@@ -205,7 +205,7 @@
   },
   "en": {
     "title": "Create an ad set or ad group on Meta, Google and TikTok Ads",
-    "tagline": "Create Meta Ads ad sets and ad groups on Google Ads (Demand Gen) and TikTok Ads (Traffic, Reach and Video views) by API. Starts paused and idempotent.",
+    "tagline": "Create Meta Ads ad sets and ad groups on Google Ads (Demand Gen) and TikTok Ads (Traffic, Reach and Video views) by API. Paused and idempotent.",
     "intro": "Create the ad set inside an existing campaign, in the account your client connected: audience, schedule, placements, optimization goal and bid. Fields common to any platform sit at the top level and what is specific to Meta goes in the facebook_ads block. No app review and no token handling. On Google Ads, the same route creates an ad group in a Demand Gen campaign. On TikTok Ads, it creates an ad group in a Traffic, Reach or Video views campaign, with a daily or lifetime budget, location, audience and schedule.",
     "can": [
       "Target by countries, age (age_min and age_max) and genders.",
@@ -259,7 +259,7 @@
   },
   "es": {
     "title": "Crear un conjunto o grupo de anuncios en Meta, Google y TikTok Ads",
-    "tagline": "Crea conjuntos en Meta Ads y grupos de anuncios en Google Ads (Demand Gen) y TikTok Ads (Tráfico, Alcance y Visualizaciones de video) por API. Nace pausado e idempotente.",
+    "tagline": "Crea conjuntos en Meta Ads y grupos de anuncios en Google Ads (Demand Gen) y TikTok Ads (Tráfico, Alcance y Visualizaciones de video). Pausados e idempotentes.",
     "intro": "Crea el conjunto dentro de una campaña existente, en la cuenta que el cliente conectó: público, agenda, ubicaciones, meta de optimización y puja. Los campos comunes a cualquier plataforma van arriba y lo específico de Meta va en el bloque facebook_ads. Sin revisión de app y sin manejar tokens. En Google Ads, la misma ruta crea un grupo de anuncios en una campaña Demand Gen. En TikTok Ads, crea un grupo de anuncios en una campaña de Tráfico, Alcance o Visualizaciones de video, con presupuesto diario o total, ubicación, público y agenda.",
     "can": [
       "Segmentar por países, edad (age_min y age_max) y géneros.",
@@ -313,7 +313,7 @@
   },
   "fr": {
     "title": "Créer un ensemble ou groupe d'annonces Meta, Google et TikTok Ads",
-    "tagline": "Créez des ensembles Meta Ads et des groupes d'annonces Google Ads (Demand Gen) et TikTok Ads (Trafic, Couverture et Vues de vidéo) par API. En pause, idempotent.",
+    "tagline": "Créez des ensembles Meta Ads et des groupes d'annonces Google Ads (Demand Gen) et TikTok Ads (Trafic, Couverture, Vues de vidéo) par API. En pause, idempotents.",
     "intro": "Créez l'ensemble dans une campagne existante, dans le compte que le client a connecté : audience, calendrier, emplacements, objectif d'optimisation et enchère. Les champs communs à toute plateforme sont au premier niveau et ce qui est propre à Meta va dans le bloc facebook_ads. Sans revue d'app ni gestion de tokens. Sur Google Ads, la même route crée un groupe d'annonces dans une campagne Demand Gen. Sur TikTok Ads, elle crée un groupe d'annonces dans une campagne Trafic, Couverture ou Vues de vidéo, avec un budget quotidien ou total, un lieu, une audience et un calendrier.",
     "can": [
       "Cibler par pays, âge (age_min et age_max) et genres.",

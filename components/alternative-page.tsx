@@ -6,7 +6,7 @@ import { CTASection } from "@/components/cta-section"
 import { FaqList, JsonLd, breadcrumbJsonLd, faqJsonLd } from "@/components/platform-page"
 import { CHECKED_AT, CONNECT_PRICE_PT, type AlternativePage } from "@/lib/alternativas"
 import type { PlatformFaq } from "@/lib/plataformas"
-import { partialPageForSlug, pricingHref } from "@/lib/i18n"
+import { pageForSlug, pricingHref } from "@/lib/i18n"
 import { SIGNUP_URL } from "@/lib/seo"
 
 const PRICE_FAQ: PlatformFaq = {
@@ -16,7 +16,7 @@ const PRICE_FAQ: PlatformFaq = {
 
 export function AlternativePageView({ page }: { page: AlternativePage }) {
   const faq = [...page.faq, PRICE_FAQ]
-  const partial = partialPageForSlug(page.slug)
+  const partial = pageForSlug(page.slug)
 
   return (
     <div className="connect-page min-h-screen">
@@ -27,7 +27,7 @@ export function AlternativePageView({ page }: { page: AlternativePage }) {
           { name: `Alternativa à ${page.competitor}`, path: `/${page.slug}` },
         ])}
       />
-      <Header partial={partial} />
+      <Header page={partial} />
       <main>
         <section className="lp-hero">
           <div className="lp-container">
@@ -160,7 +160,7 @@ export function AlternativePageView({ page }: { page: AlternativePage }) {
 
         <CTASection />
       </main>
-      <Footer partial={partial} />
+      <Footer page={partial} />
     </div>
   )
 }

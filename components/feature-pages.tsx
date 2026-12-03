@@ -4,11 +4,11 @@ import { FaqList, faqJsonLd } from "@/components/platform-page"
 import { Breadcrumb, Page, breadcrumbJsonLd, truncate, withBrand } from "@/components/toolkit-pages"
 import { withBase } from "@/lib/base-path"
 import { HOME_TOOL_COUNT, NATIVE_COUNT, TOOLKIT_COUNT } from "@/lib/catalog"
-import { appUrl, localePath, type Locale } from "@/lib/i18n"
+import { CAPABILITY_LOCALES, appUrl, localePath, pageHref, pagePath, type Locale, type LocalePaths } from "@/lib/i18n"
 import { fill } from "@/lib/fill"
 import { getMessages } from "@/lib/messages"
+import { platformPageForIntegration } from "@/lib/plataformas"
 import { absoluteUrl, pageMetadata } from "@/lib/seo"
-import { toolkitsHubPath } from "@/lib/toolkits"
 import {
   FEATURE_AREAS,
   LLM_MODELS,
@@ -22,15 +22,23 @@ import {
   findCapability,
   integrationLogo,
   integrationName,
-  metricsIntegrationPath,
   type Capability,
   type FeatureArea,
-  type MetricsIntegration,
 } from "@/lib/features"
 
 const DOCS_URL = "https://developers.reportei.com/connect"
 
 const href = (locale: Locale, path: string) => withBase(localePath(locale, path))
+
+// The link to an action page, or null in a language where action pages do not exist (CAPABILITY_LOCALES): there the
+// action is named without a link, never sent to the Portuguese page.
+function capabilityHref(locale: Locale, capability: Capability) {
+  return CAPABILITY_LOCALES.includes(locale) ? href(locale, capabilityPath(capability)) : null
+}
+
+// The path of an action page in each language it exists in, for the language picker and the hreflang.
+const capabilityPaths = (capability: Capability): LocalePaths =>
+  Object.fromEntries(CAPABILITY_LOCALES.map((locale) => [locale, capabilityPath(capability)]))
 
 // Area titles carry {n} where they count the native integrations, the ones with metrics.
 const areaText = (text: string) => fill(text, { n: NATIVE_COUNT })
@@ -98,9 +106,10 @@ function Bullets({ items, icon = "check" }: { items: string[]; icon?: "check" | 
   )
 }
 
-function LinkCard({ href: to, title, body, logo }: { href: string; title: string; body?: string; logo?: string | null }) {
-  return (
-    <a href={to} className="flex h-full items-start gap-4 rounded-lg border bg-white p-5 transition-colors hover:border-primary">
+// Without `href` the card is plain, not a link: an action whose page does not exist in the reader's language.
+function LinkCard({ href: to, title, body, logo }: { href: string | null; title: string; body?: string; logo?: string | null }) {
+  const content = (
+    <>
       {logo !== undefined &&
         (logo ? (
           <img src={logo} alt="" loading="lazy" className="h-7 w-7 shrink-0 object-contain" />
@@ -111,7 +120,15 @@ function LinkCard({ href: to, title, body, logo }: { href: string; title: string
         <span className="block font-semibold">{title}</span>
         {body && <span className="mt-1 line-clamp-2 block text-sm leading-relaxed text-muted-foreground">{body}</span>}
       </span>
+    </>
+  )
+  const card = "flex h-full items-start gap-4 rounded-lg border bg-white p-5"
+  return to ? (
+    <a href={to} className={`${card} transition-colors hover:border-primary`}>
+      {content}
     </a>
+  ) : (
+    <div className={card}>{content}</div>
   )
 }
 
@@ -124,11 +141,11 @@ function OtherAreas({ locale, current }: { locale: Locale; current: FeatureArea 
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURE_AREAS.filter((area) => area !== current).map((area) => (
             <li key={area}>
-              <LinkCard href={href(locale, areaPath(area))} title={m.areas[area].name} body={areaText(m.areas[area].h1)} />
+              <LinkCard href={pageHref(locale, area)} title={m.areas[area].name} body={areaText(m.areas[area].h1)} />
             </li>
           ))}
           <li>
-            <LinkCard href={href(locale, "/toolkits")} title="Toolkits" body={getMessages(locale).toolkits.hub.h1(TOOLKIT_COUNT)} />
+            <LinkCard href={pageHref(locale, "toolkits")} title="Toolkits" body={getMessages(locale).toolkits.hub.h1(TOOLKIT_COUNT)} />
           </li>
         </ul>
       </div>
@@ -167,7 +184,7 @@ export function FeaturesHomeSection({ locale }: { locale: Locale }) {
           {HOME_AREAS.map((area) => (
             <li key={area} className="flex flex-col rounded-xl border bg-white p-6">
               <h3 className="text-lg font-semibold tracking-tight">
-                <a href={href(locale, areaPath(area))} className="hover:text-primary">
+                <a href={pageHref(locale, area)} className="hover:text-primary">
                   {m.areas[area].name}
                 </a>
               </h3>
@@ -176,15 +193,22 @@ export function FeaturesHomeSection({ locale }: { locale: Locale }) {
                 {HOME_PICKS[area]
                   .map((slug) => findCapability(area, slug))
                   .filter((capability): capability is Capability => Boolean(capability))
-                  .map((capability) => (
-                    <li key={capability.slug}>
-                      <a href={href(locale, capabilityPath(capability))} className="lp-link">
-                        {capabilityTitle(locale, capability)}
-                      </a>
-                    </li>
-                  ))}
+                  .map((capability) => {
+                    const to = capabilityHref(locale, capability)
+                    return (
+                      <li key={capability.slug}>
+                        {to ? (
+                          <a href={to} className="lp-link">
+                            {capabilityTitle(locale, capability)}
+                          </a>
+                        ) : (
+                          capabilityTitle(locale, capability)
+                        )}
+                      </li>
+                    )
+                  })}
               </ul>
-              <a href={href(locale, areaPath(area))} className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-primary">
+              <a href={pageHref(locale, area)} className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-primary">
                 {t.seeAll(m.areas[area].name)}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -192,12 +216,12 @@ export function FeaturesHomeSection({ locale }: { locale: Locale }) {
           ))}
           <li className="flex flex-col rounded-xl border bg-white p-6">
             <h3 className="text-lg font-semibold tracking-tight">
-              <a href={href(locale, toolkitsHubPath())} className="hover:text-primary">
+              <a href={pageHref(locale, "toolkits")} className="hover:text-primary">
                 {messages.toolkits.home.eyebrow}
               </a>
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.cards.toolkits(HOME_TOOL_COUNT, TOOLKIT_COUNT)}</p>
-            <a href={href(locale, toolkitsHubPath())} className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-primary">
+            <a href={pageHref(locale, "toolkits")} className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-primary">
               {t.toolkitsCta(TOOLKIT_COUNT)}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
@@ -216,9 +240,9 @@ export function areaMetadata(locale: Locale, area: FeatureArea) {
   return pageMetadata({
     title: withBrand(areaText(t.metaTitle)),
     description,
-    path: localePath(locale, areaPath(area)),
+    path: pagePath(locale, area)!,
     locale,
-    page: () => areaPath(area),
+    page: area,
   })
 }
 
@@ -240,15 +264,18 @@ export function AreaPage({ locale, area }: { locale: Locale; area: FeatureArea }
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: areaText(t.h1),
+    // Action pages exist in CAPABILITY_LOCALES only: the other languages name the items without a URL.
     itemListElement: areaSlugs(area).map((slug, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: absoluteUrl(localePath(locale, `/${area}/${slug}`)),
+      ...(CAPABILITY_LOCALES.includes(locale)
+        ? { url: absoluteUrl(localePath(locale, `/${area}/${slug}`)) }
+        : { name: capabilityCopy(slug)![locale].title }),
     })),
   }
 
   return (
-    <Page locale={locale} alternatePath={() => areaPath(area)} jsonLd={[itemList]}>
+    <Page locale={locale} page={area} jsonLd={[itemList]}>
       <Hero
         locale={locale}
         crumbs={[{ name: m.nav }, { name: t.name }]}
@@ -261,10 +288,15 @@ export function AreaPage({ locale, area }: { locale: Locale; area: FeatureArea }
             <figure>
               <Code>{requestSample(featuredCopy.sample, isCustomerRoute(featuredCopy.sample.path))}</Code>
               <figcaption className="mt-3 text-sm text-muted-foreground">
-                {m.hub.sampleCaption(featuredCopy[locale].title)}{" "}
-                <a href={href(locale, capabilityPath(featured))} className="lp-link">
-                  {m.hub.sampleLink}
-                </a>
+                {m.hub.sampleCaption(featuredCopy[locale].title)}
+                {capabilityHref(locale, featured) && (
+                  <>
+                    {" "}
+                    <a href={capabilityHref(locale, featured)!} className="lp-link">
+                      {m.hub.sampleLink}
+                    </a>
+                  </>
+                )}
               </figcaption>
             </figure>
           )
@@ -275,19 +307,36 @@ export function AreaPage({ locale, area }: { locale: Locale; area: FeatureArea }
         <section className="lp-section border-t">
           <div className="lp-container">
             <h2 className="lp-title mb-3">{m.hub.integrations}</h2>
-            <p className="lp-copy mb-8">{m.hub.integrationsCopy}</p>
+            <p className="lp-copy mb-8">
+              {m.hub.integrationsCopy}{" "}
+              <a href={DOCS_URL} className="lp-link">
+                {m.capability.docs}
+              </a>
+            </p>
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-              {METRICS_INTEGRATIONS.map((integration) => (
-                <li key={integration.slug}>
-                  <a
-                    href={href(locale, metricsIntegrationPath(integration))}
-                    className="flex h-full items-center gap-3 rounded-md border bg-white px-4 py-3 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
-                  >
+              {METRICS_INTEGRATIONS.map((integration) => {
+                // Integrations have no page of their own. The ones with an api-* page link to it, in Portuguese
+                // only: those pages exist in no other language.
+                const apiPage = locale === "pt" ? platformPageForIntegration(integration.slug) : undefined
+                const card = "flex h-full items-center gap-3 rounded-md border bg-white px-4 py-3 text-sm font-medium"
+                const content = (
+                  <>
                     <img src={integrationLogo(integration.slug) ?? ""} alt="" loading="lazy" className="h-6 w-6 shrink-0 object-contain" />
                     {integration.name}
-                  </a>
-                </li>
-              ))}
+                  </>
+                )
+                return (
+                  <li key={integration.slug}>
+                    {apiPage ? (
+                      <a href={withBase(`/${apiPage.slug}`)} className={`${card} transition-colors hover:border-primary`}>
+                        {content}
+                      </a>
+                    ) : (
+                      <div className={card}>{content}</div>
+                    )}
+                  </li>
+                )
+              })}
             </ul>
           </div>
         </section>
@@ -302,7 +351,7 @@ export function AreaPage({ locale, area }: { locale: Locale; area: FeatureArea }
               return (
                 <li key={capability.slug}>
                   <LinkCard
-                    href={href(locale, capabilityPath(capability))}
+                    href={capabilityHref(locale, capability)}
                     title={copy.title}
                     body={copy.tagline}
                     logo={capability.integrations[0] ? integrationLogo(capability.integrations[0]) : undefined}
@@ -338,7 +387,7 @@ export function AreaPage({ locale, area }: { locale: Locale; area: FeatureArea }
   )
 }
 
-// ---------- Pages under an area: a capability or a metrics integration ----------
+// ---------- Pages under an area: a capability ----------
 
 export function areaPageParams(area: FeatureArea) {
   return () => areaSlugs(area).map((slug) => ({ slug }))
@@ -353,24 +402,7 @@ export function areaSlugMetadata(locale: Locale, area: FeatureArea, slug: string
       description: truncate(copy.tagline, 160),
       path: localePath(locale, capabilityPath(capability)),
       locale,
-      // Only the Portuguese text is indexed; the translations stay online for visitors.
-      noindex: locale !== "pt",
-    })
-  }
-  const integration = area === "metrics" && METRICS_INTEGRATIONS.find((item) => item.urlSlug === slug)
-  if (integration) {
-    const t = getMessages(locale).features.metricsIntegration
-    const examples = integration.metrics
-      .slice(0, 3)
-      .map((metric) => metric.title[locale].toLowerCase())
-      .join(", ")
-    return pageMetadata({
-      title: withBrand(t.metaTitle(integration.name)),
-      description: truncate(t.metaDescription(integration.name, integration.metrics.length, examples), 160),
-      path: localePath(locale, metricsIntegrationPath(integration)),
-      locale,
-      // A metric list built from the catalog: online for visitors, out of search results.
-      noindex: true,
+      page: capabilityPaths(capability),
     })
   }
   return {}
@@ -379,8 +411,6 @@ export function areaSlugMetadata(locale: Locale, area: FeatureArea, slug: string
 export function AreaSlugPage({ locale, area, slug }: { locale: Locale; area: FeatureArea; slug: string }) {
   const capability = findCapability(area, slug)
   if (capability) return <CapabilityPage locale={locale} capability={capability} />
-  const integration = METRICS_INTEGRATIONS.find((item) => item.urlSlug === slug)
-  if (area === "metrics" && integration) return <MetricsIntegrationPage locale={locale} integration={integration} />
   return null
 }
 
@@ -410,7 +440,7 @@ function CapabilityPage({ locale, capability }: { locale: Locale; capability: Ca
   return (
     <Page
       locale={locale}
-      alternatePath={() => capabilityPath(capability)}
+      page={capabilityPaths(capability)}
       jsonLd={[
         faqJsonLd(copy.faq),
         breadcrumbJsonLd(locale, [
@@ -513,168 +543,32 @@ function CapabilityPage({ locale, capability }: { locale: Locale; capability: Ca
           <div>
             <h2 className="mb-5 text-xl font-semibold tracking-tight">{t.related}</h2>
             <ul className="space-y-3">
-              {related.map((item) => (
-                <li key={item.slug}>
-                  <a
-                    href={href(locale, capabilityPath(item))}
-                    className="flex items-center justify-between gap-3 rounded-md border bg-white px-4 py-3 font-medium transition-colors hover:border-primary"
-                  >
-                    {capabilityTitle(locale, item)}
-                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
+              {related.map((item) => {
+                const href = capabilityHref(locale, item)
+                return (
+                  <li key={item.slug}>
+                    {href ? (
+                      <a
+                        href={href}
+                        className="flex items-center justify-between gap-3 rounded-md border bg-white px-4 py-3 font-medium transition-colors hover:border-primary"
+                      >
+                        {capabilityTitle(locale, item)}
+                        <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <span className="block rounded-md border bg-white px-4 py-3 font-medium">
+                        {capabilityTitle(locale, item)}
+                      </span>
+                    )}
+                  </li>
+                )
+              })}
             </ul>
-            <a href={href(locale, areaPath(capability.area))} className="lp-link mt-6 inline-flex items-center gap-1.5 text-sm">
+            <a href={pageHref(locale, capability.area)} className="lp-link mt-6 inline-flex items-center gap-1.5 text-sm">
               {t.seeAll(area.name)}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
-        </div>
-      </section>
-    </Page>
-  )
-}
-
-// ---------- Metrics of one integration: /metrics/{integration} ----------
-
-const GROUPS = ["number_v1", "chart_v1", "datatable_v1"] as const
-
-// The request for one catalog metric, with its fields and dimensions as the catalog returns them.
-function metricRequest(metric: MetricsIntegration["metrics"][number], comparison = false) {
-  const item = {
-    id: "m1",
-    reference_key: metric.key,
-    component: metric.component,
-    ...(metric.fields.length ? { metrics: metric.fields } : {}),
-    ...(metric.dimensions.length ? { dimensions: metric.dimensions } : {}),
-  }
-  const body = {
-    customer_integration: "<connection uuid>",
-    start: "2026-10-01",
-    end: "2026-10-31",
-    ...(comparison ? { comparison_start: "2026-09-01", comparison_end: "2026-09-30" } : {}),
-    metrics: [item],
-  }
-  return `POST /api/metrics/get-data
-Authorization: Bearer <merchant token>
-x-customer-token: <customer token>
-
-${JSON.stringify(body, null, 2)}`
-}
-
-function MetricsIntegrationPage({ locale, integration }: { locale: Locale; integration: MetricsIntegration & { urlSlug: string } }) {
-  const m = getMessages(locale).features
-  const t = m.metricsIntegration
-  const area = m.areas.metrics
-  const group = (component: string) => (component === "datagrid_v1" ? "datatable_v1" : component)
-  const numbers = integration.metrics.filter((metric) => metric.component === "number_v1")
-  const headline = numbers[0] ?? integration.metrics[0]
-  // One example of each kind the platform has: a chart, a table and a second number.
-  const examples = [
-    { kind: "chart_v1", metric: integration.metrics.find((metric) => metric.component === "chart_v1") },
-    { kind: "datatable_v1", metric: integration.metrics.find((metric) => group(metric.component) === "datatable_v1") },
-    { kind: "number_v1", metric: numbers[1] },
-  ].filter((example): example is { kind: string; metric: MetricsIntegration["metrics"][number] } => Boolean(example.metric))
-  const others = METRICS_INTEGRATIONS.filter((item) => item.slug !== integration.slug).slice(0, 12)
-
-  return (
-    <Page
-      locale={locale}
-      alternatePath={() => metricsIntegrationPath(integration)}
-      jsonLd={[
-        breadcrumbJsonLd(locale, [
-          { name: area.name, path: areaPath("metrics") },
-          { name: integration.name, path: metricsIntegrationPath(integration) },
-        ]),
-      ]}
-    >
-      <Hero
-        locale={locale}
-        crumbs={[{ name: area.name, path: areaPath("metrics") }, { name: integration.name }]}
-        eyebrow={area.name}
-        h1={t.h1(integration.name)}
-        intro={t.intro(integration.name, integration.metrics.length)}
-        logo={integrationLogo(integration.slug)}
-        aside={
-          <figure>
-            <Code>{metricRequest(headline, headline.component === "number_v1")}</Code>
-            <figcaption className="mt-3 text-sm text-muted-foreground">
-              {headline.component === "number_v1" ? t.comparisonCaption(headline.title[locale]) : t.sampleCaption(headline.title[locale])}
-            </figcaption>
-          </figure>
-        }
-      />
-
-      {examples.length > 0 && (
-        <section className="lp-section border-t">
-          <div className="lp-container">
-            <h2 className="lp-title mb-3">{t.examplesTitle(integration.name)}</h2>
-            <p className="lp-copy mb-10">{t.examplesCopy}</p>
-            <div className="space-y-10">
-              {examples.map(({ kind, metric }) => (
-                <figure key={metric.key} className="grid min-w-0 gap-4 lg:grid-cols-[0.7fr_1.3fr] lg:gap-12">
-                  <div>
-                    <p className="lp-eyebrow mb-2">{t.exampleKinds[kind]}</p>
-                    <h3 className="text-lg font-semibold tracking-tight">{metric.title[locale]}</h3>
-                    {metric.description?.[locale] && (
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{metric.description[locale]}</p>
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <Code>{metricRequest(metric)}</Code>
-                  </div>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {GROUPS.map((component, i) => {
-        const metrics = integration.metrics.filter((metric) => group(metric.component) === component)
-        if (!metrics.length) return null
-        return (
-          <section key={component} className={`lp-section border-t ${i % 2 === 0 ? "bg-muted/40" : ""}`}>
-            <div className="lp-container">
-              <h2 className="lp-title mb-2">{t.groups[component]}</h2>
-              <p className="mb-8 text-sm text-muted-foreground">{t.count(metrics.length)}</p>
-              <ul className="grid gap-px overflow-hidden rounded-xl border bg-border md:grid-cols-2">
-                {metrics.map((metric) => (
-                  <li key={metric.key} className="bg-white px-5 py-4">
-                    <h3 className="font-semibold">{metric.title[locale]}</h3>
-                    {metric.description?.[locale] && (
-                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{metric.description[locale]}</p>
-                    )}
-                    <code className="mt-2 block text-xs text-muted-foreground">{metric.key}</code>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )
-      })}
-
-      <section className="lp-section border-t">
-        <div className="lp-container">
-          <h2 className="mb-6 text-xl font-semibold tracking-tight">{t.others}</h2>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {others.map((item) => (
-              <li key={item.slug}>
-                <a
-                  href={href(locale, metricsIntegrationPath(item))}
-                  className="flex h-full items-center gap-3 rounded-md border bg-white px-4 py-3 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
-                >
-                  <img src={integrationLogo(item.slug) ?? ""} alt="" loading="lazy" className="h-6 w-6 shrink-0 object-contain" />
-                  {item.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a href={href(locale, areaPath("metrics"))} className="lp-link mt-6 inline-flex items-center gap-1.5 text-sm">
-            {m.capability.seeAll(area.name)}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
         </div>
       </section>
     </Page>

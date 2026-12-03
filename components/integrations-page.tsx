@@ -11,12 +11,14 @@ import { getMessages } from "@/lib/messages"
 import { PLATFORM_PAGES } from "@/lib/plataformas"
 import { pageMetadata } from "@/lib/seo"
 
+// The list exists in Portuguese only (PAGES in lib/i18n.ts): the translations were taken offline on 03/12/2026 and
+// their texts stay in lib/messages for a reviewed comeback.
 export function integrationsMetadata(locale: Locale) {
   const t = getMessages(locale).meta
   return pageMetadata({
     title: t.integrationsTitle(CATALOG_COUNT),
     description: t.integrationsDescription(CATALOG_COUNT),
-    path: pagePath(locale, "integrations"),
+    path: pagePath(locale, "integrations")!,
     locale,
     page: "integrations",
     imageAlt: t.ogImageAlt(CATALOG_COUNT),
@@ -55,7 +57,7 @@ export function IntegrationsPage({ locale }: { locale: Locale }) {
                     >
                       <img src={integrationLogoSrc(page.logo)} alt="" className="h-8 w-8 shrink-0 object-contain" />
                       <span>
-                        <span className="block font-semibold">{t.apiOf(page.platform)}</span>
+                        <span className="block font-semibold">{t.apiOf(page.platform, page.feminine)}</span>
                         <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
                           {page.metrics.slice(0, 3).join(", ")}
                         </span>

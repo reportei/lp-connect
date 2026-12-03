@@ -15,37 +15,41 @@ export const LOCALE_INFO: Record<Locale, { label: string; hreflang: string; og: 
 // Order of the language picker.
 export const SWITCHER_ORDER: Locale[] = ["en", "es", "fr", "pt"]
 
-// The pages that exist in every language, each with its path per locale (without the locale prefix).
-export const TRANSLATED_PAGES = {
+// The path of one page per locale (without the locale prefix). A locale that is missing has no version of the page.
+export type LocalePaths = Partial<Record<Locale, string>>
+
+// The pages that exist in more than Portuguese, or that a link from another language may point to, with the
+// languages in which each one exists. Every version listed here is online and indexed: after Google's manual action
+// for thin content on reportei.com (03/12/2026), the thin translations were taken offline (the Worker answers 410)
+// instead of kept online with noindex. Their texts stay in lib/messages and lib/features/copy, so a page comes back
+// by adding its locale here, its route file and a human review of the text.
+export const PAGES = {
   home: { pt: "/", en: "/", es: "/", fr: "/" },
-  integrations: { pt: "/integracoes", en: "/integrations", es: "/integraciones", fr: "/integrations" },
-} satisfies Record<string, Record<Locale, string>>
-
-export type TranslatedPage = keyof typeof TRANSLATED_PAGES
-
-// Pages that exist in some languages only, each with its path per locale (without the locale prefix).
-// In the other languages the picker goes to that language's home.
-export const PARTIAL_PAGES = {
+  integrations: { pt: "/integracoes" },
+  toolkits: { pt: "/toolkits", en: "/toolkits" },
+  posts: { pt: "/posts", en: "/posts" },
+  ads: { pt: "/ads", en: "/ads" },
+  metrics: { pt: "/metrics", en: "/metrics" },
+  llm: { pt: "/llm", en: "/llm" },
   pricing: { pt: "/precos", en: "/pricing" },
   zernioAlternative: { pt: "/alternativa-zernio", en: "/zernio-alternative" },
   composioAlternative: { pt: "/alternativa-composio", en: "/composio-alternative" },
   ayrshareAlternative: { en: "/ayrshare-alternative" },
   unifiedApisGuide: { en: "/guides/unified-marketing-apis" },
-} satisfies Record<string, Partial<Record<Locale, string>>>
+} satisfies Record<string, LocalePaths>
 
-export type PartialPage = keyof typeof PARTIAL_PAGES
+export type SitePage = keyof typeof PAGES
 
-// Path inside the site of a partial page in one language, or null when it has no version there.
-export function partialPagePath(locale: Locale, page: PartialPage) {
-  const path = (PARTIAL_PAGES[page] as Partial<Record<Locale, string>>)[locale]
-  return path ? localePath(locale, path) : null
-}
+// The action pages (/{area}/{slug}) exist in these languages only. Elsewhere an action is named without a link:
+// sending a visitor from another language to a Portuguese action page is not a navigation we want.
+export const CAPABILITY_LOCALES: readonly Locale[] = ["pt"]
 
-// The partial page whose Portuguese version lives at this slug, if any.
-export function partialPageForSlug(slug: string) {
-  return (Object.keys(PARTIAL_PAGES) as PartialPage[]).find(
-    (page) => (PARTIAL_PAGES[page] as Partial<Record<Locale, string>>).pt === `/${slug}`,
-  )
+const pathsOf = (page: SitePage | LocalePaths): LocalePaths => (typeof page === "string" ? PAGES[page] : page)
+
+// The languages in which a page exists, in LOCALES order.
+export function pageLocales(page: SitePage | LocalePaths): Locale[] {
+  const paths = pathsOf(page)
+  return LOCALES.filter((locale) => paths[locale] !== undefined)
 }
 
 // Path inside the site, without the /connect base.
@@ -54,13 +58,29 @@ export function localePath(locale: Locale, path: string) {
   return path === "/" ? `/${locale}` : `/${locale}${path}`
 }
 
-export function pagePath(locale: Locale, page: TranslatedPage) {
-  return localePath(locale, TRANSLATED_PAGES[page][locale])
+// Path inside the site of a page in one language, or null when it has no version there.
+export function pagePath(locale: Locale, page: SitePage | LocalePaths) {
+  const path = pathsOf(page)[locale]
+  return path === undefined ? null : localePath(locale, path)
 }
 
-// Root-relative href with the /connect base, for <a>.
-export function pageHref(locale: Locale, page: TranslatedPage, hash = "") {
-  return withBase(pagePath(locale, page)) + hash
+// The language a navigation link from `locale` lands in: the same one when the page exists there, else English,
+// else Portuguese.
+export function linkLocale(locale: Locale, page: SitePage): Locale {
+  const locales = pageLocales(page)
+  if (locales.includes(locale)) return locale
+  return locales.includes("en") ? "en" : DEFAULT_LOCALE
+}
+
+// Root-relative href with the /connect base, for <a>: the page in the reader's language when it exists there, else
+// the English version, else the Portuguese one. Every navigation link to a page of PAGES goes through here.
+export function pageHref(locale: Locale, page: SitePage, hash = "") {
+  return withBase(pagePath(linkLocale(locale, page), page)!) + hash
+}
+
+// The page of PAGES whose Portuguese version lives at this slug, if any.
+export function pageForSlug(slug: string) {
+  return (Object.keys(PAGES) as SitePage[]).find((page) => pathsOf(page).pt === `/${slug}`)
 }
 
 const APP_ORIGIN = "https://app.connect.reportei.com"
@@ -81,29 +101,16 @@ export function formatNumber(locale: Locale, value: number) {
   return new Intl.NumberFormat(LOCALE_INFO[locale].hreflang).format(value)
 }
 
-// The path of one page in each locale, without the locale prefix. Used by the toolkit pages, which are
-// generated per slug and keep the same path in every language.
-export type AlternatePath = (locale: Locale) => string
-
-// Where the language picker sends each locale: the same page when it is translated, else that language's home.
-export function languageLinks(
-  page?: TranslatedPage,
-  alternatePath?: AlternatePath,
-  partial?: PartialPage,
-): Record<Locale, string> {
+// Where the language picker sends each locale: the same page where it exists, else that language's home.
+// `page` is a page of PAGES, or the paths of a page that is not there (an action page, in Portuguese only).
+export function languageLinks(page: SitePage | LocalePaths = "home"): Record<Locale, string> {
   return Object.fromEntries(
-    LOCALES.map((locale) => {
-      if (partial) {
-        const path = partialPagePath(locale, partial)
-        return [locale, path ? withBase(path) : pageHref(locale, "home")]
-      }
-      return [locale, alternatePath ? withBase(localePath(locale, alternatePath(locale))) : pageHref(locale, page ?? "home")]
-    }),
+    LOCALES.map((locale) => [locale, withBase(pagePath(locale, page) ?? pagePath(locale, "home")!)]),
   ) as Record<Locale, string>
 }
 
 // The price page where it exists, the price section of the home elsewhere.
 export function pricingHref(locale: Locale) {
-  const path = partialPagePath(locale, "pricing")
+  const path = pagePath(locale, "pricing")
   return path ? withBase(path) : pageHref(locale, "home", "#precos")
 }

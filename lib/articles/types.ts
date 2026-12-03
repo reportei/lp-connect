@@ -2,7 +2,7 @@
 // Text fields accept two inline marks: **bold** and [label](url). A url starting with "/" is a path inside the
 // site (without /connect), anything else is external.
 
-import type { PartialPage } from "@/lib/i18n"
+import type { SitePage } from "@/lib/i18n"
 
 export type ArticleBlock =
   | string
@@ -19,7 +19,7 @@ export type ArticleFaq = { q: string; a: string }
 export type Article = {
   // Path inside the site, with the locale prefix: "/en/composio-alternative".
   path: string
-  partial: PartialPage
+  partial: SitePage
   title: string
   description: string
   eyebrow: string

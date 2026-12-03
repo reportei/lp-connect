@@ -1,73 +1,50 @@
 import type { MetadataRoute } from "next"
 import { ALTERNATIVE_PAGES } from "@/lib/alternativas"
 import { GUIDES } from "@/lib/guias"
-import { LOCALES, PARTIAL_PAGES, TRANSLATED_PAGES, localePath, pagePath, partialPageForSlug, partialPagePath, type PartialPage, type TranslatedPage } from "@/lib/i18n"
-import { FEATURE_AREAS, PUBLISHED_CAPABILITIES, areaPath, capabilityPath } from "@/lib/features"
+import { PAGES, pageForSlug, pageLocales, pagePath, type SitePage } from "@/lib/i18n"
+import { PUBLISHED_CAPABILITIES, capabilityPath } from "@/lib/features"
 import { PLATFORM_PAGES } from "@/lib/plataformas"
-import { toolkitsHubPath } from "@/lib/toolkits"
-import { absoluteUrl, languageAlternates, partialAlternates } from "@/lib/seo"
+import { absoluteUrl, languageAlternates } from "@/lib/seo"
 
 export const dynamic = "force-static"
 
-// Date of the last content change in the partial pages. Move it when one of them changes.
+// Date of the last content change in the price page and the comparisons. Move it when one of them changes.
 const PARTIAL_PAGES_UPDATED = "2026-12-01"
+const DATED: SitePage[] = ["pricing", "zernioAlternative", "composioAlternative", "ayrshareAlternative", "unifiedApisGuide"]
+const PRIORITY: Partial<Record<SitePage, number>> = { home: 1, pricing: 0.9, toolkits: 0.8, posts: 0.8, ads: 0.8, metrics: 0.8, llm: 0.8 }
 
 // Only pages written for people go here. On 03/12/2026 Google applied a manual action to all of reportei.com for
-// thin content; the toolkit, tool and LLM model pages were removed (the Worker answers 410) and the generated
-// pages that stay online for visitors (metrics per integration, translations of the capability pages) are noindex.
+// thin content; the pages generated in series and the thin translations were taken offline (the Worker answers 410).
+// Every page that is online is indexed, except the old trial form (/teste-gratuito), which is not listed.
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Every language version of a translated page is listed, each carrying the full set of alternates.
-  const translated = (Object.keys(TRANSLATED_PAGES) as TranslatedPage[]).flatMap((page) =>
-    LOCALES.map((locale) => ({
-      url: absoluteUrl(pagePath(locale, page)),
+  // Every language version of the pages in PAGES, each carrying the alternates of the other versions. A page with a
+  // single version has no alternates.
+  const pages = (Object.keys(PAGES) as SitePage[]).flatMap((page) => {
+    const languages = languageAlternates(page)
+    return pageLocales(page).map((locale) => ({
+      url: absoluteUrl(pagePath(locale, page)!),
+      ...(DATED.includes(page) ? { lastModified: PARTIAL_PAGES_UPDATED } : {}),
       changeFrequency: "monthly" as const,
-      priority: page === "home" ? 1 : 0.7,
-      alternates: { languages: languageAlternates(page) },
-    })),
-  )
+      priority: PRIORITY[page] ?? 0.7,
+      ...(languages ? { alternates: { languages } } : {}),
+    }))
+  })
 
-  // Comparisons with an English version are listed with the partial pages below.
+  // Pages in Portuguese only. Comparisons with an English version are listed with PAGES above.
   const portugueseOnly = [
     "/clientes/leadster",
     ...PLATFORM_PAGES.map((page) => `/${page.slug}`),
-    ...ALTERNATIVE_PAGES.filter((page) => !partialPageForSlug(page.slug)).map((page) => `/${page.slug}`),
+    ...ALTERNATIVE_PAGES.filter((page) => !pageForSlug(page.slug)).map((page) => `/${page.slug}`),
     "/guias",
     ...GUIDES.map((guide) => `/guias/${guide.slug}`),
   ].map((path) => ({ url: absoluteUrl(path), changeFrequency: "monthly" as const, priority: 0.7 }))
 
-  // Pages that exist in some languages only: the price page and the English comparisons.
-  const partial = (Object.keys(PARTIAL_PAGES) as PartialPage[]).flatMap((page) =>
-    LOCALES.flatMap((locale) => {
-      const path = partialPagePath(locale, page)
-      if (!path) return []
-      return [
-        {
-          url: absoluteUrl(path),
-          lastModified: PARTIAL_PAGES_UPDATED,
-          changeFrequency: "monthly" as const,
-          priority: page === "pricing" ? 0.9 : 0.7,
-          alternates: { languages: partialAlternates(page) },
-        },
-      ]
-    }),
-  )
-
-  // Area hubs (/posts, /ads, /metrics, /llm) and the toolkits hub exist in every language.
-  const hubs = [...FEATURE_AREAS.map(areaPath), toolkitsHubPath()].flatMap((path) =>
-    LOCALES.map((locale) => ({
-      url: absoluteUrl(localePath(locale, path)),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-      alternates: { languages: languageAlternates(() => path) },
-    })),
-  )
-
-  // Capability pages are indexed in Portuguese only: the other languages are noindex.
+  // Action pages exist in Portuguese only (CAPABILITY_LOCALES).
   const capabilities = PUBLISHED_CAPABILITIES.map((capability) => ({
     url: absoluteUrl(capabilityPath(capability)),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }))
 
-  return [...translated, ...partial, ...portugueseOnly, ...hubs, ...capabilities]
+  return [...pages, ...portugueseOnly, ...capabilities]
 }

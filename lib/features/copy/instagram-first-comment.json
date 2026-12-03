@@ -104,7 +104,7 @@
     ],
     "rules": [
       "first_comment aceita até 2200 caracteres.",
-      "Só vale em format feed e reels. Story não aceita.",
+      "Só vale em format feed e reels. No story, o bloco instagram aceita apenas collaborators, e a chamada com first_comment é recusada.",
       "O comentário é publicado pela própria conta, logo após o post.",
       "A resposta é 202: a publicação roda em segundo plano. Acompanhe pelo GET /posts/{uuid}.",
       "external_reference é obrigatório e Idempotency-Key evita duplicar."
@@ -119,8 +119,8 @@
         "body": "Uma loja publica o produto e comenta o link de compra ou o cupom logo em seguida."
       },
       {
-        "title": "Agente de IA",
-        "body": "Um agente gera legenda e comentário separados e publica os dois em uma só chamada."
+        "title": "Franquias com perfis regionais",
+        "body": "O mesmo post sai no perfil de cada unidade, e o primeiro comentário traz o endereço e o horário daquela loja."
       }
     ],
     "faq": [
@@ -129,12 +129,12 @@
         "a": "A própria conta conectada, logo após o post."
       },
       {
-        "q": "Posso usar em stories?",
-        "a": "Não. first_comment só vale em feed e reels."
+        "q": "Tem primeiro comentário no Threads?",
+        "a": "Sim, com threads.first_comment no mesmo POST /posts, até 500 caracteres e só no feed. No Instagram, o limite de instagram.first_comment é 2200 caracteres."
       },
       {
-        "q": "Qual o tamanho máximo?",
-        "a": "Até 2200 caracteres."
+        "q": "O GET /posts/{uuid} mostra se o comentário saiu?",
+        "a": "A resposta não tem um campo próprio para o comentário. Ela devolve o bloco instagram que você enviou, com o first_comment, e o status do post."
       }
     ]
   },
@@ -150,7 +150,7 @@
     ],
     "rules": [
       "first_comment takes up to 2200 characters.",
-      "It only works on format feed and reels. Stories do not accept it.",
+      "It only works on format feed and reels. On a story, the instagram block accepts only collaborators, and a call with first_comment is refused.",
       "The comment is posted by the account itself, right after the post.",
       "The answer is 202: publishing runs in the background. Follow it with GET /posts/{uuid}.",
       "external_reference is required and Idempotency-Key avoids duplicating."
@@ -165,8 +165,8 @@
         "body": "A store publishes the product and comments the purchase link or coupon right after."
       },
       {
-        "title": "AI agent",
-        "body": "An agent generates caption and comment separately and publishes both in one call."
+        "title": "Franchises with local profiles",
+        "body": "The same post goes out on each location's profile, and the first comment carries that store's address and opening hours."
       }
     ],
     "faq": [
@@ -175,12 +175,12 @@
         "a": "The connected account itself, right after the post."
       },
       {
-        "q": "Can I use it on stories?",
-        "a": "No. first_comment only works on feed and reels."
+        "q": "Is there a first comment on Threads?",
+        "a": "Yes, with threads.first_comment in the same POST /posts, up to 500 characters and on feed only. On Instagram, instagram.first_comment goes up to 2200 characters."
       },
       {
-        "q": "What is the maximum length?",
-        "a": "Up to 2200 characters."
+        "q": "Does GET /posts/{uuid} show whether the comment went out?",
+        "a": "The response has no field for the comment itself. It returns the instagram block you sent, with first_comment, and the post status."
       }
     ]
   },
@@ -196,7 +196,7 @@
     ],
     "rules": [
       "first_comment acepta hasta 2200 caracteres.",
-      "Solo vale en format feed y reels. Los stories no lo aceptan.",
+      "Solo vale en format feed y reels. En el story, el bloque instagram acepta solo collaborators, y la llamada con first_comment se rechaza.",
       "El comentario lo publica la propia cuenta, justo después del post.",
       "La respuesta es 202: la publicación corre en segundo plano. Síguela con GET /posts/{uuid}.",
       "external_reference es obligatorio e Idempotency-Key evita duplicar."
@@ -211,8 +211,8 @@
         "body": "Una tienda publica el producto y comenta el link de compra o el cupón justo después."
       },
       {
-        "title": "Agente de IA",
-        "body": "Un agente genera leyenda y comentario por separado y publica ambos en una sola llamada."
+        "title": "Franquicias con perfiles locales",
+        "body": "El mismo post sale en el perfil de cada local, y el primer comentario lleva la dirección y el horario de esa tienda."
       }
     ],
     "faq": [
@@ -221,12 +221,12 @@
         "a": "La propia cuenta conectada, justo después del post."
       },
       {
-        "q": "¿Puedo usarlo en stories?",
-        "a": "No. first_comment solo vale en feed y reels."
+        "q": "¿Hay primer comentario en Threads?",
+        "a": "Sí, con threads.first_comment en el mismo POST /posts, hasta 500 caracteres y solo en el feed. En Instagram, instagram.first_comment llega hasta 2200 caracteres."
       },
       {
-        "q": "¿Cuál es el tamaño máximo?",
-        "a": "Hasta 2200 caracteres."
+        "q": "¿GET /posts/{uuid} muestra si el comentario salió?",
+        "a": "La respuesta no tiene un campo propio para el comentario. Devuelve el bloque instagram que enviaste, con first_comment, y el status del post."
       }
     ]
   },
@@ -242,7 +242,7 @@
     ],
     "rules": [
       "first_comment accepte jusqu'à 2200 caractères.",
-      "Il ne vaut qu'en format feed et reels. Les stories ne l'acceptent pas.",
+      "Il ne vaut qu'en format feed et reels. Sur une story, le bloc instagram n'accepte que collaborators, et un appel avec first_comment est refusé.",
       "Le commentaire est publié par le compte lui-même, juste après le post.",
       "La réponse est 202 : la publication tourne en arrière-plan. Suivez-la avec GET /posts/{uuid}.",
       "external_reference est obligatoire et Idempotency-Key évite de dupliquer."
@@ -257,8 +257,8 @@
         "body": "Une boutique publie le produit et commente le lien d'achat ou le code promo juste après."
       },
       {
-        "title": "Agent IA",
-        "body": "Un agent génère légende et commentaire séparément et publie les deux en un seul appel."
+        "title": "Franchises avec profils locaux",
+        "body": "Le même post sort sur le profil de chaque magasin, et le premier commentaire donne l'adresse et les horaires de ce magasin."
       }
     ],
     "faq": [
@@ -267,12 +267,12 @@
         "a": "Le compte connecté lui-même, juste après le post."
       },
       {
-        "q": "Puis-je l'utiliser sur les stories ?",
-        "a": "Non. first_comment ne vaut qu'en feed et reels."
+        "q": "Y a-t-il un premier commentaire sur Threads ?",
+        "a": "Oui, avec threads.first_comment dans le même POST /posts, 500 caractères max et en feed uniquement. Sur Instagram, instagram.first_comment va jusqu'à 2200 caractères."
       },
       {
-        "q": "Quelle est la taille maximale ?",
-        "a": "Jusqu'à 2200 caractères."
+        "q": "GET /posts/{uuid} indique-t-il si le commentaire est parti ?",
+        "a": "La réponse n'a pas de champ propre au commentaire. Elle renvoie le bloc instagram que vous avez envoyé, avec first_comment, et le status du post."
       }
     ]
   }

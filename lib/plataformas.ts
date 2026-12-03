@@ -8,6 +8,8 @@ export type PlatformFaq = { q: string; a: string }
 export type PlatformPage = {
   slug: string
   platform: string
+  // O nome é feminino em português ("a Kiwify", "da Nuvemshop"). Sem o campo, masculino ("o iFood").
+  feminine?: boolean
   logo: string
   title: string
   description: string
@@ -62,7 +64,7 @@ export const PLATFORM_PAGES: PlatformPage[] = [
     ],
     extra: {
       title: "Também publica",
-      body: "Pelas mesmas contas conectadas, seu produto agenda e publica posts no Instagram e no Facebook dos seus clientes pela API do Connect.",
+      body: "Pelas mesmas contas conectadas, seu produto publica posts no Instagram e no Facebook dos seus clientes pela API do Connect.",
     },
     useCases: [
       {
@@ -448,6 +450,7 @@ export const PLATFORM_PAGES: PlatformPage[] = [
   {
     slug: "api-nuvemshop",
     platform: "Nuvemshop",
+    feminine: true,
     logo: "nuvem_shop",
     title: "API da Nuvemshop para o seu produto | Reportei Connect",
     description:
@@ -589,6 +592,7 @@ export const PLATFORM_PAGES: PlatformPage[] = [
   {
     slug: "api-kommo",
     platform: "Kommo",
+    feminine: true,
     logo: "kommo",
     title: "API da Kommo para o seu produto | Reportei Connect",
     description:
@@ -636,6 +640,7 @@ export const PLATFORM_PAGES: PlatformPage[] = [
   {
     slug: "api-hotmart",
     platform: "Hotmart",
+    feminine: true,
     logo: "hotmart",
     title: "API da Hotmart para o seu produto | Reportei Connect",
     description:
@@ -683,6 +688,7 @@ export const PLATFORM_PAGES: PlatformPage[] = [
   {
     slug: "api-kiwify",
     platform: "Kiwify",
+    feminine: true,
     logo: "kiwify",
     title: "API da Kiwify para o seu produto | Reportei Connect",
     description:
@@ -730,6 +736,7 @@ export const PLATFORM_PAGES: PlatformPage[] = [
   {
     slug: "api-shopify",
     platform: "Shopify",
+    feminine: true,
     logo: "shopify",
     title: "API da Shopify para o seu produto | Reportei Connect",
     description:
@@ -776,6 +783,38 @@ export const PLATFORM_PAGES: PlatformPage[] = [
   },
 ]
 
+// Artigo e contrações do nome da plataforma no texto em português: "da Kiwify", "no iFood", "A Shopify".
+export function ptArticles(page: Pick<PlatformPage, "feminine">) {
+  return page.feminine ? { de: "da", em: "na", o: "A" } : { de: "do", em: "no", o: "O" }
+}
+
 export function findPlatformPage(slug: string) {
   return PLATFORM_PAGES.find((page) => page.slug === slug)
+}
+
+// The api-* page of an integration of the metrics catalog (lib/features/metrics.json), by the catalog slug.
+// The two lists come from different sources and share no key, so the pairs are written here.
+const PAGE_BY_METRICS_SLUG: Record<string, string> = {
+  instagram_business: "api-instagram",
+  facebook_ads: "api-meta-ads",
+  google_adwords: "api-google-ads",
+  tiktok_ads: "api-tiktok-ads",
+  linkedin_ads: "api-linkedin-ads",
+  google_analytics_4: "api-google-analytics-4",
+  rdstation: "api-rd-station",
+  rd_crm: "api-rd-station",
+  hubspot_marketing: "api-hubspot",
+  hubspot_crm: "api-hubspot",
+  nuvem_shop: "api-nuvemshop",
+  ifood: "api-ifood",
+  pipedrive: "api-pipedrive",
+  kommo: "api-kommo",
+  hotmart: "api-hotmart",
+  kiwify: "api-kiwify",
+  shopify: "api-shopify",
+}
+
+export function platformPageForIntegration(metricsSlug: string) {
+  const slug = PAGE_BY_METRICS_SLUG[metricsSlug]
+  return slug ? findPlatformPage(slug) : undefined
 }

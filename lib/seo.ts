@@ -1,16 +1,5 @@
 import type { Metadata } from "next"
-import {
-  DEFAULT_LOCALE,
-  LOCALE_INFO,
-  LOCALES,
-  localePath,
-  pagePath,
-  partialPagePath,
-  type AlternatePath,
-  type Locale,
-  type PartialPage,
-  type TranslatedPage,
-} from "@/lib/i18n"
+import { DEFAULT_LOCALE, LOCALE_INFO, pageLocales, pagePath, type Locale, type LocalePaths, type SitePage } from "@/lib/i18n"
 
 // Public address of the LP. The pages live under reportei.com to inherit the domain's authority.
 export const SITE_URL = "https://reportei.com/connect"
@@ -27,25 +16,15 @@ export function absoluteUrl(path: string) {
   return path === "/" ? SITE_URL : `${SITE_URL}${path}`
 }
 
-// x-default sends visitors whose language is none of ours to the English version.
-export function languageAlternates(page: TranslatedPage | AlternatePath) {
-  const path = (locale: Locale) =>
-    typeof page === "function" ? localePath(locale, page(locale)) : pagePath(locale, page)
+// hreflang between the versions of a page, which all exist and are indexed (see PAGES in lib/i18n.ts). A page with a
+// single version announces none. x-default sends visitors whose language is none of ours to the English version, or
+// to the Portuguese one when there is no English version.
+export function languageAlternates(page: SitePage | LocalePaths) {
+  const locales = pageLocales(page)
+  if (locales.length < 2) return undefined
   const languages: Record<string, string> = {}
-  for (const locale of LOCALES) languages[LOCALE_INFO[locale].hreflang] = absoluteUrl(path(locale))
-  languages["x-default"] = absoluteUrl(path("en"))
-  return languages
-}
-
-// hreflang of a page that exists in some languages only. x-default is the English version when there is one.
-export function partialAlternates(page: PartialPage) {
-  const languages: Record<string, string> = {}
-  for (const locale of LOCALES) {
-    const path = partialPagePath(locale, page)
-    if (path) languages[LOCALE_INFO[locale].hreflang] = absoluteUrl(path)
-  }
-  const fallback = partialPagePath("en", page) ?? partialPagePath(DEFAULT_LOCALE, page)
-  if (fallback) languages["x-default"] = absoluteUrl(fallback)
+  for (const locale of locales) languages[LOCALE_INFO[locale].hreflang] = absoluteUrl(pagePath(locale, page)!)
+  languages["x-default"] = absoluteUrl(pagePath(locales.includes("en") ? "en" : DEFAULT_LOCALE, page)!)
   return languages
 }
 
@@ -58,39 +37,33 @@ export function pageMetadata({
   path,
   locale = DEFAULT_LOCALE,
   page,
-  partial,
   imageAlt,
   canonical,
-  noindex,
 }: {
   title: string
   description: string
   path: string
   locale?: Locale
-  // Set on pages that exist in every language, so they announce their translations.
-  page?: TranslatedPage | AlternatePath
-  // Set on pages that exist in some languages only.
-  partial?: PartialPage
+  // Set on pages that have versions in other languages (see PAGES), so they announce them.
+  page?: SitePage | LocalePaths
   imageAlt?: string
   canonical?: string
-  // Kept online for visitors but out of search results and of the sitemap.
-  noindex?: boolean
 }): Metadata {
   const url = canonical ?? absoluteUrl(path)
   const image = { ...ogImageBase(locale), alt: imageAlt ?? OG_IMAGE_ALT }
+  const languages = page ? languageAlternates(page) : undefined
   return {
     title,
     description,
-    ...(noindex ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: url,
-      ...(page ? { languages: languageAlternates(page) } : partial ? { languages: partialAlternates(partial) } : {}),
+      ...(languages ? { languages } : {}),
     },
     openGraph: {
       type: "website",
       locale: LOCALE_INFO[locale].og,
-      ...(page
-        ? { alternateLocale: LOCALES.filter((other) => other !== locale).map((other) => LOCALE_INFO[other].og) }
+      ...(languages
+        ? { alternateLocale: pageLocales(page!).filter((other) => other !== locale).map((other) => LOCALE_INFO[other].og) }
         : {}),
       siteName: SITE_NAME,
       url,

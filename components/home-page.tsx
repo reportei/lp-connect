@@ -25,7 +25,7 @@ export function homeMetadata(locale: Locale) {
   return pageMetadata({
     title: t.homeTitle(CATALOG_COUNT),
     description: t.homeDescription(NATIVE_COUNT, TOOLKIT_COUNT),
-    path: pagePath(locale, "home"),
+    path: pagePath(locale, "home")!,
     locale,
     page: "home",
     imageAlt: t.ogImageAlt(CATALOG_COUNT),
@@ -38,7 +38,7 @@ export function HomePage({ locale }: { locale: Locale }) {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "Reportei Connect",
-    url: absoluteUrl(pagePath(locale, "home")),
+    url: absoluteUrl(pagePath(locale, "home")!),
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Web",
     description: m.meta.softwareDescription(NATIVE_COUNT),
