@@ -147,18 +147,12 @@ export function findCapability(area: FeatureArea, slug: string) {
 export const areaPath = (area: FeatureArea) => `/${area}`
 export const capabilityPath = (capability: Capability) => `/${capability.area}/${capability.slug}`
 export const metricsIntegrationPath = (integration: { urlSlug: string }) => `/metrics/${integration.urlSlug}`
-export const llmModelPath = (model: { urlSlug: string }) => `/llm/${model.urlSlug}`
 
-// Every page under an area: its capabilities, plus the integrations (metrics) or models (llm).
+// Every page under an area: its capabilities, plus the integrations (metrics). LLM models have no page of their own.
 export function areaSlugs(area: FeatureArea) {
   const slugs = areaCapabilities(area).map((capability) => capability.slug)
   if (area === "metrics") slugs.push(...METRICS_INTEGRATIONS.map((integration) => integration.urlSlug))
-  if (area === "llm") slugs.push(...LLM_MODELS.map((model) => model.urlSlug))
   const duplicate = slugs.find((slug, i) => slugs.indexOf(slug) !== i)
   if (duplicate) throw new Error(`Two pages under /${area} share the slug ${duplicate}`)
   return slugs
-}
-
-export function allFeaturePaths() {
-  return FEATURE_AREAS.flatMap((area) => [areaPath(area), ...areaSlugs(area).map((slug) => `/${area}/${slug}`)])
 }

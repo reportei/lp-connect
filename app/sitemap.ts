@@ -2,8 +2,9 @@ import type { MetadataRoute } from "next"
 import { ALTERNATIVE_PAGES } from "@/lib/alternativas"
 import { GUIDES } from "@/lib/guias"
 import { LOCALES, PARTIAL_PAGES, TRANSLATED_PAGES, localePath, pagePath, partialPageForSlug, partialPagePath, type PartialPage, type TranslatedPage } from "@/lib/i18n"
-import { allFeaturePaths } from "@/lib/features"
+import { FEATURE_AREAS, PUBLISHED_CAPABILITIES, areaPath, capabilityPath } from "@/lib/features"
 import { PLATFORM_PAGES } from "@/lib/plataformas"
+import { toolkitsHubPath } from "@/lib/toolkits"
 import { absoluteUrl, languageAlternates, partialAlternates } from "@/lib/seo"
 
 export const dynamic = "force-static"
@@ -11,7 +12,9 @@ export const dynamic = "force-static"
 // Date of the last content change in the partial pages. Move it when one of them changes.
 const PARTIAL_PAGES_UPDATED = "2026-12-01"
 
-// The toolkit pages are in their own sitemap, app/sitemap-toolkits.xml.
+// Only pages written for people go here. On 03/12/2026 Google applied a manual action to all of reportei.com for
+// thin content; the toolkit, tool and LLM model pages were removed (the Worker answers 410) and the generated
+// pages that stay online for visitors (metrics per integration, translations of the capability pages) are noindex.
 export default function sitemap(): MetadataRoute.Sitemap {
   // Every language version of a translated page is listed, each carrying the full set of alternates.
   const translated = (Object.keys(TRANSLATED_PAGES) as TranslatedPage[]).flatMap((page) =>
@@ -49,15 +52,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
   )
 
-  // Feature pages keep the same path in every language, so each path yields one entry per locale.
-  const features = allFeaturePaths().flatMap((path) =>
+  // Area hubs (/posts, /ads, /metrics, /llm) and the toolkits hub exist in every language.
+  const hubs = [...FEATURE_AREAS.map(areaPath), toolkitsHubPath()].flatMap((path) =>
     LOCALES.map((locale) => ({
       url: absoluteUrl(localePath(locale, path)),
       changeFrequency: "monthly" as const,
-      priority: path.split("/").length === 2 ? 0.8 : 0.6,
+      priority: 0.8,
       alternates: { languages: languageAlternates(() => path) },
     })),
   )
 
-  return [...translated, ...partial, ...portugueseOnly, ...features]
+  // Capability pages are indexed in Portuguese only: the other languages are noindex.
+  const capabilities = PUBLISHED_CAPABILITIES.map((capability) => ({
+    url: absoluteUrl(capabilityPath(capability)),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }))
+
+  return [...translated, ...partial, ...portugueseOnly, ...hubs, ...capabilities]
 }

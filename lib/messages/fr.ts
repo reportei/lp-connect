@@ -413,7 +413,7 @@ export const fr: Messages = {
     popular: "API les plus demandées",
     apiOf: (platform) => `API ${platform}`,
     catalog: "Plateformes par catégorie",
-    catalogNote: (toolkits) => `La liste montre les intégrations natives et les toolkits qui ont une page sur le site. Les ${num(toolkits)} apps fonctionnent avec le même endpoint.`,
+    catalogNote: (toolkits) => `La liste montre les intégrations natives et une partie des toolkits. Les ${num(toolkits)} apps fonctionnent avec le même endpoint.`,
     comparisons: "Comparatifs",
     versus: (competitor) => `Connect ou ${competitor}`,
   },
@@ -438,7 +438,7 @@ export const fr: Messages = {
       h1: (n) => `${num(n)} apps que votre produit et vos agents IA pilotent via une API`,
       copy: "Votre client connecte son compte une seule fois. Avec la même API, votre produit envoie des messages, crée des tâches, lit des contacts et planifie des réunions, sans intégrer l'API de chaque app.",
       toolCount: (n) => (n === 1 ? "1 tool" : `${n} tools`),
-      stats: (n) => `Voici les toolkits qui ont une page sur le site. Les ${num(n)} apps de Connect fonctionnent avec le même endpoint.`,
+      stats: (n) => `Voici une partie des toolkits. Les ${num(n)} apps de Connect fonctionnent avec le même endpoint.`,
     },
     categories: {
       communication: "Communication",

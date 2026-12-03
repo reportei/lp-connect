@@ -1,14 +1,14 @@
 import type React from "react"
-import { ArrowRight, Check, CheckCircle2, Info, Plug, X } from "lucide-react"
+import { ArrowRight, CheckCircle2, Info, Plug } from "lucide-react"
 import { FaqList, faqJsonLd } from "@/components/platform-page"
 import { Breadcrumb, Page, breadcrumbJsonLd, truncate, withBrand } from "@/components/toolkit-pages"
 import { withBase } from "@/lib/base-path"
 import { HOME_TOOL_COUNT, NATIVE_COUNT, TOOLKIT_COUNT } from "@/lib/catalog"
-import { appUrl, formatNumber, localePath, type Locale } from "@/lib/i18n"
+import { appUrl, localePath, type Locale } from "@/lib/i18n"
 import { fill } from "@/lib/fill"
 import { getMessages } from "@/lib/messages"
 import { absoluteUrl, pageMetadata } from "@/lib/seo"
-import { TOOLKITS, findTool, findToolkit, toolPath, toolText, toolkitsHubPath } from "@/lib/toolkits"
+import { toolkitsHubPath } from "@/lib/toolkits"
 import {
   FEATURE_AREAS,
   LLM_MODELS,
@@ -22,11 +22,9 @@ import {
   findCapability,
   integrationLogo,
   integrationName,
-  llmModelPath,
   metricsIntegrationPath,
   type Capability,
   type FeatureArea,
-  type LlmModelPage,
   type MetricsIntegration,
 } from "@/lib/features"
 
@@ -154,22 +152,10 @@ const HOME_PICKS: Record<FeatureArea, string[]> = {
 // The home shows three areas and the toolkits; the LLM area stays in the footer and in the docs.
 const HOME_AREAS = ["metrics", "posts", "ads"] as const
 
-// Tools linked from the toolkits card, as [toolkit, tool] URL slugs.
-const HOME_TOOL_PICKS = [
-  ["whatsapp", "send-message"],
-  ["jira", "create-issue"],
-  ["google-calendar", "create-event"],
-] as const
-
 export function FeaturesHomeSection({ locale }: { locale: Locale }) {
   const messages = getMessages(locale)
   const m = messages.features
   const t = m.home
-  const toolLinks = HOME_TOOL_PICKS.flatMap(([toolkitSlug, toolSlug]) => {
-    const toolkit = findToolkit(toolkitSlug)
-    const tool = toolkit && findTool(toolkit, toolSlug)
-    return toolkit && tool ? [{ path: toolPath(toolkit, tool), label: `${toolkit.name}: ${toolText(toolkit, tool, locale).name}` }] : []
-  })
   return (
     <section id="funcionalidades" className="lp-section border-t">
       <div className="lp-container">
@@ -211,15 +197,6 @@ export function FeaturesHomeSection({ locale }: { locale: Locale }) {
               </a>
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.cards.toolkits(HOME_TOOL_COUNT, TOOLKIT_COUNT)}</p>
-            <ul className="mt-5 hidden space-y-2 text-sm md:block">
-              {toolLinks.map((link) => (
-                <li key={link.path}>
-                  <a href={href(locale, link.path)} className="lp-link">
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
             <a href={href(locale, toolkitsHubPath())} className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-primary">
               {t.toolkitsCta(TOOLKIT_COUNT)}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -344,7 +321,11 @@ export function AreaPage({ locale, area }: { locale: Locale; area: FeatureArea }
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {LLM_MODELS.map((model) => (
                 <li key={model.slug}>
-                  <LinkCard href={href(locale, llmModelPath(model))} title={model.name} body={PROVIDER_NAMES[model.provider]} />
+                  {/* Models have no page of their own. */}
+                  <div className="flex h-full flex-col rounded-lg border bg-white p-5">
+                    <span className="font-semibold">{model.name}</span>
+                    <span className="mt-1 text-sm text-muted-foreground">{PROVIDER_NAMES[model.provider]}</span>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -357,7 +338,7 @@ export function AreaPage({ locale, area }: { locale: Locale; area: FeatureArea }
   )
 }
 
-// ---------- Pages under an area: a capability, a metrics integration or an LLM model ----------
+// ---------- Pages under an area: a capability or a metrics integration ----------
 
 export function areaPageParams(area: FeatureArea) {
   return () => areaSlugs(area).map((slug) => ({ slug }))
@@ -372,7 +353,8 @@ export function areaSlugMetadata(locale: Locale, area: FeatureArea, slug: string
       description: truncate(copy.tagline, 160),
       path: localePath(locale, capabilityPath(capability)),
       locale,
-      page: () => capabilityPath(capability),
+      // Only the Portuguese text is indexed; the translations stay online for visitors.
+      noindex: locale !== "pt",
     })
   }
   const integration = area === "metrics" && METRICS_INTEGRATIONS.find((item) => item.urlSlug === slug)
@@ -387,18 +369,8 @@ export function areaSlugMetadata(locale: Locale, area: FeatureArea, slug: string
       description: truncate(t.metaDescription(integration.name, integration.metrics.length, examples), 160),
       path: localePath(locale, metricsIntegrationPath(integration)),
       locale,
-      page: () => metricsIntegrationPath(integration),
-    })
-  }
-  const model = area === "llm" && LLM_MODELS.find((item) => item.urlSlug === slug)
-  if (model) {
-    const t = getMessages(locale).features.llmModel
-    return pageMetadata({
-      title: withBrand(t.metaTitle(model.name)),
-      description: truncate(t.metaDescription(model.name, PROVIDER_NAMES[model.provider]), 160),
-      path: localePath(locale, llmModelPath(model)),
-      locale,
-      page: () => llmModelPath(model),
+      // A metric list built from the catalog: online for visitors, out of search results.
+      noindex: true,
     })
   }
   return {}
@@ -409,8 +381,6 @@ export function AreaSlugPage({ locale, area, slug }: { locale: Locale; area: Fea
   if (capability) return <CapabilityPage locale={locale} capability={capability} />
   const integration = METRICS_INTEGRATIONS.find((item) => item.urlSlug === slug)
   if (area === "metrics" && integration) return <MetricsIntegrationPage locale={locale} integration={integration} />
-  const model = LLM_MODELS.find((item) => item.urlSlug === slug)
-  if (area === "llm" && model) return <LlmModelView locale={locale} model={model} />
   return null
 }
 
@@ -705,110 +675,6 @@ function MetricsIntegrationPage({ locale, integration }: { locale: Locale; integ
             {m.capability.seeAll(area.name)}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
-        </div>
-      </section>
-    </Page>
-  )
-}
-
-// ---------- LLM model: /llm/{model} ----------
-
-function LlmModelView({ locale, model }: { locale: Locale; model: LlmModelPage }) {
-  const m = getMessages(locale).features
-  const t = m.llmModel
-  const area = m.areas.llm
-  const provider = PROVIDER_NAMES[model.provider]
-  const fallback = LLM_MODELS.find((other) => other.provider !== model.provider)
-  const sample = `POST /api/llm/chat/completions
-Authorization: Bearer <merchant token>
-
-${JSON.stringify(
-  {
-    model: model.slug,
-    ...(fallback ? { models: [fallback.slug] } : {}),
-    messages: [{ role: "user", content: "..." }],
-    stream: true,
-  },
-  null,
-  2,
-)}`
-  const specs: [string, React.ReactNode][] = [
-    [t.specs.provider, provider],
-    [t.specs.context, t.specs.tokens(formatNumber(locale, model.context_window))],
-    [t.specs.output, t.specs.tokens(formatNumber(locale, model.max_output_tokens))],
-    [t.specs.tools, model.supports_tools ? <Check className="h-4 w-4 text-emerald-600" aria-label={m.capability.yes} /> : <X className="h-4 w-4 text-muted-foreground" aria-label={m.capability.no} />],
-    [t.specs.vision, model.supports_vision ? <Check className="h-4 w-4 text-emerald-600" aria-label={m.capability.yes} /> : <X className="h-4 w-4 text-muted-foreground" aria-label={m.capability.no} />],
-  ]
-  const capabilities = areaCapabilities("llm")
-
-  return (
-    <Page
-      locale={locale}
-      alternatePath={() => llmModelPath(model)}
-      jsonLd={[
-        breadcrumbJsonLd(locale, [
-          { name: area.name, path: areaPath("llm") },
-          { name: model.name, path: llmModelPath(model) },
-        ]),
-      ]}
-    >
-      <Hero
-        locale={locale}
-        crumbs={[{ name: area.name, path: areaPath("llm") }, { name: model.name }]}
-        eyebrow={provider}
-        h1={t.h1(model.name)}
-        intro={t.intro(model.name, provider)}
-        aside={
-          <figure>
-            <Code>{sample}</Code>
-            <figcaption className="mt-3 text-sm text-muted-foreground">{t.sampleCaption}</figcaption>
-          </figure>
-        }
-      />
-
-      <section className="lp-section border-t bg-muted/40">
-        <div className="lp-container grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <dl className="divide-y self-start rounded-xl border bg-white">
-            {specs.map(([label, value]) => (
-              <div key={label} className="flex items-center justify-between gap-6 px-5 py-4">
-                <dt className="text-muted-foreground">{label}</dt>
-                <dd className="font-medium">{value}</dd>
-              </div>
-            ))}
-            <div className="flex items-center justify-between gap-6 px-5 py-4">
-              <dt className="text-muted-foreground">model</dt>
-              <dd className="font-mono text-[13px]">{model.slug}</dd>
-            </div>
-          </dl>
-          <div>
-            <h2 className="mb-5 text-xl font-semibold tracking-tight">{m.hub.capabilities}</h2>
-            <ul className="space-y-3">
-              {capabilities.map((capability) => (
-                <li key={capability.slug}>
-                  <a
-                    href={href(locale, capabilityPath(capability))}
-                    className="flex items-center justify-between gap-3 rounded-md border bg-white px-4 py-3 font-medium transition-colors hover:border-primary"
-                  >
-                    {capabilityTitle(locale, capability)}
-                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="lp-section border-t">
-        <div className="lp-container">
-          <h2 className="mb-6 text-xl font-semibold tracking-tight">{t.others}</h2>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {LLM_MODELS.filter((other) => other.slug !== model.slug).map((other) => (
-              <li key={other.slug}>
-                <LinkCard href={href(locale, llmModelPath(other))} title={other.name} body={PROVIDER_NAMES[other.provider]} />
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
     </Page>
