@@ -50,6 +50,8 @@ const FAMILIES = [
     pattern: new RegExp(`^${LANG}metrics/(?:${alternatives(METRICS_INTEGRATIONS.map((integration) => integration.urlSlug))})${PAGE}`),
   },
   { name: "old docs copy (/documentacao)", pattern: new RegExp(`^${LANG}documentacao${PAGE}`) },
+  // Merged into /posts/linkedin-page-post and /posts/instagram-stories: MERGED in worker/index.js redirects them.
+  { name: "merged action pages", pattern: new RegExp(`^${LANG}posts/(?:linkedin-profile-post|facebook-stories)${PAGE}`) },
 ]
 
 function walk(dir, found = []) {

@@ -58,7 +58,7 @@ export function IntegrationsPage({ locale }: { locale: Locale }) {
                     >
                       <img src={integrationLogoSrc(page.logo)} alt="" className="h-8 w-8 shrink-0 object-contain" />
                       <span>
-                        <span className="block font-semibold">{t.apiOf(page.platform)}</span>
+                        <span className="block font-semibold">{t.apiOf(page.platform, page.feminine)}</span>
                         <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
                           {page.metrics.slice(0, 3).join(", ")}
                         </span>

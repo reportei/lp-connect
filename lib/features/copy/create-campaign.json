@@ -132,7 +132,7 @@
   ],
   "pt": {
     "title": "Criar campanha no Meta Ads, no Google Ads e no TikTok Ads",
-    "tagline": "Crie campanhas no Meta Ads, Demand Gen e Performance Max no Google Ads ou de Tráfego, Alcance e Visualizações de vídeo no TikTok Ads com um POST. Nasce pausada e é idempotente.",
+    "tagline": "Crie campanhas no Meta Ads, Google Ads (Demand Gen e Performance Max) e TikTok Ads (Tráfego, Alcance e Visualizações de vídeo) por API. Nascem pausadas.",
     "intro": "Uma chamada cria a campanha na conta de anúncios que o cliente conectou, sem você implementar a API do Meta nem passar pela revisão de app. Você descreve objetivo e orçamento em um vocabulário único e o Connect cuida do token e da tradução. A campanha nasce pausada, então nada gasta até você ativar. No Google Ads, a mesma rota cria campanhas Demand Gen e Performance Max, com orçamento diário e estratégia de lance. No TikTok Ads, a rota cria campanhas de Tráfego, Alcance e Visualizações de vídeo, com orçamento diário ou total opcional: com ele, a campanha reparte o orçamento entre os grupos (CBO); sem ele, cada grupo de anúncios leva o seu.",
     "can": [
       "Escolher o objetivo: awareness, traffic, engagement, leads, app_promotion ou sales.",
@@ -187,7 +187,7 @@
   },
   "en": {
     "title": "Create a campaign on Meta Ads, Google Ads and TikTok Ads",
-    "tagline": "Create Meta Ads campaigns, Google Ads Demand Gen and Performance Max campaigns or TikTok Ads Traffic, Reach and Video views campaigns with one POST. Starts paused, idempotent.",
+    "tagline": "Create Meta Ads, Google Ads (Demand Gen and Performance Max) and TikTok Ads (Traffic, Reach and Video views) campaigns by API. They start paused.",
     "intro": "One call creates the campaign in the ad account your client connected, with no Meta API integration to build and no app review. You describe objective and budget in a single vocabulary and Connect handles the token and the translation. The campaign is created paused, so nothing spends until you activate it. On Google Ads, the same route creates Demand Gen and Performance Max campaigns, with a daily budget and a bidding strategy. On TikTok Ads, the route creates Traffic, Reach and Video views campaigns, with an optional daily or lifetime budget: with it, the campaign shares the budget among its ad groups (CBO); without it, each ad group carries its own.",
     "can": [
       "Pick the objective: awareness, traffic, engagement, leads, app_promotion or sales.",
@@ -242,7 +242,7 @@
   },
   "es": {
     "title": "Crear una campaña en Meta Ads, Google Ads y TikTok Ads",
-    "tagline": "Crea campañas en Meta Ads, Demand Gen y Performance Max en Google Ads o de Tráfico, Alcance y Visualizaciones de video en TikTok Ads con un POST. Nace pausada y es idempotente.",
+    "tagline": "Crea campañas en Meta Ads, Google Ads (Demand Gen y Performance Max) y TikTok Ads (Tráfico, Alcance y Visualizaciones de video) por API. Nacen pausadas.",
     "intro": "Una llamada crea la campaña en la cuenta de anuncios que el cliente conectó, sin implementar la API de Meta ni pasar por la revisión de app. Describes objetivo y presupuesto en un vocabulario único y Connect se encarga del token y de la traducción. La campaña nace pausada, así que nada gasta hasta que la actives. En Google Ads, la misma ruta crea campañas Demand Gen y Performance Max, con presupuesto diario y estrategia de puja. En TikTok Ads, la ruta crea campañas de Tráfico, Alcance y Visualizaciones de video, con presupuesto diario o total opcional: con él, la campaña reparte el presupuesto entre los grupos (CBO); sin él, cada grupo de anuncios lleva el suyo.",
     "can": [
       "Elegir el objetivo: awareness, traffic, engagement, leads, app_promotion o sales.",
@@ -297,7 +297,7 @@
   },
   "fr": {
     "title": "Créer une campagne sur Meta Ads, Google Ads et TikTok Ads",
-    "tagline": "Créez des campagnes Meta Ads, Demand Gen et Performance Max sur Google Ads ou Trafic, Couverture et Vues de vidéo sur TikTok Ads en un POST. En pause, idempotent.",
+    "tagline": "Créez des campagnes Meta Ads, Google Ads (Demand Gen, Performance Max) ou TikTok Ads (Trafic, Couverture, Vues de vidéo) en un POST. En pause, idempotent.",
     "intro": "Un appel crée la campagne dans le compte publicitaire que le client a connecté, sans implémenter l'API Meta ni passer par la revue d'app. Vous décrivez objectif et budget dans un vocabulaire unique et Connect gère le token et la traduction. La campagne est créée en pause : rien ne dépense avant que vous l'activiez. Sur Google Ads, la même route crée des campagnes Demand Gen et Performance Max, avec un budget quotidien et une stratégie d'enchères. Sur TikTok Ads, la route crée des campagnes Trafic, Couverture et Vues de vidéo, avec un budget quotidien ou total facultatif : avec lui, la campagne répartit le budget entre ses groupes (CBO) ; sans lui, chaque groupe d'annonces a le sien.",
     "can": [
       "Choisir l'objectif : awareness, traffic, engagement, leads, app_promotion ou sales.",

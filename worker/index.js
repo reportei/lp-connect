@@ -15,6 +15,15 @@ const GONE = /^\/(?:(?:en|es|fr)\/)?(?:toolkit\/|llm\/|metrics\/)|^\/sitemap-too
 // Pages that moved to another address for good: /documentacao was an old copy of the API docs, which live on
 // developers.reportei.com (the page already named that address as canonical). Keys are paths without the prefix.
 const MOVED = { "/documentacao": "https://developers.reportei.com/connect" }
+// Action pages merged into another one (03/12/2026), in every language: the LinkedIn profile page into the LinkedIn
+// page post, and the Facebook stories page into the Instagram stories one. Like GONE, they only redirect while the
+// file is missing from out/, so a page that exists is never hidden; scripts/check-removed-pages.mjs keeps them out.
+const MERGED = Object.fromEntries(
+  ["", "/en", "/es", "/fr"].flatMap((lang) => [
+    [`${lang}/posts/linkedin-profile-post`, `${lang}/posts/linkedin-page-post`],
+    [`${lang}/posts/facebook-stories`, `${lang}/posts/instagram-stories`],
+  ]),
+)
 // The RSC payload next to each page (/page.txt) is plain text that only the Next router fetches: keep it out of
 // the index. robots.txt and llms*.txt at the root are meant to be read, so they are left alone.
 const RSC_TXT = (pathname) => pathname.endsWith(".txt") && !/^\/(?:robots|llms[^/]*)\.txt$/.test(pathname)
@@ -56,6 +65,9 @@ export default {
     const assetUrl = new URL(url)
     assetUrl.pathname = url.pathname.slice(BASE.length) || "/"
     const response = await env.ASSETS.fetch(new Request(assetUrl, request))
+    if (response.status === 404 && mergedInto(assetUrl.pathname)) {
+      return Response.redirect(`${url.origin}${BASE}${mergedInto(assetUrl.pathname)}${url.search}`, 301)
+    }
     if (response.status === 404 && GONE.test(assetUrl.pathname)) return gone()
 
     // The asset handler redirects /page.html and trailing slashes using paths without the prefix, and with a 307.
@@ -98,6 +110,12 @@ function withCacheHeaders(response, pathname) {
 function movedTo(pathname) {
   const key = pathname.replace(/\/+$/, "").replace(/\.(?:html|txt)$/, "")
   return Object.hasOwn(MOVED, key) ? MOVED[key] : null
+}
+
+// The same normalization for a merged page: with or without the trailing slash, .html or .txt.
+function mergedInto(pathname) {
+  const key = pathname.replace(/\/+$/, "").replace(/\.(?:html|txt)$/, "")
+  return Object.hasOwn(MERGED, key) ? MERGED[key] : null
 }
 
 function gone() {

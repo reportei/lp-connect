@@ -416,7 +416,7 @@ export const pt = {
     copy: (n: number, toolkits: number) =>
       `Métricas de ${n} plataformas de mídia paga, redes sociais, CRM e e-commerce no mesmo formato, e ações em mais ${num(toolkits)} apps com os toolkits.`,
     popular: "APIs mais procuradas",
-    apiOf: (platform: string) => `API do ${platform}`,
+    apiOf: (platform: string, feminine = false) => `API ${feminine ? "da" : "do"} ${platform}`,
     catalog: "Plataformas por categoria",
     catalogNote: (toolkits: number) => `A lista mostra as integrações nativas e uma parte dos toolkits. Os ${num(toolkits)} apps funcionam pelo mesmo endpoint.`,
     comparisons: "Comparativos",
@@ -431,7 +431,7 @@ export const pt = {
       flows: [
         "Agente de mídia lê o ROAS no Meta Ads e avisa no Slack ou no WhatsApp.",
         "SaaS de vendas atualiza negócios no Agendor e abre tarefas no Jira ou no Asana.",
-        "Agente de e-commerce cruza pedidos do Mercado Livre e vendas do Shopify com os anúncios.",
+        "Agente de e-commerce cruza pedidos do Mercado Livre e vendas da Shopify com os anúncios.",
       ],
       cta: (n: number) => "Explorar os toolkits",
     },

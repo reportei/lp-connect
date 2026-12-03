@@ -6,7 +6,7 @@ import { CTASection } from "@/components/cta-section"
 import { NATIVE_COUNT } from "@/lib/catalog"
 import { integrationLogoSrc } from "@/lib/integrations"
 import { GUIDES } from "@/lib/guias"
-import { findPlatformPage, type PlatformFaq, type PlatformPage } from "@/lib/plataformas"
+import { findPlatformPage, ptArticles, type PlatformFaq, type PlatformPage } from "@/lib/plataformas"
 import { SIGNUP_URL, absoluteUrl } from "@/lib/seo"
 
 const WITH_CONNECT = [
@@ -112,6 +112,7 @@ export function PlatformPageView({ page }: { page: PlatformPage }) {
   const related = page.related.map(findPlatformPage).filter((p): p is PlatformPage => Boolean(p))
   const path = `/${page.slug}`
   const guide = GUIDES.find((item) => item.platformPage === page.slug)
+  const art = ptArticles(page)
 
   return (
     <div className="connect-page min-h-screen">
@@ -119,7 +120,7 @@ export function PlatformPageView({ page }: { page: PlatformPage }) {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Integrações", path: "/integracoes" },
-          { name: `API do ${page.platform}`, path },
+          { name: `API ${art.de} ${page.platform}`, path },
         ])}
       />
       <Header />
@@ -160,7 +161,7 @@ export function PlatformPageView({ page }: { page: PlatformPage }) {
         <section className="lp-section border-t pt-16">
           <div className="lp-container grid gap-14 lg:grid-cols-2">
             <div>
-              <p className="lp-eyebrow mb-3">Pela API oficial do {page.platform}</p>
+              <p className="lp-eyebrow mb-3">Pela API oficial {art.de} {page.platform}</p>
               <h2 className="text-2xl font-semibold tracking-tight">O que vem antes do primeiro dado.</h2>
               <ul className="mt-6 space-y-3">
                 {page.officialSteps.map((item) => (
@@ -190,7 +191,7 @@ export function PlatformPageView({ page }: { page: PlatformPage }) {
           <div className="lp-container grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div>
               <p className="lp-eyebrow mb-3">Dados disponíveis</p>
-              <h2 className="lp-title">O que você consulta no {page.platform}.</h2>
+              <h2 className="lp-title">O que você consulta {art.em} {page.platform}.</h2>
               <p className="lp-copy mt-5">
                 Alguns exemplos do catálogo. A lista completa de métricas e dimensões está no Connect Explorer, onde você
                 testa a consulta numa conta real antes de escrever código.
@@ -215,7 +216,7 @@ export function PlatformPageView({ page }: { page: PlatformPage }) {
         <section className="lp-section">
           <div className="lp-container">
             <p className="lp-eyebrow mb-3">Quem usa</p>
-            <h2 className="lp-title max-w-[22ch]">O {page.platform} dentro do seu produto.</h2>
+            <h2 className="lp-title max-w-[22ch]">{art.o} {page.platform} dentro do seu produto.</h2>
             <ul className="mt-10 grid gap-px overflow-hidden rounded-xl border bg-border md:grid-cols-3">
               {page.useCases.map((useCase) => (
                 <li key={useCase.title} className="bg-white p-7">
@@ -230,7 +231,7 @@ export function PlatformPageView({ page }: { page: PlatformPage }) {
         <section className="lp-section border-t bg-muted/40">
           <div className="lp-container grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
             <div>
-              <h2 className="lp-title mb-8">Perguntas sobre a API do {page.platform}</h2>
+              <h2 className="lp-title mb-8">Perguntas sobre a API {art.de} {page.platform}</h2>
               <FaqList items={page.faq} />
             </div>
             <div>
@@ -243,7 +244,7 @@ export function PlatformPageView({ page }: { page: PlatformPage }) {
                       className="flex items-center gap-3 rounded-md border bg-white px-4 py-3 font-medium transition-colors hover:border-primary"
                     >
                       <img src={integrationLogoSrc(item.logo)} alt="" className="h-6 w-6 object-contain" />
-                      API do {item.platform}
+                      API {ptArticles(item).de} {item.platform}
                     </a>
                   </li>
                 ))}
