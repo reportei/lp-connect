@@ -23,16 +23,23 @@ export const TRANSLATED_PAGES = {
 
 export type TranslatedPage = keyof typeof TRANSLATED_PAGES
 
-// Language versions kept online for visitors but out of search results (noindex, out of the sitemap, no hreflang):
-// a list of names with two sentences, repeated in several languages. Google applied a manual action to
-// reportei.com for thin content on 03/12/2026. The picker still leads to them.
-const NOINDEX_VERSIONS: Partial<Record<TranslatedPage | "toolkits", readonly Locale[]>> = {
+// Language versions kept online for visitors but out of search results (noindex, out of the sitemap, no hreflang).
+// The rule is the same for every page: a translated list whose text of its own is a couple of sentences, or whose
+// cards lead only to noindex pages, stays out. Google applied a manual action to reportei.com for thin content on
+// 03/12/2026. The picker still leads to them.
+// - integrations: the catalog is indexed in Portuguese only.
+// - toolkits: the hub explains how toolkits work; Spanish and French stay out with the rest of those languages.
+// - featureHubs (/posts, /ads, /metrics, /llm): in Spanish and French every card leads to a noindex page and the
+//   hub would be the only indexed page besides the home. English keeps them: it has prices, comparisons and a guide.
+export type IndexedGroup = TranslatedPage | "toolkits" | "featureHubs"
+const NOINDEX_VERSIONS: Partial<Record<IndexedGroup, readonly Locale[]>> = {
   integrations: ["en", "es", "fr"],
   toolkits: ["es", "fr"],
+  featureHubs: ["es", "fr"],
 }
 
 // The languages in which a page is indexed. Its hreflang lists only these.
-export function indexedLocales(page: TranslatedPage | "toolkits"): Locale[] {
+export function indexedLocales(page: IndexedGroup): Locale[] {
   const hidden = NOINDEX_VERSIONS[page] ?? []
   return LOCALES.filter((locale) => !hidden.includes(locale))
 }

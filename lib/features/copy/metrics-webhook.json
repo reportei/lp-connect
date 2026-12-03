@@ -114,7 +114,7 @@
         "body": "Peça o ano inteiro de uma conta no carregamento do painel e atualize a tela quando o webhook entregar os dados."
       },
       {
-        "title": "Agentes de IA",
+        "title": "Agente que analisa em segundo plano",
         "body": "Um agente pede a coleta, segue com outras tarefas e retoma a análise quando o webhook traz as métricas."
       }
     ],
@@ -160,7 +160,7 @@
         "body": "Ask for a whole year of an account when the panel loads and update the screen when the webhook delivers the data."
       },
       {
-        "title": "AI agents",
+        "title": "Agent that analyzes in the background",
         "body": "An agent requests the collection, moves on to other tasks and resumes the analysis when the webhook brings the metrics."
       }
     ],
@@ -206,7 +206,7 @@
         "body": "Pide el año completo de una cuenta al cargar el panel y actualiza la pantalla cuando el webhook entregue los datos."
       },
       {
-        "title": "Agentes de IA",
+        "title": "Agente que analiza en segundo plano",
         "body": "Un agente pide la recolección, sigue con otras tareas y retoma el análisis cuando el webhook trae las métricas."
       }
     ],
@@ -252,7 +252,7 @@
         "body": "Demandez toute l'année d'un compte au chargement du panneau et mettez l'écran à jour quand le webhook livre les données."
       },
       {
-        "title": "Agents IA",
+        "title": "Agent qui analyse en arrière-plan",
         "body": "Un agent demande la collecte, passe à d'autres tâches et reprend l'analyse quand le webhook apporte les métriques."
       }
     ],

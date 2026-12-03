@@ -138,7 +138,7 @@
   }
 }
 
-/* Landing page palette and type scale, scoped so /documentacao keeps the old tokens.
+/* Landing page palette and type scale, scoped to .connect-page so the free trial pages keep the old tokens.
    Layered as components so utilities on the same element still win. */
 @layer components {
 .connect-page {

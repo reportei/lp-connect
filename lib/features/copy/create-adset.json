@@ -205,7 +205,7 @@
   },
   "en": {
     "title": "Create an ad set or ad group on Meta, Google and TikTok Ads",
-    "tagline": "Create Meta Ads ad sets and ad groups on Google Ads (Demand Gen) and TikTok Ads (Traffic, Reach and Video views) by API. Starts paused and idempotent.",
+    "tagline": "Create Meta Ads ad sets and ad groups on Google Ads (Demand Gen) and TikTok Ads (Traffic, Reach and Video views) by API. Paused and idempotent.",
     "intro": "Create the ad set inside an existing campaign, in the account your client connected: audience, schedule, placements, optimization goal and bid. Fields common to any platform sit at the top level and what is specific to Meta goes in the facebook_ads block. No app review and no token handling. On Google Ads, the same route creates an ad group in a Demand Gen campaign. On TikTok Ads, it creates an ad group in a Traffic, Reach or Video views campaign, with a daily or lifetime budget, location, audience and schedule.",
     "can": [
       "Target by countries, age (age_min and age_max) and genders.",
@@ -313,7 +313,7 @@
   },
   "fr": {
     "title": "Créer un ensemble ou groupe d'annonces Meta, Google et TikTok Ads",
-    "tagline": "Créez des ensembles Meta Ads et des groupes d'annonces Google Ads (Demand Gen) et TikTok Ads (Trafic, Couverture, Vues de vidéo) par API. En pause, idempotent.",
+    "tagline": "Créez des ensembles Meta Ads et des groupes d'annonces Google Ads (Demand Gen) et TikTok Ads (Trafic, Couverture, Vues de vidéo) par API. En pause, idempotents.",
     "intro": "Créez l'ensemble dans une campagne existante, dans le compte que le client a connecté : audience, calendrier, emplacements, objectif d'optimisation et enchère. Les champs communs à toute plateforme sont au premier niveau et ce qui est propre à Meta va dans le bloc facebook_ads. Sans revue d'app ni gestion de tokens. Sur Google Ads, la même route crée un groupe d'annonces dans une campagne Demand Gen. Sur TikTok Ads, elle crée un groupe d'annonces dans une campagne Trafic, Couverture ou Vues de vidéo, avec un budget quotidien ou total, un lieu, une audience et un calendrier.",
     "can": [
       "Cibler par pays, âge (age_min et age_max) et genres.",

@@ -133,8 +133,8 @@
         "a": "Sim, com threads.first_comment no mesmo POST /posts, até 500 caracteres e só no feed. No Instagram, o limite de instagram.first_comment é 2200 caracteres."
       },
       {
-        "q": "Como confiro o comentário que foi enviado?",
-        "a": "GET /posts/{uuid} devolve o post com o bloco instagram que você enviou, first_comment incluído, e o status, que termina em published (com permalink) ou failed (com publishing.error)."
+        "q": "O GET /posts/{uuid} mostra se o comentário saiu?",
+        "a": "A resposta não tem um campo próprio para o comentário. Ela devolve o bloco instagram que você enviou, com o first_comment, e o status do post."
       }
     ]
   },
@@ -179,8 +179,8 @@
         "a": "Yes, with threads.first_comment in the same POST /posts, up to 500 characters and on feed only. On Instagram, instagram.first_comment goes up to 2200 characters."
       },
       {
-        "q": "How do I check the comment that was sent?",
-        "a": "GET /posts/{uuid} returns the post with the instagram block you sent, first_comment included, and the status, which ends in published (with permalink) or failed (with publishing.error)."
+        "q": "Does GET /posts/{uuid} show whether the comment went out?",
+        "a": "The response has no field for the comment itself. It returns the instagram block you sent, with first_comment, and the post status."
       }
     ]
   },
@@ -225,8 +225,8 @@
         "a": "Sí, con threads.first_comment en el mismo POST /posts, hasta 500 caracteres y solo en el feed. En Instagram, instagram.first_comment llega hasta 2200 caracteres."
       },
       {
-        "q": "¿Cómo compruebo el comentario que se envió?",
-        "a": "GET /posts/{uuid} devuelve el post con el bloque instagram que enviaste, first_comment incluido, y el status, que termina en published (con permalink) o failed (con publishing.error)."
+        "q": "¿GET /posts/{uuid} muestra si el comentario salió?",
+        "a": "La respuesta no tiene un campo propio para el comentario. Devuelve el bloque instagram que enviaste, con first_comment, y el status del post."
       }
     ]
   },
@@ -271,8 +271,8 @@
         "a": "Oui, avec threads.first_comment dans le même POST /posts, 500 caractères max et en feed uniquement. Sur Instagram, instagram.first_comment va jusqu'à 2200 caractères."
       },
       {
-        "q": "Comment vérifier le commentaire envoyé ?",
-        "a": "GET /posts/{uuid} renvoie le post avec le bloc instagram que vous avez envoyé, first_comment compris, et le status, qui se termine en published (avec permalink) ou failed (avec publishing.error)."
+        "q": "GET /posts/{uuid} indique-t-il si le commentaire est parti ?",
+        "a": "La réponse n'a pas de champ propre au commentaire. Elle renvoie le bloc instagram que vous avez envoyé, avec first_comment, et le status du post."
       }
     ]
   }

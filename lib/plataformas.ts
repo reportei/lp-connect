@@ -791,3 +791,30 @@ export function ptArticles(page: Pick<PlatformPage, "feminine">) {
 export function findPlatformPage(slug: string) {
   return PLATFORM_PAGES.find((page) => page.slug === slug)
 }
+
+// The api-* page of an integration of the metrics catalog (lib/features/metrics.json), by the catalog slug.
+// The two lists come from different sources and share no key, so the pairs are written here.
+const PAGE_BY_METRICS_SLUG: Record<string, string> = {
+  instagram_business: "api-instagram",
+  facebook_ads: "api-meta-ads",
+  google_adwords: "api-google-ads",
+  tiktok_ads: "api-tiktok-ads",
+  linkedin_ads: "api-linkedin-ads",
+  google_analytics_4: "api-google-analytics-4",
+  rdstation: "api-rd-station",
+  rd_crm: "api-rd-station",
+  hubspot_marketing: "api-hubspot",
+  hubspot_crm: "api-hubspot",
+  nuvem_shop: "api-nuvemshop",
+  ifood: "api-ifood",
+  pipedrive: "api-pipedrive",
+  kommo: "api-kommo",
+  hotmart: "api-hotmart",
+  kiwify: "api-kiwify",
+  shopify: "api-shopify",
+}
+
+export function platformPageForIntegration(metricsSlug: string) {
+  const slug = PAGE_BY_METRICS_SLUG[metricsSlug]
+  return slug ? findPlatformPage(slug) : undefined
+}

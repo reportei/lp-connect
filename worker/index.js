@@ -71,17 +71,20 @@ export default {
     if (response.status === 404 && GONE.test(assetUrl.pathname)) return gone()
 
     // The asset handler redirects /page.html and trailing slashes using paths without the prefix, and with a 307.
-    // The address without the slash is the only one the site uses, so GET and HEAD get a permanent 301; other
-    // methods keep the 307, which preserves the method and body.
+    // The address without the slash is the only one the site uses, so a redirect that drops the slash or the .html
+    // becomes a permanent 301. One that adds a slash (a folder with its own index.html, which the site does not
+    // have today) keeps the 307, so a later change of layout is not stuck behind a cached permanent redirect.
+    // Only GET and HEAD get a redirect here: the asset handler answers 405 to the other methods.
     const location = response.headers.get("Location")
     if (location && response.status >= 300 && response.status < 400) {
       const target = new URL(location, assetUrl)
       if (target.host === url.host && !target.pathname.startsWith(BASE)) {
+        const addsSlash = target.pathname !== "/" && target.pathname.endsWith("/")
         target.pathname = `${BASE}${target.pathname === "/" ? "" : target.pathname}`
         const headers = new Headers(response.headers)
         headers.set("Location", target.pathname + target.search)
-        const status = request.method === "GET" || request.method === "HEAD" ? 301 : response.status
-        return new Response(null, { status, headers })
+        const permanent = !addsSlash && (request.method === "GET" || request.method === "HEAD")
+        return new Response(null, { status: permanent ? 301 : response.status, headers })
       }
     }
     return withCacheHeaders(response, assetUrl.pathname)

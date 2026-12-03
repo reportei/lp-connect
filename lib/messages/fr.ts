@@ -440,6 +440,32 @@ export const fr: Messages = {
       listName: "Quelques toolkits de Reportei Connect",
       toolCount: (n) => (n === 1 ? "1 tool" : `${n} tools`),
       stats: (n) => `Voici une partie des toolkits. Les ${num(n)} apps de Connect fonctionnent avec le même endpoint.`,
+      howEyebrow: "Comment ça marche",
+      howTitle: "De la connexion du client à la première action en 3 étapes",
+      steps: [
+        {
+          title: "Votre client connecte son compte",
+          body: "Votre système ouvre une session Connect avec le toolkit_slug et envoie le client vers le session_link. Avec une clé d'API ou un identifiant et un mot de passe, la connexion se fait aussi sans écran, avec POST /api/customer-toolkits.",
+        },
+        {
+          title: "Votre produit ou votre agent choisit la tool",
+          body: "GET /api/toolkits/{toolkit_slug}/tools liste les actions de l'app. GET /api/tools/{tool_slug} renvoie le JSON Schema des arguments, qu'un agent IA utilise comme définition de tool.",
+        },
+        {
+          title: "Un appel exécute l'action",
+          body: "POST /api/tools/{tool_slug}/execute avec la connexion du client et les arguments. La réponse est celle de l'app, avec le statut et le corps tels qu'ils sont arrivés.",
+        },
+      ],
+      sampleCaption: "Exemple : la tool jira_get_issue lit un ticket sur le compte Jira connecté par votre client.",
+      connectEyebrow: "Connexion",
+      connectTitle: "3 façons pour votre client de connecter son compte",
+      controlEyebrow: "Contrôle",
+      controlTitle: "Chaque connexion n'exécute que ce que vous autorisez",
+      control: [
+        "Le champ allowed_tools indique ce que la connexion peut exécuter : par type d'accès (read, create, update, send, delete) ou tool par tool. Sans lui, une nouvelle connexion n'autorise que la lecture.",
+        "Une tool hors de ce que la connexion autorise est refusée avec un 403 avant tout appel à l'app.",
+        "Chaque exécution est enregistrée : ce qui a été demandé à l'app, ce qu'elle a répondu et le temps pris, via GET /api/tools/executions/{uuid}.",
+      ],
     },
     categories: {
       communication: "Communication",
@@ -468,7 +494,7 @@ export const fr: Messages = {
       oauth2: {
         label: "OAuth avec l'app de votre produit",
         body: (slug) =>
-          `Vous enregistrez une fois l'app OAuth de votre produit, avec POST /api/merchants/credentials/${slug}, et votre client autorise le compte sur un écran de consentement. Connect renouvelle le token avant son expiration.`,
+          `Vous enregistrez une fois l'app OAuth de votre produit, avec POST /api/merchants/credentials/${slug}, et votre client autorise le compte sur un écran de consentement. Avant chaque exécution, Connect renouvelle le token sur le point d'expirer.`,
       },
     },
     hostParams: (params) => `À la connexion, votre client indique aussi ${params} : l'adresse de son compte sur l'API de l'app.`,
@@ -609,7 +635,7 @@ export const fr: Messages = {
     hub: {
       capabilities: "Ce que vous pouvez faire",
       integrations: "Métriques par plateforme",
-      integrationsCopy: "Les intégrations natives qui apportent des métriques. Le catalogue de chacune, avec l'identifiant de chaque métrique, vient de l'API (GET /api/metrics/{integration_slug}).",
+      integrationsCopy: "Intégrations avec un catalogue fixe de métriques. Le catalogue de chacune, avec l'identifiant de chaque métrique, vient de l'API (GET /api/metrics/{integration_slug}).",
       models: "Modèles disponibles",
       otherAreas: "Autres fonctionnalités",
       sampleCaption: (title) => `Exemple : ${title}.`,

@@ -4,9 +4,10 @@ import { FaqList, faqJsonLd } from "@/components/platform-page"
 import { Breadcrumb, Page, breadcrumbJsonLd, truncate, withBrand } from "@/components/toolkit-pages"
 import { withBase } from "@/lib/base-path"
 import { HOME_TOOL_COUNT, NATIVE_COUNT, TOOLKIT_COUNT } from "@/lib/catalog"
-import { appUrl, localePath, type Locale } from "@/lib/i18n"
+import { appUrl, indexedLocales, localePath, type Locale } from "@/lib/i18n"
 import { fill } from "@/lib/fill"
 import { getMessages } from "@/lib/messages"
+import { platformPageForIntegration } from "@/lib/plataformas"
 import { absoluteUrl, pageMetadata } from "@/lib/seo"
 import { toolkitsHubPath } from "@/lib/toolkits"
 import {
@@ -211,12 +212,16 @@ export function FeaturesHomeSection({ locale }: { locale: Locale }) {
 export function areaMetadata(locale: Locale, area: FeatureArea) {
   const t = getMessages(locale).features.areas[area]
   const description = typeof t.metaDescription === "function" ? t.metaDescription(NATIVE_COUNT) : t.metaDescription
+  // In Spanish and French the hub stays online for visitors and out of the index (see NOINDEX_VERSIONS).
+  const locales = indexedLocales("featureHubs")
   return pageMetadata({
     title: withBrand(areaText(t.metaTitle)),
     description,
     path: localePath(locale, areaPath(area)),
     locale,
     page: () => areaPath(area),
+    locales,
+    noindex: !locales.includes(locale),
   })
 }
 
@@ -283,15 +288,29 @@ export function AreaPage({ locale, area }: { locale: Locale; area: FeatureArea }
               </a>
             </p>
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-              {METRICS_INTEGRATIONS.map((integration) => (
-                <li key={integration.slug}>
-                  {/* Integrations have no page of their own. */}
-                  <div className="flex h-full items-center gap-3 rounded-md border bg-white px-4 py-3 text-sm font-medium">
+              {METRICS_INTEGRATIONS.map((integration) => {
+                // Integrations have no page of their own. The ones with an api-* page link to it, in Portuguese
+                // only: those pages exist in no other language.
+                const apiPage = locale === "pt" ? platformPageForIntegration(integration.slug) : undefined
+                const card = "flex h-full items-center gap-3 rounded-md border bg-white px-4 py-3 text-sm font-medium"
+                const content = (
+                  <>
                     <img src={integrationLogo(integration.slug) ?? ""} alt="" loading="lazy" className="h-6 w-6 shrink-0 object-contain" />
                     {integration.name}
-                  </div>
-                </li>
-              ))}
+                  </>
+                )
+                return (
+                  <li key={integration.slug}>
+                    {apiPage ? (
+                      <a href={withBase(`/${apiPage.slug}`)} className={`${card} transition-colors hover:border-primary`}>
+                        {content}
+                      </a>
+                    ) : (
+                      <div className={card}>{content}</div>
+                    )}
+                  </li>
+                )
+              })}
             </ul>
           </div>
         </section>

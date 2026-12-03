@@ -1,5 +1,5 @@
 import type React from "react"
-import { ArrowRight, Plug } from "lucide-react"
+import { ArrowRight, CheckCircle2, Plug } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { CTASection } from "@/components/cta-section"
@@ -144,8 +144,26 @@ export function toolkitsHubMetadata(locale: Locale) {
   })
 }
 
+// The request of the hub's example: the execute call of a synced tool, with the values of the contract's own example
+// (POST /tools/{tool_slug}/execute in the Connect openapi.json).
+const HUB_SAMPLE = `POST /api/tools/jira_get_issue/execute
+Authorization: Bearer <merchant token>
+x-customer-token: <customer token>
+
+${JSON.stringify(
+  { customer_toolkit: "7c2a1d3e-5f6b-4a8c-9d0e-1f2a3b4c5d6e", arguments: { issueIdOrKey: "KEY-123", fields: "summary,status" } },
+  null,
+  2,
+)}`
+
 export function ToolkitsHubPage({ locale }: { locale: Locale }) {
   const t = getMessages(locale).toolkits
+  // The three ways a toolkit connects. The OAuth app is registered under the toolkit's own slug.
+  const authModes = [
+    { label: t.auth.oauth2.label, body: t.auth.oauth2.body("{toolkit_slug}") },
+    { label: t.auth.api_key.label, body: t.auth.api_key.body },
+    { label: t.auth.basic.label, body: t.auth.basic.body },
+  ]
   const itemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -166,12 +184,71 @@ export function ToolkitsHubPage({ locale }: { locale: Locale }) {
           <p className="lp-eyebrow mb-4">{t.hub.eyebrow}</p>
           <h1 className="lp-title max-w-[24ch] text-[clamp(2.2rem,4vw,3.4rem)]">{t.hub.h1(TOOLKIT_COUNT)}</h1>
           <p className="lp-copy mt-6">{t.hub.copy}</p>
-          <p className="mt-6 text-sm font-medium text-muted-foreground">{t.hub.stats(TOOLKIT_COUNT)}</p>
+        </div>
+      </section>
+
+      {/* What the hub says of its own: how a toolkit works, from the connection to the call. Without it the page
+          was a list of names, the kind of page Google's manual action of 03/12/2026 was about. */}
+      <section className="lp-section border-t bg-muted/40">
+        <div className="lp-container">
+          <div className="mb-10 max-w-3xl">
+            <p className="lp-eyebrow mb-3">{t.hub.howEyebrow}</p>
+            <h2 className="lp-title">{t.hub.howTitle}</h2>
+          </div>
+          <div className="grid gap-10 lg:grid-cols-2">
+            <ol className="space-y-7">
+              {t.hub.steps.map((step, i) => (
+                <li key={step.title} className="flex gap-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-semibold">{step.title}</h3>
+                    <p className="mt-1 break-words leading-relaxed text-muted-foreground">{step.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <figure className="min-w-0 self-start">
+              <pre className="lp-code overflow-x-auto p-5 text-[13px]">{HUB_SAMPLE}</pre>
+              <figcaption className="mt-3 text-sm text-muted-foreground">{t.hub.sampleCaption}</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section className="lp-section border-t">
+        <div className="lp-container grid gap-12 lg:grid-cols-2">
+          <div className="min-w-0">
+            <p className="lp-eyebrow mb-3">{t.hub.connectEyebrow}</p>
+            <h2 className="text-2xl font-semibold tracking-tight">{t.hub.connectTitle}</h2>
+            <dl className="mt-6 space-y-5">
+              {authModes.map((mode) => (
+                <div key={mode.label}>
+                  <dt className="font-semibold">{mode.label}</dt>
+                  <dd className="mt-1 break-words leading-relaxed text-muted-foreground">{mode.body}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="min-w-0">
+            <p className="lp-eyebrow mb-3">{t.hub.controlEyebrow}</p>
+            <h2 className="text-2xl font-semibold tracking-tight">{t.hub.controlTitle}</h2>
+            <ul className="mt-6 space-y-4">
+              {t.hub.control.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  <span className="min-w-0 break-words leading-relaxed text-muted-foreground">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
       <section className="lp-section border-t bg-muted/40">
         <div className="lp-container space-y-14">
+          <p className="text-sm font-medium text-muted-foreground">{t.hub.stats(TOOLKIT_COUNT)}</p>
           {TOOLKIT_CATEGORIES.map((category) => {
             const items = TOOLKITS.filter((toolkit) => toolkit.category === category)
             if (!items.length) return null

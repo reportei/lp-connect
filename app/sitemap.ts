@@ -14,8 +14,8 @@ const PARTIAL_PAGES_UPDATED = "2026-12-01"
 
 // Only pages written for people go here. On 03/12/2026 Google applied a manual action to all of reportei.com for
 // thin content; the toolkit, tool and LLM model pages were removed (the Worker answers 410) and the pages that stay
-// online for visitors only (translations of the capability pages, the translated integration lists, the toolkits
-// hub in Spanish and French) are noindex.
+// online for visitors only (translations of the capability pages, the translated integration lists, the area hubs
+// and the toolkits hub in Spanish and French) are noindex.
 export default function sitemap(): MetadataRoute.Sitemap {
   // Every indexed language version of a translated page is listed, each carrying the alternates of the indexed
   // versions. The noindex ones (indexedLocales) stay out, and a page indexed in one language only has no alternates.
@@ -55,9 +55,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
   )
 
-  // Area hubs (/posts, /ads, /metrics, /llm) are indexed in every language; the toolkits hub in Portuguese and English.
+  // Area hubs (/posts, /ads, /metrics, /llm) and the toolkits hub are indexed in Portuguese and English.
   const hubs = [
-    ...FEATURE_AREAS.map((area) => ({ path: areaPath(area), locales: [...LOCALES] })),
+    ...FEATURE_AREAS.map((area) => ({ path: areaPath(area), locales: indexedLocales("featureHubs") })),
     { path: toolkitsHubPath(), locales: indexedLocales("toolkits") },
   ].flatMap(({ path, locales }) =>
     locales.map((locale) => ({

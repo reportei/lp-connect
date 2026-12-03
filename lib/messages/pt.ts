@@ -445,6 +445,32 @@ export const pt = {
       listName: "Alguns toolkits do Reportei Connect",
       toolCount: (n: number) => (n === 1 ? "1 tool" : `${n} tools`),
       stats: (n: number) => `Abaixo está uma parte dos toolkits. Os ${num(n)} apps do Connect funcionam pelo mesmo endpoint.`,
+      howEyebrow: "Como funciona",
+      howTitle: "Da conexão do cliente à primeira ação em 3 passos",
+      steps: [
+        {
+          title: "O cliente conecta a conta do app",
+          body: "Seu sistema abre uma sessão do Connect com o toolkit_slug e envia o cliente para o session_link. Com chave de API ou usuário e senha, a conexão também sai sem tela, por POST /api/customer-toolkits.",
+        },
+        {
+          title: "Seu produto ou agente escolhe a tool",
+          body: "GET /api/toolkits/{toolkit_slug}/tools lista as ações do app. GET /api/tools/{tool_slug} traz o JSON Schema dos argumentos, que um agente de IA usa como definição de tool.",
+        },
+        {
+          title: "Uma chamada executa a ação",
+          body: "POST /api/tools/{tool_slug}/execute com a conexão do cliente e os argumentos. A resposta é a do app, com o status e o corpo como vieram.",
+        },
+      ],
+      sampleCaption: "Exemplo: a tool jira_get_issue lê uma issue na conta do Jira que o cliente conectou.",
+      connectEyebrow: "Conexão",
+      connectTitle: "3 formas de o cliente conectar a conta",
+      controlEyebrow: "Controle",
+      controlTitle: "Cada conexão executa só o que você libera",
+      control: [
+        "O campo allowed_tools diz o que a conexão pode executar: por tipo de acesso (read, create, update, send, delete) ou tool a tool. Sem ele, uma conexão nova só permite leitura.",
+        "Uma tool fora do que a conexão libera é recusada com 403 antes de qualquer chamada ao app.",
+        "Cada execução fica registrada: o que foi pedido ao app, o que ele respondeu e quanto tempo levou, em GET /api/tools/executions/{uuid}.",
+      ],
     },
     categories: {
       communication: "Comunicação",
@@ -473,7 +499,7 @@ export const pt = {
       oauth2: {
         label: "OAuth com o app do seu produto",
         body: (slug: string) =>
-          `Você cadastra o app OAuth do seu produto uma vez, em POST /api/merchants/credentials/${slug}, e o cliente autoriza a conta numa tela de consentimento. O Connect renova o token quando ele está para vencer.`,
+          `Você cadastra o app OAuth do seu produto uma vez, em POST /api/merchants/credentials/${slug}, e o cliente autoriza a conta numa tela de consentimento. Antes de cada execução, o Connect renova o token que está para vencer.`,
       },
     },
     hostParams: (params: string) =>
@@ -615,7 +641,7 @@ export const pt = {
     hub: {
       capabilities: "O que dá para fazer",
       integrations: "Métricas por plataforma",
-      integrationsCopy: "As integrações nativas que trazem métricas. O catálogo de cada uma, com o identificador de cada métrica, vem da API (GET /api/metrics/{integration_slug}).",
+      integrationsCopy: "Integrações com catálogo fixo de métricas. O catálogo de cada uma, com o identificador de cada métrica, vem da API (GET /api/metrics/{integration_slug}).",
       models: "Modelos disponíveis",
       otherAreas: "Outras funcionalidades",
       sampleCaption: (title: string) => `Exemplo: ${title}.`,

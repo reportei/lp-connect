@@ -121,7 +121,7 @@
       },
       {
         "title": "Portal de notícias",
-        "body": "Cada matéria nova sai na Página do portal como post com facebook.link, que dispensa mídia."
+        "body": "Cada matéria nova sai na Página do portal como post com facebook.link e sem mídia."
       }
     ],
     "faq": [
@@ -168,7 +168,7 @@
       },
       {
         "title": "News site",
-        "body": "Each new article goes out on the site's Page as a post with facebook.link, which needs no media."
+        "body": "Each new article goes out on the site's Page as a post with facebook.link and no media."
       }
     ],
     "faq": [
@@ -215,7 +215,7 @@
       },
       {
         "title": "Portal de noticias",
-        "body": "Cada nota nueva sale en la Página del portal como post con facebook.link, que no necesita medios."
+        "body": "Cada nota nueva sale en la Página del portal como post con facebook.link y sin medios."
       }
     ],
     "faq": [

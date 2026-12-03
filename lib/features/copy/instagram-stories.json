@@ -106,7 +106,7 @@
   "pt": {
     "title": "Publicar stories no Instagram e no Facebook",
     "tagline": "Publique stories de imagem ou vídeo no Instagram e na Página do Facebook dos seus clientes com POST /posts, sem app review e sem lidar com tokens.",
-    "intro": "Com format story, o Connect publica a mídia como story na conta do Instagram ou na Página do Facebook que o seu cliente conectou. É a mesma chamada POST /posts dos outros formatos: muda a conexão e, no Instagram, as opções do bloco instagram.",
+    "intro": "Com format story, o Connect publica a mídia como story na conta do Instagram ou na Página do Facebook que o seu cliente conectou. A chamada é o mesmo POST /posts dos outros formatos: você escolhe a rede pela conexão.",
     "can": [
       "Publicar um story a partir de uma URL https:// pública de imagem ou vídeo.",
       "Publicar no Instagram (contas instagram e instagram_business) e na Página do Facebook (conexão facebook).",
@@ -154,7 +154,7 @@
   "en": {
     "title": "Publish stories on Instagram and Facebook",
     "tagline": "Publish image or video stories on your customers' Instagram and Facebook Page with POST /posts, with no app review and no token handling.",
-    "intro": "With format story, Connect publishes the media as a story on the Instagram account or the Facebook Page your customer connected. It is the same POST /posts call as the other formats: what changes is the connection and, on Instagram, the instagram block options.",
+    "intro": "With format story, Connect publishes the media as a story on the Instagram account or the Facebook Page your customer connected. The call is the same POST /posts as the other formats: you pick the network by the connection.",
     "can": [
       "Publish a story from a public https:// image or video URL.",
       "Publish on Instagram (instagram and instagram_business accounts) and on a Facebook Page (facebook connection).",
@@ -202,7 +202,7 @@
   "es": {
     "title": "Publicar stories en Instagram y Facebook",
     "tagline": "Publica stories de imagen o video en el Instagram y la Página de Facebook de tus clientes con POST /posts, sin app review y sin manejar tokens.",
-    "intro": "Con format story, Connect publica el medio como story en la cuenta de Instagram o en la Página de Facebook que tu cliente conectó. Es la misma llamada POST /posts de los otros formatos: cambia la conexión y, en Instagram, las opciones del bloque instagram.",
+    "intro": "Con format story, Connect publica el medio como story en la cuenta de Instagram o en la Página de Facebook que tu cliente conectó. La llamada es el mismo POST /posts de los otros formatos: eliges la red por la conexión.",
     "can": [
       "Publicar un story desde una URL https:// pública de imagen o video.",
       "Publicar en Instagram (cuentas instagram e instagram_business) y en la Página de Facebook (conexión facebook).",
@@ -250,7 +250,7 @@
   "fr": {
     "title": "Publier des stories sur Instagram et Facebook",
     "tagline": "Publiez des stories image ou vidéo sur l'Instagram et la Page Facebook de vos clients avec POST /posts, sans app review ni gestion de tokens.",
-    "intro": "Avec format story, Connect publie le média en story sur le compte Instagram ou la Page Facebook connectés par votre client. C'est le même appel POST /posts que pour les autres formats : seuls changent la connexion et, sur Instagram, les options du bloc instagram.",
+    "intro": "Avec format story, Connect publie le média en story sur le compte Instagram ou la Page Facebook connectés par votre client. L'appel est le même POST /posts que pour les autres formats : vous choisissez le réseau par la connexion.",
     "can": [
       "Publier une story à partir d'une URL https:// publique d'image ou de vidéo.",
       "Publier sur Instagram (comptes instagram et instagram_business) et sur une Page Facebook (connexion facebook).",
