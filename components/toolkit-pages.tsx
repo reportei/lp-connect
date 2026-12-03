@@ -215,48 +215,27 @@ function RelatedToolkits({ locale, toolkit }: { locale: Locale; toolkit: Toolkit
 
 // ---------- Home block ----------
 
-const HOME_PICKS = [
-  "whatsapp",
-  "slack",
-  "notion",
-  "google_calendar",
-  "gmail",
-  "jira",
-  "stripe",
-  "asana",
-  "calendly",
-  "github",
-  "typeform",
-  "mercado_livre",
-]
-
 export function ToolkitsHomeSection({ locale }: { locale: Locale }) {
   const t = getMessages(locale).toolkits.home
-  const picks = HOME_PICKS.map((slug) => TOOLKITS.find((toolkit) => toolkit.slug === slug)).filter(
-    (toolkit): toolkit is Toolkit => Boolean(toolkit),
-  )
 
   return (
     <section id="toolkits" className="lp-section border-t bg-muted/40">
       <div className="lp-container">
         <div className="mb-10 max-w-3xl">
           <p className="lp-eyebrow mb-3">{t.eyebrow}</p>
-          <h2 className="lp-title mb-5">{t.title(TOOLKIT_COUNT)}</h2>
-          <p className="text-lg leading-relaxed text-muted-foreground">{t.copy(formatNumber(locale, HOME_TOOL_COUNT))}</p>
+          <h2 className="lp-title">{t.title(TOOLKIT_COUNT)}</h2>
         </div>
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {picks.map((toolkit) => (
-            <li key={toolkit.slug}>
-              <a
-                href={href(locale, toolkitPath(toolkit))}
-                className="flex h-full items-center gap-3 rounded-md border bg-white px-4 py-3 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
-              >
-                <ToolkitLogo toolkit={toolkit} className="h-7 w-7 shrink-0" />
-                {toolkit.name}
-              </a>
+        {/* Flows rather than logos: the catalog right above this section already shows the apps. */}
+        <ol className="grid gap-4 md:grid-cols-3">
+          {t.flows.map((flow, i) => (
+            <li key={flow} className="flex gap-4 rounded-xl border bg-white p-6">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary" aria-hidden="true">
+                {i + 1}
+              </span>
+              <p className="leading-relaxed">{flow}</p>
             </li>
           ))}
-        </ul>
+        </ol>
         <a href={href(locale, toolkitsHubPath())} className="lp-button mt-10 inline-flex items-center gap-2">
           {t.cta(TOOLKIT_COUNT)}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
