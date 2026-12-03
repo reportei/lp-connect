@@ -1,8 +1,8 @@
 import { withBase } from "@/lib/base-path"
-import { DEFAULT_LOCALE, localePath, type Locale } from "@/lib/i18n"
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n"
 import { INTEGRATIONS, integrationLogoSrc, type CatalogEntry, type IntegrationCategory } from "@/lib/integrations"
 import { getMessages } from "@/lib/messages"
-import { TOOLKITS, toolkitLogoSrc, toolkitPath, type ToolkitCategory } from "@/lib/toolkits"
+import { TOOLKITS, toolkitLogoSrc, type ToolkitCategory } from "@/lib/toolkits"
 
 // Native integrations bring metrics; toolkits run actions in the customer's apps and bring none.
 // Copy about metrics counts only the natives. The sum is for copy about integrations in general.
@@ -53,7 +53,8 @@ export function catalogEntries(locale: Locale): CatalogEntry[] {
     search: TOOLKIT_ALIASES[toolkit.slug] ?? "",
     category: TOOLKIT_GROUPS[toolkit.category as ToolkitCategory],
     logo: toolkitLogoSrc(toolkit),
-    href: withBase(localePath(locale, toolkitPath(toolkit))),
+    // Toolkits have no page of their own: thin pages on reportei.com drew a Google manual action (03/12/2026).
+    href: null,
     toolkit: true,
   }))
   return [...natives, ...toolkits]

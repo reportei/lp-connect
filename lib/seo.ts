@@ -61,6 +61,7 @@ export function pageMetadata({
   partial,
   imageAlt,
   canonical,
+  noindex,
 }: {
   title: string
   description: string
@@ -72,12 +73,15 @@ export function pageMetadata({
   partial?: PartialPage
   imageAlt?: string
   canonical?: string
+  // Kept online for visitors but out of search results and of the sitemap.
+  noindex?: boolean
 }): Metadata {
   const url = canonical ?? absoluteUrl(path)
   const image = { ...ogImageBase(locale), alt: imageAlt ?? OG_IMAGE_ALT }
   return {
     title,
     description,
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: url,
       ...(page ? { languages: languageAlternates(page) } : partial ? { languages: partialAlternates(partial) } : {}),

@@ -18,7 +18,7 @@ Landing page do Reportei Connect, com página de documentação e formulário de
 
 ## Idiomas
 
-A home, a página de integrações e as páginas de toolkits existem em português (raiz), inglês (`/connect/en`), espanhol (`/connect/es`) e francês (`/connect/fr`). As demais páginas (APIs por plataforma, comparativos, guias, case da Leadster, documentação, teste gratuito) são só em português, com as exceções de "Página em só alguns idiomas", abaixo.
+A home, a página de integrações e o hub de toolkits existem em português (raiz), inglês (`/connect/en`), espanhol (`/connect/es`) e francês (`/connect/fr`). As demais páginas (APIs por plataforma, comparativos, guias, case da Leadster, documentação, teste gratuito) são só em português, com as exceções de "Página em só alguns idiomas", abaixo.
 
 - **Rotas:** cada idioma é um route group com layout raiz próprio (`app/(pt)`, `app/(en)/en`, `app/(es)/es`, `app/(fr)/fr`), o que permite o `<html lang>` certo. Os arquivos de rota são finos; o conteúdo fica em `components/home-page.tsx` e `components/integrations-page.tsx`. O caminho de cada página por idioma está em `TRANSLATED_PAGES` (`lib/i18n.ts`): por exemplo, `/integracoes`, `/en/integrations`, `/es/integraciones`.
 - **Textos:** em `lib/messages/{pt,en,es,fr}.ts`. O `pt.ts` define o tipo `Messages`; os outros são tipados por ele, então chave faltando aparece no `npx tsc --noEmit` (o build ignora erros de tipo). Textos que vão para client components usam `{placeholders}` preenchidos por `fill()`, porque função não atravessa a fronteira servidor/cliente.
@@ -52,49 +52,38 @@ O catálogo tem dois tipos de integração: as **nativas** (`INTEGRATIONS` em `l
 
 - `lib/catalog.ts` tem as contagens oficiais: `NATIVE_COUNT` (as nativas de `INTEGRATIONS`), `TOOLKIT_COUNT` (o total de toolkits no ar no Connect, escrito à mão, hoje 1.100) e `CATALOG_COUNT` (a soma, hoje 1.159). `catalogEntries(locale)` alimenta o catálogo da home (`NetworksSection`) e o de `/integracoes`, com a etiqueta "Toolkit", e lista só os toolkits sincronizados em `lib/toolkits`. Só no servidor, porque `lib/toolkits` lê arquivos.
 - **Qual contagem usar:** o total é `CATALOG_COUNT` ("1.159 plataformas") e é o único número no rodapé e na descrição da home. `NATIVE_COUNT` ("59 plataformas") só em frase sobre métricas. `TOOLKIT_COUNT` ("1.100 apps") e `HOME_TOOL_COUNT` ("10.090 ações") em frase sobre ações. Nunca escrever o número fixo no texto, e formatar com `num()` ou `formatNumber()` para o separador de milhar de cada idioma.
-- **Quantidade de páginas não é tamanho do produto:** `TOOLKITS.length` (100 toolkits com página), as tools sincronizadas (1.184) e `METRICS_INTEGRATIONS.length` (55 com página de métricas) medem o site. Não entram em título, H1, meta description nem frase de venda. A lista pode mostrar só esses itens, mas sem dizer "os 100 toolkits": o hub de toolkits diz que a lista tem os que têm página e que os 1.100 funcionam pelo mesmo endpoint. A contagem de tools de um toolkit ("13 tools") e o `numberOfItems` do JSON-LD da lista podem usar o número real da página. O mesmo vale para link que leva a uma dessas listas: "Explorar as plataformas" ou "Explorar os toolkits", nunca "Ver as 1.159 integrações" ou "Ver os 1.100 toolkits", porque a lista não tem todos.
+- **Quantidade de páginas não é tamanho do produto:** `TOOLKITS.length` (100 toolkits sincronizados), as tools sincronizadas (1.184) e `METRICS_INTEGRATIONS.length` (55 com página de métricas) medem o site. Não entram em título, H1, meta description nem frase de venda. A lista pode mostrar só esses itens, mas sem dizer "os 100 toolkits": o hub de toolkits diz que a lista mostra uma parte dos toolkits e que os 1.100 funcionam pelo mesmo endpoint. A contagem de tools de um toolkit ("13 tools") e o `numberOfItems` do JSON-LD da lista podem usar o número real. O mesmo vale para link que leva a uma dessas listas: "Explorar as plataformas" ou "Explorar os toolkits", nunca "Ver as 1.159 integrações" ou "Ver os 1.100 toolkits", porque a lista não tem todos.
 - **Vocabulário:** "plataformas" para o total (1.159); "integrações nativas" para as 59 que trazem métricas; "apps" e "ações" para os toolkits ("10.090 ações em 1.100 apps"); "toolkit" é o conjunto de ações de um app e "tool" só aparece na documentação técnica. Em preço, "conexão" é a conta ativa de um cliente numa integração nativa: hoje as conexões de toolkit não entram na contagem.
 - **Home enxuta:** a seção de integrações da home mostra 12 cards no celular e 20 a partir do tablet (`MOBILE_LIMIT` e `DESKTOP_LIMIT` em `components/networks-section.tsx`) e manda o resto para `/integracoes`. Não voltar a listar o catálogo inteiro na home.
-- Nativa nova: entrada em `INTEGRATIONS` e logo em `public/images/integrations/{logo}.svg`. Toolkit novo: só o sync descrito abaixo. A categoria de cada toolkit no filtro vem de `TOOLKIT_GROUPS` em `lib/catalog.ts`.
+- Nativa nova: entrada em `INTEGRATIONS` e logo em `public/images/integrations/{logo}.svg`. Toolkit novo: só o sync descrito abaixo, sem página própria. A categoria de cada toolkit no filtro vem de `TOOLKIT_GROUPS` em `lib/catalog.ts`.
 - As imagens de compartilhamento `public/og.png` (pt) e `public/og-{en,es,fr}.png` têm o número escrito nelas, em Quicksand. Ao mudar o catálogo, as quatro precisam de versão nova e o `v` delas em `ogImageBase` (`lib/seo.ts`) sobe, senão o X segue mostrando a antiga.
 
-## Toolkits (pSEO)
+## Sem páginas geradas em série (ação manual do Google, 03/12/2026)
 
-Uma página por toolkit e por tool do Connect, nos quatro idiomas, com o mesmo caminho em todos (só muda o prefixo do idioma):
+Em 03/12/2026 o Google aplicou ao reportei.com inteiro uma ação manual por "conteúdo superficial com pouco ou nenhum valor agregado". O reportei.com e o /flux/ saíram da busca. O motivo provável eram as 5.540 páginas de toolkits e tools geradas a partir das specs, mais do que todo o resto do site. Elas foram tiradas do ar no PR `fix/remover-pseo-toolkits`.
 
-| Página | Caminho |
-|---|---|
-| Lista de toolkits | `/toolkits` |
-| Toolkit | `/toolkit/{toolkit}` (ex.: `/toolkit/whatsapp`) |
-| Tools do toolkit | `/toolkit/{toolkit}/tools` |
-| Tool | `/toolkit/{toolkit}/tool/{tool}` (ex.: `/toolkit/whatsapp/tool/send-message`) |
-
-O slug da URL troca `_` por `-` e a tool perde o prefixo do toolkit (`whatsapp_send_message` vira `send-message`).
-
-- **Dados:** `lib/toolkits/catalog.json` e `public/logos/toolkits/` vêm das specs do Connect (`connect/database/data/toolkits/`). Não editar à mão: rodar `node scripts/sync-toolkits.mjs ../connect` depois de um toolkit novo ou alterado.
-- **Textos:** `lib/toolkits/copy/{slug}.json` tem a tagline, a introdução e os 3 casos de uso do toolkit nos quatro idiomas, e o nome e a descrição de cada tool em pt, es e fr (o inglês é o da spec). `node scripts/check-toolkit-copy.mjs` confere que nada falta e que não há travessão. Toolkit sem arquivo de textos ainda ganha as páginas, com o texto em inglês da spec.
-- **Interface:** os rótulos ficam em `toolkits` nos `lib/messages/*.ts`, as páginas em `components/toolkit-pages.tsx` e as rotas em `app/(pt)/toolkit*` e no equivalente de cada idioma. Como o caminho é calculado por slug, essas páginas passam `alternatePath` (não `page`) ao `pageMetadata`, ao `Header` e ao `Footer`.
-- As descrições dos parâmetros ficam em inglês em todos os idiomas, como na spec, e a página avisa isso.
-- **Sitemap próprio:** as páginas de toolkits ficam em `/connect/sitemap-toolkits.xml` (`app/sitemap-toolkits.xml/route.ts`), separadas do `/connect/sitemap.xml`. Cada página aparece nos quatro idiomas com os `hreflang`, e um toolkit novo entra sozinho depois do sync. O `robots.txt` do domínio é o do WordPress (Yoast) e não cita os sitemaps do Connect: os dois são enviados no Search Console.
-- **Títulos:** o sufixo ` | Reportei Connect` só entra quando o título inteiro cabe em 60 caracteres (`withBrand`). Descrição de tool com menos de 110 caracteres ganha uma frase com o nome do app (`metaSuffix`), para nenhuma descrição se repetir.
+- **O que saiu (o Worker responde 410):** `/toolkit/{toolkit}`, `/toolkit/{toolkit}/tools`, `/toolkit/{toolkit}/tool/{tool}` e `/llm/{modelo}`, nos quatro idiomas, e `/connect/sitemap-toolkits.xml`. A regra é `GONE` em `worker/index.js` e só vale para caminho que não existe mais em `out/`, por isso as páginas de ação em `/llm/` continuam com 200.
+- **O que ficou no ar com `noindex` e fora do sitemap:** `/metrics/{integração}` em todos os idiomas e as traduções (en, es, fr) das páginas de ação de posts, ads, metrics e llm. Quem navega continua vendo. `pageMetadata({ noindex: true })` gera `robots: noindex, follow`, e essas páginas não levam `hreflang`.
+- **O que segue indexado:** só página escrita para gente (home, integrações, hubs, ações em português, páginas `api-*`, alternativas, guias, preços, case e as páginas em inglês). O `/connect/sitemap.xml` lista só elas, hoje 103 URLs.
+- **Regra:** não criar página por item de catálogo (toolkit, tool, modelo, métrica, integração) no reportei.com, nem tradução automática de página em série. Página nova precisa de texto próprio e entra no sitemap uma a uma. Quem quiser voltar com páginas por toolkit faz isso fora do reportei.com e depois de falar com o Renan.
+- **Toolkits continuam no catálogo:** `lib/toolkits/catalog.json` e `public/logos/toolkits/` vêm das specs do Connect (`node scripts/sync-toolkits.mjs ../connect`) e alimentam o hub `/toolkits` e o catálogo de `/integracoes`, sem link para página de toolkit. `lib/toolkits/copy/{slug}.json` dá a tagline do hub.
 
 ## Funcionalidades (Posts, Ads, Metrics, LLM)
 
-Uma página para cada coisa que dá para fazer com o Connect, nos quatro idiomas, com o mesmo caminho em todos:
+Uma página para cada coisa que dá para fazer com o Connect, nos quatro idiomas, com o mesmo caminho em todos. Só o português é indexado: as traduções e as páginas de métricas por integração ficam com `noindex` (veja a seção acima).
 
 | Página | Caminho |
 |---|---|
 | Visão geral da área | `/posts`, `/ads`, `/metrics`, `/llm` |
 | Uma ação | `/{área}/{slug}` (ex.: `/posts/instagram-reels`, `/ads/boost-post`) |
 | Métricas de uma integração | `/metrics/{integração}` (ex.: `/metrics/meta-ads`) |
-| Um modelo de LLM | `/llm/{modelo}` (ex.: `/llm/claude-sonnet-5-5`) |
 
 - **Ações:** a lista fica em `lib/features/catalog.ts`, cada uma com as operações do Connect que ela usa. O texto, o exemplo de chamada e os campos ficam em `lib/features/copy/{slug}.json`. Ação sem arquivo de textos não ganha página.
 - **Conferir contra o contrato:** `node scripts/check-feature-copy.mjs <connect>/resources/openapi.json` recusa operação, campo ou chave do exemplo que não existe no spec do Connect, texto faltando em algum idioma e travessão. Rodar sempre que mexer num texto ou quando o spec mudar.
 - **Métricas por integração:** `lib/features/metrics.json` é exportado do catálogo do Reportei (configs estáticas em `app/Reportei/V4/Configs`, traduzidas), na branch padrão dele (`v4/master`), com `scripts/export-metrics.php` pelo tinker no container e depois `node scripts/sync-features.mjs metrics <saída>`. As instruções estão no topo do script. Integração sem catálogo fixo de métricas (Google Sheets, Airtable) não ganha página.
-- **Modelos de LLM:** `lib/features/llm-models.json` vem do `database/data/llm_models.php` do Connect, por `node scripts/sync-features.mjs llm ../connect`. Só entram os modelos `active`.
+- **Modelos de LLM:** `lib/features/llm-models.json` vem do `database/data/llm_models.php` do Connect, por `node scripts/sync-features.mjs llm ../connect`. Só entram os modelos `active`. Eles aparecem como lista no hub `/llm`, sem página própria.
 - **Interface:** os rótulos ficam em `features` nos `lib/messages/*.ts`, as páginas em `components/feature-pages.tsx` e as rotas em `app/(pt)/{posts,ads,metrics,llm}` e no equivalente de cada idioma.
-- **Sitemap:** essas páginas entram no `/connect/sitemap.xml`.
+- **Sitemap:** entram no `/connect/sitemap.xml` os hubs nos quatro idiomas e as ações só em português.
 - **O que não vai para as páginas:** detalhe interno (tabelas, jobs, generator, nginx), rota `abilities:admin` (como a leitura de várias contas numa chamada de métricas e os eventos de webhook de post) e o que o Connect não faz (agendamento de post).
 
 ---

@@ -6,6 +6,11 @@ const PUBLIC_ORIGIN = "https://reportei.com"
 const OLD_HOST = "lp.connect.reportei.com"
 // `wrangler dev` serves over http and rewrites https redirects back to http, so local hosts skip the https step.
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1"])
+// Pages removed on purpose after Google's manual action for thin content on reportei.com (03/12/2026): the toolkit,
+// tool and LLM model pages, in every language, and their sitemap. They answer 410 Gone, which drops them from the
+// index faster than a 404. Only a path that no longer exists in out/ gets the 410, so the LLM capability pages under
+// /llm/ keep working.
+const GONE = /^\/(?:(?:en|es|fr)\/)?(?:toolkit\/|llm\/)|^\/sitemap-toolkits\.xml$/
 
 export default {
   async fetch(request, env) {
@@ -36,6 +41,7 @@ export default {
     const assetUrl = new URL(url)
     assetUrl.pathname = url.pathname.slice(BASE.length) || "/"
     const response = await env.ASSETS.fetch(new Request(assetUrl, request))
+    if (response.status === 404 && GONE.test(assetUrl.pathname)) return gone()
 
     // The asset handler redirects /page.html and trailing slashes using paths without the prefix.
     const location = response.headers.get("Location")
@@ -66,4 +72,17 @@ function withCacheHeaders(response, pathname) {
   if (html) headers.set("cf-edge-cache", "no-cache")
   if (hashed) headers.set("Cache-Control", "public, max-age=31536000, immutable")
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers })
+}
+
+function gone() {
+  const body = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Página removida | Reportei Connect</title></head><body><p>Esta página foi removida. Veja os <a href="${BASE}/toolkits">toolkits</a> ou a <a href="${BASE}">página do Reportei Connect</a>.</p></body></html>`
+  return new Response(body, {
+    status: 410,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "X-Robots-Tag": "noindex",
+      "Cache-Control": "no-store",
+      "cf-edge-cache": "no-cache",
+    },
+  })
 }

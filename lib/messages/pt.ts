@@ -418,7 +418,7 @@ export const pt = {
     popular: "APIs mais procuradas",
     apiOf: (platform: string) => `API do ${platform}`,
     catalog: "Plataformas por categoria",
-    catalogNote: (toolkits: number) => `A lista mostra as integrações nativas e os toolkits que têm página no site. Os ${num(toolkits)} apps funcionam pelo mesmo endpoint.`,
+    catalogNote: (toolkits: number) => `A lista mostra as integrações nativas e uma parte dos toolkits. Os ${num(toolkits)} apps funcionam pelo mesmo endpoint.`,
     comparisons: "Comparativos",
     versus: (competitor: string) => `Connect ou ${competitor}`,
   },
@@ -443,7 +443,7 @@ export const pt = {
       h1: (n: number) => `${num(n)} apps que o seu produto e os seus agentes de IA operam por uma API`,
       copy: "Seu cliente conecta a conta do app uma vez. Pela mesma API, seu produto envia mensagens, cria tarefas, lê contatos e agenda reuniões, sem implementar a API de cada app.",
       toolCount: (n: number) => (n === 1 ? "1 tool" : `${n} tools`),
-      stats: (n: number) => `Abaixo estão os toolkits com página no site. Os ${num(n)} apps do Connect funcionam pelo mesmo endpoint.`,
+      stats: (n: number) => `Abaixo está uma parte dos toolkits. Os ${num(n)} apps do Connect funcionam pelo mesmo endpoint.`,
     },
     categories: {
       communication: "Comunicação",
