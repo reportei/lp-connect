@@ -23,6 +23,20 @@ export const TRANSLATED_PAGES = {
 
 export type TranslatedPage = keyof typeof TRANSLATED_PAGES
 
+// Language versions kept online for visitors but out of search results (noindex, out of the sitemap, no hreflang):
+// a list of names with two sentences, repeated in several languages. Google applied a manual action to
+// reportei.com for thin content on 03/12/2026. The picker still leads to them.
+const NOINDEX_VERSIONS: Partial<Record<TranslatedPage | "toolkits", readonly Locale[]>> = {
+  integrations: ["en", "es", "fr"],
+  toolkits: ["es", "fr"],
+}
+
+// The languages in which a page is indexed. Its hreflang lists only these.
+export function indexedLocales(page: TranslatedPage | "toolkits"): Locale[] {
+  const hidden = NOINDEX_VERSIONS[page] ?? []
+  return LOCALES.filter((locale) => !hidden.includes(locale))
+}
+
 // Pages that exist in some languages only, each with its path per locale (without the locale prefix).
 // In the other languages the picker goes to that language's home.
 export const PARTIAL_PAGES = {

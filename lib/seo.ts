@@ -28,12 +28,13 @@ export function absoluteUrl(path: string) {
 }
 
 // x-default sends visitors whose language is none of ours to the English version.
-export function languageAlternates(page: TranslatedPage | AlternatePath) {
+// `locales` are the indexed versions: hreflang never points to a noindex page.
+export function languageAlternates(page: TranslatedPage | AlternatePath, locales: readonly Locale[] = LOCALES) {
   const path = (locale: Locale) =>
     typeof page === "function" ? localePath(locale, page(locale)) : pagePath(locale, page)
   const languages: Record<string, string> = {}
-  for (const locale of LOCALES) languages[LOCALE_INFO[locale].hreflang] = absoluteUrl(path(locale))
-  languages["x-default"] = absoluteUrl(path("en"))
+  for (const locale of locales) languages[LOCALE_INFO[locale].hreflang] = absoluteUrl(path(locale))
+  languages["x-default"] = absoluteUrl(path(locales.includes("en") ? "en" : locales[0]))
   return languages
 }
 
@@ -58,6 +59,7 @@ export function pageMetadata({
   path,
   locale = DEFAULT_LOCALE,
   page,
+  locales = LOCALES,
   partial,
   imageAlt,
   canonical,
@@ -69,28 +71,36 @@ export function pageMetadata({
   locale?: Locale
   // Set on pages that exist in every language, so they announce their translations.
   page?: TranslatedPage | AlternatePath
+  // The languages in which `page` is indexed (see indexedLocales). Only these are announced.
+  locales?: readonly Locale[]
   // Set on pages that exist in some languages only.
   partial?: PartialPage
   imageAlt?: string
   canonical?: string
-  // Kept online for visitors but out of search results and of the sitemap.
+  // Kept online for visitors but out of search results and of the sitemap. Such a page announces no translation.
   noindex?: boolean
 }): Metadata {
   const url = canonical ?? absoluteUrl(path)
   const image = { ...ogImageBase(locale), alt: imageAlt ?? OG_IMAGE_ALT }
+  // hreflang only between indexed versions, and only when there are at least two of them.
+  const translated = page && !noindex && locales.length > 1 ? page : undefined
   return {
     title,
     description,
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: url,
-      ...(page ? { languages: languageAlternates(page) } : partial ? { languages: partialAlternates(partial) } : {}),
+      ...(translated
+        ? { languages: languageAlternates(translated, locales) }
+        : partial && !noindex
+          ? { languages: partialAlternates(partial) }
+          : {}),
     },
     openGraph: {
       type: "website",
       locale: LOCALE_INFO[locale].og,
-      ...(page
-        ? { alternateLocale: LOCALES.filter((other) => other !== locale).map((other) => LOCALE_INFO[other].og) }
+      ...(translated
+        ? { alternateLocale: locales.filter((other) => other !== locale).map((other) => LOCALE_INFO[other].og) }
         : {}),
       siteName: SITE_NAME,
       url,

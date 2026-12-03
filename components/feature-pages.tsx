@@ -238,10 +238,13 @@ export function AreaPage({ locale, area }: { locale: Locale; area: FeatureArea }
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: areaText(t.h1),
+    // Only the Portuguese capability pages are indexed: the other languages name the items without their URL.
     itemListElement: areaSlugs(area).map((slug, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: absoluteUrl(localePath(locale, `/${area}/${slug}`)),
+      ...(locale === "pt"
+        ? { url: absoluteUrl(localePath(locale, `/${area}/${slug}`)) }
+        : { name: capabilityCopy(slug)![locale].title }),
     })),
   }
 

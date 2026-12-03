@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 import { ALTERNATIVE_PAGES } from "@/lib/alternativas"
 import { GUIDES } from "@/lib/guias"
-import { LOCALES, PARTIAL_PAGES, TRANSLATED_PAGES, localePath, pagePath, partialPageForSlug, partialPagePath, type PartialPage, type TranslatedPage } from "@/lib/i18n"
+import { LOCALES, PARTIAL_PAGES, TRANSLATED_PAGES, indexedLocales, localePath, pagePath, partialPageForSlug, partialPagePath, type PartialPage, type TranslatedPage } from "@/lib/i18n"
 import { FEATURE_AREAS, PUBLISHED_CAPABILITIES, areaPath, capabilityPath } from "@/lib/features"
 import { PLATFORM_PAGES } from "@/lib/plataformas"
 import { toolkitsHubPath } from "@/lib/toolkits"
@@ -13,18 +13,21 @@ export const dynamic = "force-static"
 const PARTIAL_PAGES_UPDATED = "2026-12-01"
 
 // Only pages written for people go here. On 03/12/2026 Google applied a manual action to all of reportei.com for
-// thin content; the toolkit, tool and LLM model pages were removed (the Worker answers 410) and the generated
-// pages that stay online for visitors (metrics per integration, translations of the capability pages) are noindex.
+// thin content; the toolkit, tool and LLM model pages were removed (the Worker answers 410) and the pages that stay
+// online for visitors only (translations of the capability pages, the translated integration lists, the toolkits
+// hub in Spanish and French) are noindex.
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Every language version of a translated page is listed, each carrying the full set of alternates.
-  const translated = (Object.keys(TRANSLATED_PAGES) as TranslatedPage[]).flatMap((page) =>
-    LOCALES.map((locale) => ({
+  // Every indexed language version of a translated page is listed, each carrying the alternates of the indexed
+  // versions. The noindex ones (indexedLocales) stay out, and a page indexed in one language only has no alternates.
+  const translated = (Object.keys(TRANSLATED_PAGES) as TranslatedPage[]).flatMap((page) => {
+    const locales = indexedLocales(page)
+    return locales.map((locale) => ({
       url: absoluteUrl(pagePath(locale, page)),
       changeFrequency: "monthly" as const,
       priority: page === "home" ? 1 : 0.7,
-      alternates: { languages: languageAlternates(page) },
-    })),
-  )
+      ...(locales.length > 1 ? { alternates: { languages: languageAlternates(page, locales) } } : {}),
+    }))
+  })
 
   // Comparisons with an English version are listed with the partial pages below.
   const portugueseOnly = [
@@ -52,13 +55,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
   )
 
-  // Area hubs (/posts, /ads, /metrics, /llm) and the toolkits hub exist in every language.
-  const hubs = [...FEATURE_AREAS.map(areaPath), toolkitsHubPath()].flatMap((path) =>
-    LOCALES.map((locale) => ({
+  // Area hubs (/posts, /ads, /metrics, /llm) are indexed in every language; the toolkits hub in Portuguese and English.
+  const hubs = [
+    ...FEATURE_AREAS.map((area) => ({ path: areaPath(area), locales: [...LOCALES] })),
+    { path: toolkitsHubPath(), locales: indexedLocales("toolkits") },
+  ].flatMap(({ path, locales }) =>
+    locales.map((locale) => ({
       url: absoluteUrl(localePath(locale, path)),
       changeFrequency: "monthly" as const,
       priority: 0.8,
-      alternates: { languages: languageAlternates(() => path) },
+      alternates: { languages: languageAlternates(() => path, locales) },
     })),
   )
 

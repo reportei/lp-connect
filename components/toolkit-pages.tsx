@@ -5,14 +5,13 @@ import { Footer } from "@/components/footer"
 import { CTASection } from "@/components/cta-section"
 import { JsonLd } from "@/components/platform-page"
 import { withBase } from "@/lib/base-path"
-import { formatNumber, localePath, type AlternatePath, type Locale } from "@/lib/i18n"
+import { formatNumber, indexedLocales, localePath, type AlternatePath, type Locale } from "@/lib/i18n"
 import { HOME_TOOL_COUNT, TOOLKIT_COUNT } from "@/lib/catalog"
 import { getMessages } from "@/lib/messages"
 import { absoluteUrl, pageMetadata } from "@/lib/seo"
 import {
   TOOLKIT_CATEGORIES,
   TOOLKITS,
-  toolkitCopy,
   toolkitLogoSrc,
   toolkitsHubPath,
   type Toolkit,
@@ -133,12 +132,15 @@ export function ToolkitsHomeSection({ locale }: { locale: Locale }) {
 
 export function toolkitsHubMetadata(locale: Locale) {
   const t = getMessages(locale).toolkits.hub
+  const locales = indexedLocales("toolkits")
   return pageMetadata({
     title: t.metaTitle(TOOLKIT_COUNT, formatNumber(locale, HOME_TOOL_COUNT)),
     description: t.metaDescription(TOOLKIT_COUNT, formatNumber(locale, HOME_TOOL_COUNT)),
     path: localePath(locale, toolkitsHubPath()),
     locale,
     page: toolkitsHubPath,
+    locales,
+    noindex: !locales.includes(locale),
   })
 }
 
@@ -147,7 +149,8 @@ export function ToolkitsHubPage({ locale }: { locale: Locale }) {
   const itemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: t.hub.metaTitle(TOOLKIT_COUNT, formatNumber(locale, HOME_TOOL_COUNT)),
+    // Named for what it lists: the synced toolkits, a part of the TOOLKIT_COUNT apps.
+    name: t.hub.listName,
     numberOfItems: TOOLKITS.length,
     itemListElement: TOOLKITS.map((toolkit, i) => ({
       "@type": "ListItem",
@@ -181,12 +184,10 @@ export function ToolkitsHubPage({ locale }: { locale: Locale }) {
                       {/* Toolkits have no page of their own: thin pages on reportei.com drew a Google manual action (03/12/2026). */}
                       <div className="flex h-full items-start gap-4 rounded-lg border bg-white p-5">
                         <ToolkitLogo toolkit={toolkit} className="h-8 w-8 shrink-0" />
+                        {/* Name and tool count only: the per-app taglines followed one mold (audit of 03/12/2026). */}
                         <span className="min-w-0">
                           <span className="block font-semibold">{toolkit.name}</span>
-                          <span className="mt-1 line-clamp-2 block text-sm leading-relaxed text-muted-foreground">
-                            {toolkitCopy(toolkit, locale).tagline}
-                          </span>
-                          <span className="mt-2 block text-xs font-medium text-primary">
+                          <span className="mt-1 block text-xs font-medium text-primary">
                             {t.hub.toolCount(toolkit.tools.length)}
                           </span>
                         </span>

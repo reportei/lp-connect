@@ -437,6 +437,7 @@ export const es: Messages = {
       eyebrow: "Toolkits",
       h1: (n) => `${num(n)} apps que tu producto y tus agentes de IA operan con una API`,
       copy: "Tu cliente conecta la cuenta de la app una sola vez. Con la misma API, tu producto envía mensajes, crea tareas, lee contactos y agenda reuniones, sin implementar la API de cada app.",
+      listName: "Algunos toolkits de Reportei Connect",
       toolCount: (n) => (n === 1 ? "1 tool" : `${n} tools`),
       stats: (n) => `Abajo está una parte de los toolkits. Las ${num(n)} apps de Connect funcionan con el mismo endpoint.`,
     },

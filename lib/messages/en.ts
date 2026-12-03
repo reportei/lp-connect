@@ -436,6 +436,7 @@ export const en: Messages = {
       eyebrow: "Toolkits",
       h1: (n) => `${num(n)} apps your product and your AI agents operate through one API`,
       copy: "Your customer connects the app account once. Through the same API, your product sends messages, creates tasks, reads contacts and books meetings, without building each app's API.",
+      listName: "Some Reportei Connect toolkits",
       toolCount: (n) => (n === 1 ? "1 tool" : `${n} tools`),
       stats: (n) => `Below are some of the toolkits. All ${num(n)} Connect apps work through the same endpoint.`,
     },
