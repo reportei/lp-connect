@@ -89,6 +89,8 @@ const slugify = (text: string) =>
 // Metric ids that only carry notes or layout, not data.
 const SHOWN_COMPONENTS = new Set(["number_v1", "chart_v1", "datatable_v1", "datagrid_v1"])
 
+// urlSlug is the address the removed /metrics/{integration} pages had: scripts/check-removed-pages.mjs uses it to
+// make sure no build brings them back. The /metrics hub lists these integrations by name, without links.
 export const METRICS_INTEGRATIONS: (MetricsIntegration & { urlSlug: string })[] = readJson<MetricsIntegration[]>("metrics.json")
   .map((integration) => ({
     ...integration,
@@ -114,6 +116,7 @@ const MODEL_NAMES: Record<string, string> = {
 
 export const PROVIDER_NAMES: Record<LlmModel["provider"], string> = { openai: "OpenAI", anthropic: "Anthropic", meta: "Meta" }
 
+// urlSlug is the address the removed /llm/{model} pages had, kept for scripts/check-removed-pages.mjs.
 export const LLM_MODELS = readJson<LlmModel[]>("llm-models.json").map((model) => ({
   ...model,
   name: MODEL_NAMES[model.provider_model] ?? model.provider_model,
@@ -146,12 +149,10 @@ export function findCapability(area: FeatureArea, slug: string) {
 // Paths without the locale prefix: the same in every language.
 export const areaPath = (area: FeatureArea) => `/${area}`
 export const capabilityPath = (capability: Capability) => `/${capability.area}/${capability.slug}`
-export const metricsIntegrationPath = (integration: { urlSlug: string }) => `/metrics/${integration.urlSlug}`
 
-// Every page under an area: its capabilities, plus the integrations (metrics). LLM models have no page of their own.
+// Every page under an area: its capabilities. Integrations (metrics) and LLM models have no page of their own.
 export function areaSlugs(area: FeatureArea) {
   const slugs = areaCapabilities(area).map((capability) => capability.slug)
-  if (area === "metrics") slugs.push(...METRICS_INTEGRATIONS.map((integration) => integration.urlSlug))
   const duplicate = slugs.find((slug, i) => slugs.indexOf(slug) !== i)
   if (duplicate) throw new Error(`Two pages under /${area} share the slug ${duplicate}`)
   return slugs

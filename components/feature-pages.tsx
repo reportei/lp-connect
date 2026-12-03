@@ -22,10 +22,8 @@ import {
   findCapability,
   integrationLogo,
   integrationName,
-  metricsIntegrationPath,
   type Capability,
   type FeatureArea,
-  type MetricsIntegration,
 } from "@/lib/features"
 
 const DOCS_URL = "https://developers.reportei.com/connect"
@@ -275,17 +273,20 @@ export function AreaPage({ locale, area }: { locale: Locale; area: FeatureArea }
         <section className="lp-section border-t">
           <div className="lp-container">
             <h2 className="lp-title mb-3">{m.hub.integrations}</h2>
-            <p className="lp-copy mb-8">{m.hub.integrationsCopy}</p>
+            <p className="lp-copy mb-8">
+              {m.hub.integrationsCopy}{" "}
+              <a href={DOCS_URL} className="lp-link">
+                {m.capability.docs}
+              </a>
+            </p>
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
               {METRICS_INTEGRATIONS.map((integration) => (
                 <li key={integration.slug}>
-                  <a
-                    href={href(locale, metricsIntegrationPath(integration))}
-                    className="flex h-full items-center gap-3 rounded-md border bg-white px-4 py-3 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
-                  >
+                  {/* Integrations have no page of their own. */}
+                  <div className="flex h-full items-center gap-3 rounded-md border bg-white px-4 py-3 text-sm font-medium">
                     <img src={integrationLogo(integration.slug) ?? ""} alt="" loading="lazy" className="h-6 w-6 shrink-0 object-contain" />
                     {integration.name}
-                  </a>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -338,7 +339,7 @@ export function AreaPage({ locale, area }: { locale: Locale; area: FeatureArea }
   )
 }
 
-// ---------- Pages under an area: a capability or a metrics integration ----------
+// ---------- Pages under an area: a capability ----------
 
 export function areaPageParams(area: FeatureArea) {
   return () => areaSlugs(area).map((slug) => ({ slug }))
@@ -357,30 +358,12 @@ export function areaSlugMetadata(locale: Locale, area: FeatureArea, slug: string
       noindex: locale !== "pt",
     })
   }
-  const integration = area === "metrics" && METRICS_INTEGRATIONS.find((item) => item.urlSlug === slug)
-  if (integration) {
-    const t = getMessages(locale).features.metricsIntegration
-    const examples = integration.metrics
-      .slice(0, 3)
-      .map((metric) => metric.title[locale].toLowerCase())
-      .join(", ")
-    return pageMetadata({
-      title: withBrand(t.metaTitle(integration.name)),
-      description: truncate(t.metaDescription(integration.name, integration.metrics.length, examples), 160),
-      path: localePath(locale, metricsIntegrationPath(integration)),
-      locale,
-      // A metric list built from the catalog: online for visitors, out of search results.
-      noindex: true,
-    })
-  }
   return {}
 }
 
 export function AreaSlugPage({ locale, area, slug }: { locale: Locale; area: FeatureArea; slug: string }) {
   const capability = findCapability(area, slug)
   if (capability) return <CapabilityPage locale={locale} capability={capability} />
-  const integration = METRICS_INTEGRATIONS.find((item) => item.urlSlug === slug)
-  if (area === "metrics" && integration) return <MetricsIntegrationPage locale={locale} integration={integration} />
   return null
 }
 
@@ -530,151 +513,6 @@ function CapabilityPage({ locale, capability }: { locale: Locale; capability: Ca
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
-        </div>
-      </section>
-    </Page>
-  )
-}
-
-// ---------- Metrics of one integration: /metrics/{integration} ----------
-
-const GROUPS = ["number_v1", "chart_v1", "datatable_v1"] as const
-
-// The request for one catalog metric, with its fields and dimensions as the catalog returns them.
-function metricRequest(metric: MetricsIntegration["metrics"][number], comparison = false) {
-  const item = {
-    id: "m1",
-    reference_key: metric.key,
-    component: metric.component,
-    ...(metric.fields.length ? { metrics: metric.fields } : {}),
-    ...(metric.dimensions.length ? { dimensions: metric.dimensions } : {}),
-  }
-  const body = {
-    customer_integration: "<connection uuid>",
-    start: "2026-10-01",
-    end: "2026-10-31",
-    ...(comparison ? { comparison_start: "2026-09-01", comparison_end: "2026-09-30" } : {}),
-    metrics: [item],
-  }
-  return `POST /api/metrics/get-data
-Authorization: Bearer <merchant token>
-x-customer-token: <customer token>
-
-${JSON.stringify(body, null, 2)}`
-}
-
-function MetricsIntegrationPage({ locale, integration }: { locale: Locale; integration: MetricsIntegration & { urlSlug: string } }) {
-  const m = getMessages(locale).features
-  const t = m.metricsIntegration
-  const area = m.areas.metrics
-  const group = (component: string) => (component === "datagrid_v1" ? "datatable_v1" : component)
-  const numbers = integration.metrics.filter((metric) => metric.component === "number_v1")
-  const headline = numbers[0] ?? integration.metrics[0]
-  // One example of each kind the platform has: a chart, a table and a second number.
-  const examples = [
-    { kind: "chart_v1", metric: integration.metrics.find((metric) => metric.component === "chart_v1") },
-    { kind: "datatable_v1", metric: integration.metrics.find((metric) => group(metric.component) === "datatable_v1") },
-    { kind: "number_v1", metric: numbers[1] },
-  ].filter((example): example is { kind: string; metric: MetricsIntegration["metrics"][number] } => Boolean(example.metric))
-  const others = METRICS_INTEGRATIONS.filter((item) => item.slug !== integration.slug).slice(0, 12)
-
-  return (
-    <Page
-      locale={locale}
-      alternatePath={() => metricsIntegrationPath(integration)}
-      jsonLd={[
-        breadcrumbJsonLd(locale, [
-          { name: area.name, path: areaPath("metrics") },
-          { name: integration.name, path: metricsIntegrationPath(integration) },
-        ]),
-      ]}
-    >
-      <Hero
-        locale={locale}
-        crumbs={[{ name: area.name, path: areaPath("metrics") }, { name: integration.name }]}
-        eyebrow={area.name}
-        h1={t.h1(integration.name)}
-        intro={t.intro(integration.name, integration.metrics.length)}
-        logo={integrationLogo(integration.slug)}
-        aside={
-          <figure>
-            <Code>{metricRequest(headline, headline.component === "number_v1")}</Code>
-            <figcaption className="mt-3 text-sm text-muted-foreground">
-              {headline.component === "number_v1" ? t.comparisonCaption(headline.title[locale]) : t.sampleCaption(headline.title[locale])}
-            </figcaption>
-          </figure>
-        }
-      />
-
-      {examples.length > 0 && (
-        <section className="lp-section border-t">
-          <div className="lp-container">
-            <h2 className="lp-title mb-3">{t.examplesTitle(integration.name)}</h2>
-            <p className="lp-copy mb-10">{t.examplesCopy}</p>
-            <div className="space-y-10">
-              {examples.map(({ kind, metric }) => (
-                <figure key={metric.key} className="grid min-w-0 gap-4 lg:grid-cols-[0.7fr_1.3fr] lg:gap-12">
-                  <div>
-                    <p className="lp-eyebrow mb-2">{t.exampleKinds[kind]}</p>
-                    <h3 className="text-lg font-semibold tracking-tight">{metric.title[locale]}</h3>
-                    {metric.description?.[locale] && (
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{metric.description[locale]}</p>
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <Code>{metricRequest(metric)}</Code>
-                  </div>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {GROUPS.map((component, i) => {
-        const metrics = integration.metrics.filter((metric) => group(metric.component) === component)
-        if (!metrics.length) return null
-        return (
-          <section key={component} className={`lp-section border-t ${i % 2 === 0 ? "bg-muted/40" : ""}`}>
-            <div className="lp-container">
-              <h2 className="lp-title mb-2">{t.groups[component]}</h2>
-              <p className="mb-8 text-sm text-muted-foreground">{t.count(metrics.length)}</p>
-              <ul className="grid gap-px overflow-hidden rounded-xl border bg-border md:grid-cols-2">
-                {metrics.map((metric) => (
-                  <li key={metric.key} className="bg-white px-5 py-4">
-                    <h3 className="font-semibold">{metric.title[locale]}</h3>
-                    {metric.description?.[locale] && (
-                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{metric.description[locale]}</p>
-                    )}
-                    <code className="mt-2 block text-xs text-muted-foreground">{metric.key}</code>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )
-      })}
-
-      <section className="lp-section border-t">
-        <div className="lp-container">
-          <h2 className="mb-6 text-xl font-semibold tracking-tight">{t.others}</h2>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {others.map((item) => (
-              <li key={item.slug}>
-                <a
-                  href={href(locale, metricsIntegrationPath(item))}
-                  className="flex h-full items-center gap-3 rounded-md border bg-white px-4 py-3 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
-                >
-                  <img src={integrationLogo(item.slug) ?? ""} alt="" loading="lazy" className="h-6 w-6 shrink-0 object-contain" />
-                  {item.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a href={href(locale, areaPath("metrics"))} className="lp-link mt-6 inline-flex items-center gap-1.5 text-sm">
-            {m.capability.seeAll(area.name)}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
         </div>
       </section>
     </Page>

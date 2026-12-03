@@ -79,28 +79,8 @@ export const TOOLKIT_CATEGORIES = [
 
 export type ToolkitCategory = (typeof TOOLKIT_CATEGORIES)[number]
 
-// URLs use hyphens: google_calendar becomes /toolkit/google-calendar, whatsapp_send_message becomes /tool/send-message.
-export function toolkitUrlSlug(toolkit: Toolkit) {
-  return toolkit.slug.replace(/_/g, "-")
-}
-
-export function toolUrlSlug(toolkit: Toolkit, tool: Tool) {
-  return tool.slug.slice(toolkit.slug.length + 1).replace(/_/g, "-")
-}
-
-export function findToolkit(urlSlug: string) {
-  return TOOLKITS.find((toolkit) => toolkitUrlSlug(toolkit) === urlSlug)
-}
-
-export function findTool(toolkit: Toolkit, urlSlug: string) {
-  return toolkit.tools.find((tool) => toolUrlSlug(toolkit, tool) === urlSlug)
-}
-
-// Paths without the locale prefix: they are the same in every language.
+// Paths without the locale prefix: they are the same in every language. Toolkits have no page of their own.
 export const toolkitsHubPath = () => "/toolkits"
-export const toolkitPath = (toolkit: Toolkit) => `/toolkit/${toolkitUrlSlug(toolkit)}`
-export const toolkitToolsPath = (toolkit: Toolkit) => `${toolkitPath(toolkit)}/tools`
-export const toolPath = (toolkit: Toolkit, tool: Tool) => `${toolkitPath(toolkit)}/tool/${toolUrlSlug(toolkit, tool)}`
 
 export function toolkitLogoSrc(toolkit: Toolkit) {
   return toolkit.logo ? withBase(`/logos/toolkits/${toolkit.logo}`) : null

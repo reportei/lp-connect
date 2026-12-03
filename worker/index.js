@@ -7,10 +7,17 @@ const OLD_HOST = "lp.connect.reportei.com"
 // `wrangler dev` serves over http and rewrites https redirects back to http, so local hosts skip the https step.
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1"])
 // Pages removed on purpose after Google's manual action for thin content on reportei.com (03/12/2026): the toolkit,
-// tool and LLM model pages, in every language, and their sitemap. They answer 410 Gone, which drops them from the
-// index faster than a 404. Only a path that no longer exists in out/ gets the 410, so the LLM capability pages under
-// /llm/ keep working.
-const GONE = /^\/(?:(?:en|es|fr)\/)?(?:toolkit\/|llm\/)|^\/sitemap-toolkits\.xml$/
+// tool and LLM model pages, the metrics page of each integration (/metrics/{integration}), in every language, and the
+// toolkit sitemap. They answer 410 Gone, which drops them from the index faster than a 404. Only a path that no longer
+// exists in out/ gets the 410, so the /metrics hub and the capability pages under /llm/ and /metrics/ keep working.
+// scripts/check-removed-pages.mjs fails the build if one of these pages comes back to out/.
+const GONE = /^\/(?:(?:en|es|fr)\/)?(?:toolkit\/|llm\/|metrics\/)|^\/sitemap-toolkits\.xml$/
+// Pages that moved to another address for good: /documentacao was an old copy of the API docs, which live on
+// developers.reportei.com (the page already named that address as canonical). Keys are paths without the prefix.
+const MOVED = { "/documentacao": "https://developers.reportei.com/connect" }
+// The RSC payload next to each page (/page.txt) is plain text that only the Next router fetches: keep it out of
+// the index. robots.txt and llms*.txt at the root are meant to be read, so they are left alone.
+const RSC_TXT = (pathname) => pathname.endsWith(".txt") && !/^\/(?:robots|llms[^/]*)\.txt$/.test(pathname)
 
 export default {
   async fetch(request, env) {
@@ -18,8 +25,16 @@ export default {
     const local = LOCAL_HOSTS.has(url.hostname)
 
     if (url.hostname === OLD_HOST) {
+      // The old host served the site at the root, so its paths have no prefix. A moved page goes straight to its
+      // new address, in one hop.
+      if (movedTo(url.pathname)) return Response.redirect(movedTo(url.pathname), 301)
       const path = url.pathname === "/" ? "" : url.pathname
       return Response.redirect(`${PUBLIC_ORIGIN}${BASE}${path}${url.search}`, 301)
+    }
+
+    // Before the https step, so http://reportei.com/connect/documentacao also takes a single hop.
+    if (url.pathname.startsWith(`${BASE}/`) && movedTo(url.pathname.slice(BASE.length))) {
+      return Response.redirect(movedTo(url.pathname.slice(BASE.length)), 301)
     }
 
     if (url.protocol === "http:" && !local) {
@@ -43,7 +58,9 @@ export default {
     const response = await env.ASSETS.fetch(new Request(assetUrl, request))
     if (response.status === 404 && GONE.test(assetUrl.pathname)) return gone()
 
-    // The asset handler redirects /page.html and trailing slashes using paths without the prefix.
+    // The asset handler redirects /page.html and trailing slashes using paths without the prefix, and with a 307.
+    // The address without the slash is the only one the site uses, so GET and HEAD get a permanent 301; other
+    // methods keep the 307, which preserves the method and body.
     const location = response.headers.get("Location")
     if (location && response.status >= 300 && response.status < 400) {
       const target = new URL(location, assetUrl)
@@ -51,7 +68,8 @@ export default {
         target.pathname = `${BASE}${target.pathname === "/" ? "" : target.pathname}`
         const headers = new Headers(response.headers)
         headers.set("Location", target.pathname + target.search)
-        return new Response(null, { status: response.status, headers })
+        const status = request.method === "GET" || request.method === "HEAD" ? 301 : response.status
+        return new Response(null, { status, headers })
       }
     }
     return withCacheHeaders(response, assetUrl.pathname)
@@ -66,12 +84,20 @@ function withCacheHeaders(response, pathname) {
   const html = (response.headers.get("Content-Type") || "").includes("text/html")
   // Next puts a content hash in every file name under /_next/static, so those never change in place.
   const hashed = response.status === 200 && pathname.startsWith("/_next/static/")
-  if (!html && !hashed) return response
+  const rsc = RSC_TXT(pathname)
+  if (!html && !hashed && !rsc) return response
 
   const headers = new Headers(response.headers)
   if (html) headers.set("cf-edge-cache", "no-cache")
   if (hashed) headers.set("Cache-Control", "public, max-age=31536000, immutable")
+  if (rsc) headers.set("X-Robots-Tag", "noindex")
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers })
+}
+
+// "/documentacao", "/documentacao/", "/documentacao.html" and "/documentacao.txt" all lead to the same new address.
+function movedTo(pathname) {
+  const key = pathname.replace(/\/+$/, "").replace(/\.(?:html|txt)$/, "")
+  return Object.hasOwn(MOVED, key) ? MOVED[key] : null
 }
 
 function gone() {
