@@ -1,6 +1,6 @@
 import { PricingEmbed } from "@/components/pricing-embed"
 import { withBase } from "@/lib/base-path"
-import { appEmbedUrl, appUrl, partialPagePath, type Locale } from "@/lib/i18n"
+import { appEmbedUrl, appUrl, pagePath, type Locale } from "@/lib/i18n"
 import { billingHelpUrl } from "@/lib/links"
 import { getMessages } from "@/lib/messages"
 
@@ -9,7 +9,7 @@ import { getMessages } from "@/lib/messages"
 export function PlansPricingSection({ locale }: { locale: Locale }) {
   const t = getMessages(locale).pricing
   // The price page exists in Portuguese and English only.
-  const pricePage = partialPagePath(locale, "pricing")
+  const pricePage = pagePath(locale, "pricing")
 
   return (
     <section id="precos" className="lp-section bg-muted/60">

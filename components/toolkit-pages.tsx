@@ -5,17 +5,11 @@ import { Footer } from "@/components/footer"
 import { CTASection } from "@/components/cta-section"
 import { JsonLd } from "@/components/platform-page"
 import { withBase } from "@/lib/base-path"
-import { formatNumber, indexedLocales, localePath, type AlternatePath, type Locale } from "@/lib/i18n"
+import { formatNumber, localePath, pageHref, pagePath, type Locale, type LocalePaths, type SitePage } from "@/lib/i18n"
 import { HOME_TOOL_COUNT, TOOLKIT_COUNT } from "@/lib/catalog"
 import { getMessages } from "@/lib/messages"
 import { absoluteUrl, pageMetadata } from "@/lib/seo"
-import {
-  TOOLKIT_CATEGORIES,
-  TOOLKITS,
-  toolkitLogoSrc,
-  toolkitsHubPath,
-  type Toolkit,
-} from "@/lib/toolkits"
+import { TOOLKIT_CATEGORIES, TOOLKITS, toolkitLogoSrc, type Toolkit } from "@/lib/toolkits"
 
 // Locale-aware href for a path that is the same in every language.
 const href = (locale: Locale, path: string) => withBase(localePath(locale, path))
@@ -72,12 +66,13 @@ function ToolkitLogo({ toolkit, className }: { toolkit: Toolkit; className: stri
 
 export function Page({
   locale,
-  alternatePath,
+  page,
   jsonLd,
   children,
 }: {
   locale: Locale
-  alternatePath: AlternatePath
+  // The page shown, for the language picker (see Header).
+  page: SitePage | LocalePaths
   jsonLd: object[]
   children: React.ReactNode
 }) {
@@ -86,12 +81,12 @@ export function Page({
       {jsonLd.map((data, i) => (
         <JsonLd key={i} data={data} />
       ))}
-      <Header locale={locale} alternatePath={alternatePath} />
+      <Header locale={locale} page={page} />
       <main>
         {children}
         <CTASection locale={locale} />
       </main>
-      <Footer locale={locale} alternatePath={alternatePath} />
+      <Footer locale={locale} page={page} />
     </div>
   )
 }
@@ -119,7 +114,7 @@ export function ToolkitsHomeSection({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ol>
-        <a href={href(locale, toolkitsHubPath())} className="lp-button mt-10 inline-flex items-center gap-2">
+        <a href={pageHref(locale, "toolkits")} className="lp-button mt-10 inline-flex items-center gap-2">
           {t.cta(TOOLKIT_COUNT)}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
@@ -132,15 +127,12 @@ export function ToolkitsHomeSection({ locale }: { locale: Locale }) {
 
 export function toolkitsHubMetadata(locale: Locale) {
   const t = getMessages(locale).toolkits.hub
-  const locales = indexedLocales("toolkits")
   return pageMetadata({
     title: t.metaTitle(TOOLKIT_COUNT, formatNumber(locale, HOME_TOOL_COUNT)),
     description: t.metaDescription(TOOLKIT_COUNT, formatNumber(locale, HOME_TOOL_COUNT)),
-    path: localePath(locale, toolkitsHubPath()),
+    path: pagePath(locale, "toolkits")!,
     locale,
-    page: toolkitsHubPath,
-    locales,
-    noindex: !locales.includes(locale),
+    page: "toolkits",
   })
 }
 
@@ -178,7 +170,7 @@ export function ToolkitsHubPage({ locale }: { locale: Locale }) {
   }
 
   return (
-    <Page locale={locale} alternatePath={toolkitsHubPath} jsonLd={[itemList]}>
+    <Page locale={locale} page="toolkits" jsonLd={[itemList]}>
       <section className="lp-hero">
         <div className="lp-container">
           <p className="lp-eyebrow mb-4">{t.hub.eyebrow}</p>

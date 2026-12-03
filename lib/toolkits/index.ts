@@ -79,8 +79,7 @@ export const TOOLKIT_CATEGORIES = [
 
 export type ToolkitCategory = (typeof TOOLKIT_CATEGORIES)[number]
 
-// Paths without the locale prefix: they are the same in every language. Toolkits have no page of their own.
-export const toolkitsHubPath = () => "/toolkits"
+// Toolkits have no page of their own. The hub's address per language is in PAGES (lib/i18n.ts).
 
 export function toolkitLogoSrc(toolkit: Toolkit) {
   return toolkit.logo ? withBase(`/logos/toolkits/${toolkit.logo}`) : null

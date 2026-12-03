@@ -146,7 +146,7 @@ export function findCapability(area: FeatureArea, slug: string) {
   return PUBLISHED_CAPABILITIES.find((capability) => capability.area === area && capability.slug === slug)
 }
 
-// Paths without the locale prefix: the same in every language.
+// Paths without the locale prefix. The languages each one exists in: PAGES and CAPABILITY_LOCALES in lib/i18n.ts.
 export const areaPath = (area: FeatureArea) => `/${area}`
 export const capabilityPath = (capability: Capability) => `/${capability.area}/${capability.slug}`
 

@@ -105,21 +105,64 @@ const cases = [
   ["GET", `${R}/connect/en/metrics`, 200, null, null, "en hub", "index"],
   ["GET", `${R}/connect/en/metrics/`, 301, "/connect/en/metrics", null, "en hub with slash"],
   ["GET", `${R}/connect/en/posts`, 200, null, null, "en hub", "index"],
-  ["GET", `${R}/connect/es/posts`, 200, null, null, "es hub stays online, out of the index", "noindex"],
-  ["GET", `${R}/connect/fr/ads`, 200, null, null, "fr hub stays online, out of the index", "noindex"],
-  ["GET", `${R}/connect/es/metrics`, 200, null, null, "es hub", "noindex"],
-  ["GET", `${R}/connect/fr/llm`, 200, null, null, "fr hub", "noindex"],
+  ["GET", `${R}/connect/en/ads`, 200, null, null, "en hub", "index"],
+  ["GET", `${R}/connect/en/llm`, 200, null, null, "en hub", "index"],
+  ["GET", `${R}/connect/en/llm/`, 301, "/connect/en/llm", null, "en hub with slash is a redirect, not a 410"],
+  ["GET", `${R}/connect/en/posts/`, 301, "/connect/en/posts", null, "en hub with slash is a redirect, not a 410"],
+  ["GET", `${R}/connect/en/ads/`, 301, "/connect/en/ads", null, "en hub with slash is a redirect, not a 410"],
+  ["GET", `${R}/connect/en/posts.html`, 301, "/connect/en/posts", null, "en hub with .html"],
+  ["GET", `${R}/connect/en/posts.txt`, 200, null, X, "RSC payload of an en hub"],
   ["GET", `${R}/connect/toolkits`, 200, null, null, "toolkits hub", "index"],
   ["GET", `${R}/connect/en/toolkits`, 200, null, null, "en toolkits hub", "index"],
-  ["GET", `${R}/connect/es/toolkits`, 200, null, null, "es toolkits hub", "noindex"],
-  ["GET", `${R}/connect/fr/toolkits`, 200, null, null, "fr toolkits hub", "noindex"],
+  ["GET", `${R}/connect/en/toolkits/`, 301, "/connect/en/toolkits", null, "en toolkits hub with slash"],
   ["GET", `${R}/connect/integracoes`, 200, null, null, "pt list", "index"],
-  ["GET", `${R}/connect/en/integrations`, 200, null, null, "translated list", "noindex"],
+  ["GET", `${R}/connect/es`, 200, null, null, "es home", "index"],
+  ["GET", `${R}/connect/fr`, 200, null, null, "fr home", "index"],
+  ["GET", `${R}/connect/fr/`, 301, "/connect/fr", null, "fr home with slash"],
 
-  // Capability pages: Portuguese indexed, translations noindex
+  // Capability pages: Portuguese only
   ["GET", `${R}/connect/metrics/compare-periods`, 200, null, null, "metrics action", "index"],
-  ["GET", `${R}/connect/en/metrics/charts`, 200, null, null, "metrics action, en", "noindex"],
   ["GET", `${R}/connect/llm/streaming`, 200, null, null, "llm action", "index"],
+  ["GET", `${R}/connect/posts/instagram-reels`, 200, null, null, "posts action", "index"],
+  ["GET", `${R}/connect/ads/boost-post`, 200, null, null, "ads action", "index"],
+
+  // Thin translations taken offline (03/12/2026): 410
+  // A. Action pages in en, es and fr
+  ["GET", `${R}/connect/en/metrics/charts`, 410, null, X, "action, en"],
+  ["GET", `${R}/connect/en/posts/instagram-reels`, 410, null, X, "action, en"],
+  ["GET", `${R}/connect/es/ads/boost-post`, 410, null, X, "action, es"],
+  ["GET", `${R}/connect/fr/llm/streaming`, 410, null, X, "action, fr"],
+  ["GET", `${R}/connect/en/posts/instagram-reels/`, 410, null, X, "action, en, slash"],
+  ["GET", `${R}/connect/es/posts/instagram-reels.html`, 410, null, X, "action, es, .html"],
+  ["GET", `${R}/connect/fr/ads/create-ad.txt`, 410, null, X, "action, fr, RSC payload"],
+  ["GET", `${R}/connect/en/ads/boost-post?utm_source=g`, 410, null, X, "action, en, query"],
+  ["HEAD", `${R}/connect/en/ads/boost-post`, 410, null, X, "action, en, HEAD"],
+  ["GET", `${R}/connect/en/posts/qualquer-coisa`, 410, null, X, "any path under an en area"],
+  // B. Translated lists
+  ["GET", `${R}/connect/en/integrations`, 410, null, X, "list, en"],
+  ["GET", `${R}/connect/es/integraciones`, 410, null, X, "list, es"],
+  ["GET", `${R}/connect/fr/integrations`, 410, null, X, "list, fr"],
+  ["GET", `${R}/connect/es/toolkits`, 410, null, X, "toolkits hub, es"],
+  ["GET", `${R}/connect/fr/toolkits`, 410, null, X, "toolkits hub, fr"],
+  ["GET", `${R}/connect/en/integrations/`, 410, null, X, "list, en, slash"],
+  ["GET", `${R}/connect/es/integraciones.html`, 410, null, X, "list, es, .html"],
+  ["GET", `${R}/connect/fr/integrations.txt`, 410, null, X, "list, fr, RSC payload"],
+  ["GET", `${R}/connect/es/toolkits/`, 410, null, X, "toolkits hub, es, slash"],
+  ["GET", `${R}/connect/fr/toolkits.txt`, 410, null, X, "toolkits hub, fr, RSC payload"],
+  ["GET", `${R}/connect/en/integrations.html`, 410, null, X, "list, en, .html"],
+  ["GET", `${R}/connect/es/toolkits.html`, 410, null, X, "toolkits hub, es, .html"],
+  ["GET", `${R}/connect/en/integrations-qualquer-coisa`, 404, null, null, "a similar path is not removed"],
+  ["GET", `${R}/connect/es/toolkits-x`, 404, null, null, "a similar path is not removed"],
+  ["GET", `${R}/connect/en/integrations/x`, 404, null, null, "nothing under a list was a page"],
+  // C. Area hubs in es and fr
+  ["GET", `${R}/connect/es/posts`, 410, null, X, "hub, es"],
+  ["GET", `${R}/connect/fr/ads`, 410, null, X, "hub, fr"],
+  ["GET", `${R}/connect/es/metrics`, 410, null, X, "hub, es"],
+  ["GET", `${R}/connect/fr/llm`, 410, null, X, "hub, fr"],
+  ["GET", `${R}/connect/es/posts/`, 410, null, X, "hub, es, slash"],
+  ["GET", `${R}/connect/fr/metrics.html`, 410, null, X, "hub, fr, .html"],
+  ["GET", `${R}/connect/es/llm.txt`, 410, null, X, "hub, es, RSC payload"],
+  ["GET", `${R}/connect/es/postsx`, 404, null, null, "a similar path is not removed"],
 
   // Removed families: 410
   ["GET", `${R}/connect/metrics/meta-ads`, 410, null, X, "metrics per integration, pt"],
@@ -150,17 +193,21 @@ const cases = [
   ["GET", `http://lp.connect.reportei.com/documentacao/`, 301, DOCS, null, "docs, old host over http"],
   ["GET", `${R}/connect/documentacao-nova`, 404, null, null, "a similar path is not moved"],
 
-  // Merged pages
+  // Merged pages: a 301 in Portuguese only. In en, es and fr the target is offline too, so a 410 in one step.
   ["GET", `${R}/connect/posts/facebook-stories`, 301, `${R}/connect/posts/instagram-stories`, null, "merged, pt"],
   ["HEAD", `${R}/connect/posts/facebook-stories`, 301, `${R}/connect/posts/instagram-stories`, null, "merged, HEAD"],
-  ["GET", `${R}/connect/en/posts/facebook-stories`, 301, `${R}/connect/en/posts/instagram-stories`, null, "merged, en"],
-  ["GET", `${R}/connect/es/posts/facebook-stories/`, 301, `${R}/connect/es/posts/instagram-stories`, null, "merged, es, slash"],
-  ["GET", `${R}/connect/fr/posts/facebook-stories.html`, 301, `${R}/connect/fr/posts/instagram-stories`, null, "merged, fr, .html"],
+  ["GET", `${R}/connect/posts/facebook-stories/`, 301, `${R}/connect/posts/instagram-stories`, null, "merged, pt, slash"],
+  ["GET", `${R}/connect/posts/facebook-stories.html`, 301, `${R}/connect/posts/instagram-stories`, null, "merged, pt, .html"],
   ["GET", `${R}/connect/posts/facebook-stories.txt`, 301, `${R}/connect/posts/instagram-stories`, null, "merged, .txt"],
   ["GET", `${R}/connect/posts/linkedin-profile-post?a=1`, 301, `${R}/connect/posts/linkedin-page-post?a=1`, null, "merged, query kept"],
-  ["GET", `${R}/connect/en/posts/linkedin-profile-post`, 301, `${R}/connect/en/posts/linkedin-page-post`, null, "merged, en"],
+  ["GET", `${R}/connect/en/posts/facebook-stories`, 410, null, X, "merged, en: 410, no 301 to a 410"],
+  ["GET", `${R}/connect/es/posts/facebook-stories/`, 410, null, X, "merged, es, slash"],
+  ["GET", `${R}/connect/fr/posts/facebook-stories.html`, 410, null, X, "merged, fr, .html"],
+  ["GET", `${R}/connect/en/posts/linkedin-profile-post`, 410, null, X, "merged, en"],
+  ["GET", `${R}/connect/es/posts/linkedin-profile-post.txt`, 410, null, X, "merged, es, RSC payload"],
   ["GET", `${R}/connect/posts/instagram-stories`, 200, null, null, "merge target", "index"],
-  ["GET", `${R}/connect/fr/posts/linkedin-page-post`, 200, null, null, "merge target, fr", "noindex"],
+  ["GET", `${R}/connect/posts/linkedin-page-post`, 200, null, null, "merge target", "index"],
+  ["GET", `${R}/connect/fr/posts/linkedin-page-post`, 410, null, X, "merge target, fr: offline"],
 
   // RSC payloads (.txt) carry X-Robots-Tag: noindex
   ["GET", `${R}/connect/index.txt`, 200, null, X, "RSC payload of the home"],
@@ -175,6 +222,30 @@ const cases = [
   ["GET", `${OLD}/posts/facebook-stories`, 301, `${R}/connect/posts/facebook-stories`, null, "old host, merged page (second hop above)"],
   ["GET", `${OLD}/metrics/meta-ads`, 301, `${R}/connect/metrics/meta-ads`, null, "old host, removed page (then 410)"],
   ["GET", `${OLD}/toolkit/slack`, 301, `${R}/connect/toolkit/slack`, null, "old host, toolkit (then 410)"],
+  ["GET", `${OLD}/en/posts/instagram-reels`, 301, `${R}/connect/en/posts/instagram-reels`, null, "old host, en action (then 410 above)"],
+  ["GET", `${OLD}/es/integraciones`, 301, `${R}/connect/es/integraciones`, null, "old host, es list (then 410 above)"],
+  ["GET", `${OLD}/fr/toolkits`, 301, `${R}/connect/fr/toolkits`, null, "old host, fr toolkits hub (then 410)"],
+  ["GET", `${OLD}/es/posts?utm_source=x`, 301, `${R}/connect/es/posts?utm_source=x`, null, "old host, es hub (then 410)"],
+  ["GET", `${OLD}/en/posts/facebook-stories`, 301, `${R}/connect/en/posts/facebook-stories`, null, "old host, en merged page (then 410)"],
+  ["GET", `${OLD}/en/toolkits`, 301, `${R}/connect/en/toolkits`, null, "old host, en toolkits hub (then 200)"],
+]
+
+// Addresses of the old host, followed to the end: [url, final status, final url]. Each hop is a request to the Worker.
+const chains = [
+  [`${OLD}/en/posts/instagram-reels`, 410, `${R}/connect/en/posts/instagram-reels`],
+  [`${OLD}/es/ads/boost-post/`, 410, `${R}/connect/es/ads/boost-post/`],
+  [`${OLD}/fr/llm/streaming.txt`, 410, `${R}/connect/fr/llm/streaming.txt`],
+  [`${OLD}/en/integrations`, 410, `${R}/connect/en/integrations`],
+  [`${OLD}/es/integraciones`, 410, `${R}/connect/es/integraciones`],
+  [`${OLD}/fr/integrations`, 410, `${R}/connect/fr/integrations`],
+  [`${OLD}/es/toolkits`, 410, `${R}/connect/es/toolkits`],
+  [`${OLD}/fr/posts`, 410, `${R}/connect/fr/posts`],
+  [`${OLD}/es/metrics.html`, 410, `${R}/connect/es/metrics.html`],
+  [`${OLD}/en/posts/facebook-stories`, 410, `${R}/connect/en/posts/facebook-stories`],
+  [`${OLD}/posts/facebook-stories`, 200, `${R}/connect/posts/instagram-stories`],
+  [`${OLD}/en/toolkits`, 200, `${R}/connect/en/toolkits`],
+  [`${OLD}/en/posts`, 200, `${R}/connect/en/posts`],
+  [`${OLD}/es`, 200, `${R}/connect/es`],
 ]
 
 // The site has no folder with its own index.html, so out/ never makes the asset layer add a slash. These cases run
@@ -216,8 +287,33 @@ async function run(mf, list) {
   }
 }
 
+async function follow(mf, list) {
+  for (const [start, status, end] of list) {
+    let url = start
+    const hops = []
+    let res
+    try {
+      for (let i = 0; i < 5; i++) {
+        res = await mf.dispatchFetch(url, { redirect: "manual" })
+        hops.push(res.status)
+        await res.arrayBuffer()
+        const location = res.headers.get("location")
+        if (res.status < 300 || res.status >= 400 || !location) break
+        url = new URL(location, url).toString()
+      }
+    } catch (err) {
+      res = null
+      hops.push(String(err))
+    }
+    const ok = res && res.status === status && url === end
+    if (!ok) failed++
+    console.log(`${ok ? "ok  " : "FAIL"} GET ${start} -> ${hops.join(" -> ")} at ${url}  (old host, followed)`)
+  }
+}
+
 const site = runtime(out)
 await run(site, cases)
+await follow(site, chains)
 await site.dispose()
 
 const folderSite = mkdtempSync(path.join(os.tmpdir(), "lp-connect-test-"))
@@ -233,6 +329,6 @@ try {
   rmSync(folderSite, { recursive: true, force: true })
 }
 
-const total = cases.length + folderCases.length
+const total = cases.length + chains.length + folderCases.length
 console.log(`\n${total - failed}/${total} as expected`)
 process.exit(failed ? 1 : 0)

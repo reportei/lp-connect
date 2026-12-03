@@ -4,24 +4,23 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { CTASection } from "@/components/cta-section"
 import { ALTERNATIVE_PAGES } from "@/lib/alternativas"
-import { DEFAULT_LOCALE, indexedLocales, pagePath, type Locale } from "@/lib/i18n"
+import { DEFAULT_LOCALE, pagePath, type Locale } from "@/lib/i18n"
 import { CATALOG_COUNT, NATIVE_COUNT, TOOLKIT_COUNT, catalogEntries } from "@/lib/catalog"
 import { INTEGRATION_CATEGORIES, integrationLogoSrc } from "@/lib/integrations"
 import { getMessages } from "@/lib/messages"
 import { PLATFORM_PAGES } from "@/lib/plataformas"
 import { pageMetadata } from "@/lib/seo"
 
+// The list exists in Portuguese only (PAGES in lib/i18n.ts): the translations were taken offline on 03/12/2026 and
+// their texts stay in lib/messages for a reviewed comeback.
 export function integrationsMetadata(locale: Locale) {
   const t = getMessages(locale).meta
-  const locales = indexedLocales("integrations")
   return pageMetadata({
     title: t.integrationsTitle(CATALOG_COUNT),
     description: t.integrationsDescription(CATALOG_COUNT),
-    path: pagePath(locale, "integrations"),
+    path: pagePath(locale, "integrations")!,
     locale,
     page: "integrations",
-    locales,
-    noindex: !locales.includes(locale),
     imageAlt: t.ogImageAlt(CATALOG_COUNT),
   })
 }

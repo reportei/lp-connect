@@ -120,7 +120,7 @@ export function articleMetadata(article: Article) {
     description: article.description,
     path: article.path,
     locale: LOCALE,
-    partial: article.partial,
+    page: article.partial,
   })
 }
 
@@ -157,7 +157,7 @@ export function ArticlePageView({ article }: { article: Article }) {
         }}
       />
       <JsonLd data={breadcrumbJsonLd(article.breadcrumb)} />
-      <Header locale={LOCALE} partial={article.partial} />
+      <Header locale={LOCALE} page={article.partial} />
       <main>
         <section className="lp-hero">
           <div className="lp-container">
@@ -236,7 +236,7 @@ export function ArticlePageView({ article }: { article: Article }) {
 
         <CTASection locale={LOCALE} />
       </main>
-      <Footer locale={LOCALE} partial={article.partial} />
+      <Footer locale={LOCALE} page={article.partial} />
     </div>
   )
 }

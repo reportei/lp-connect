@@ -4,18 +4,18 @@ import { Footer } from "@/components/footer"
 import { CTASection } from "@/components/cta-section"
 import { PricingEmbed } from "@/components/pricing-embed"
 import { FaqList, JsonLd } from "@/components/platform-page"
-import { appEmbedUrl, appUrl, localePath, partialPagePath } from "@/lib/i18n"
+import { appEmbedUrl, appUrl, localePath, pagePath as sitePagePath } from "@/lib/i18n"
 import { billingHelpUrl } from "@/lib/links"
 import { getMessages } from "@/lib/messages"
 import { PRICING, currencyFor } from "@/lib/pricing"
 import { pricingPageText, type PricingLocale } from "@/lib/pricing-page"
 import { SITE_NAME, absoluteUrl, pageMetadata } from "@/lib/seo"
 
-const pagePath = (locale: PricingLocale) => partialPagePath(locale, "pricing") as string
+const pagePath = (locale: PricingLocale) => sitePagePath(locale, "pricing") as string
 
 export function pricingPageMetadata(locale: PricingLocale) {
   const t = pricingPageText(locale)
-  return pageMetadata({ title: t.title, description: t.description, path: pagePath(locale), locale, partial: "pricing" })
+  return pageMetadata({ title: t.title, description: t.description, path: pagePath(locale), locale, page: "pricing" })
 }
 
 // The price in plain HTML: answer, table and FAQ render without JavaScript and without the app's iframe.
@@ -69,7 +69,7 @@ export function PricingPage({ locale }: { locale: PricingLocale }) {
           ],
         }}
       />
-      <Header locale={locale} partial="pricing" />
+      <Header locale={locale} page="pricing" />
       <main>
         <section className="lp-hero">
           <div className="lp-container">
@@ -177,7 +177,7 @@ export function PricingPage({ locale }: { locale: PricingLocale }) {
 
         <CTASection locale={locale} />
       </main>
-      <Footer locale={locale} partial="pricing" />
+      <Footer locale={locale} page="pricing" />
     </div>
   )
 }

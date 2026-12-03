@@ -1,19 +1,15 @@
 import { HeaderBar } from "@/components/header-bar"
-import { withBase } from "@/lib/base-path"
-import { appUrl, DEFAULT_LOCALE, languageLinks, localePath, pageHref, pricingHref, type AlternatePath, type Locale, type PartialPage, type TranslatedPage } from "@/lib/i18n"
+import { appUrl, DEFAULT_LOCALE, languageLinks, pageHref, pricingHref, type Locale, type LocalePaths, type SitePage } from "@/lib/i18n"
 import { getMessages } from "@/lib/messages"
 
 type HeaderProps = {
   locale?: Locale
-  // The page being shown, when it exists in every language; the picker then links to its translations.
-  page?: TranslatedPage
-  // For pages generated per slug, the same page in each language.
-  alternatePath?: AlternatePath
-  // For pages that exist in some languages only.
-  partial?: PartialPage
+  // The page being shown, when it has versions in other languages: the picker then links to them, and to the home
+  // of the languages it does not exist in.
+  page?: SitePage | LocalePaths
 }
 
-export function Header({ locale = DEFAULT_LOCALE, page, alternatePath, partial }: HeaderProps) {
+export function Header({ locale = DEFAULT_LOCALE, page }: HeaderProps) {
   const m = getMessages(locale)
   const t = m.header
   const home = (hash: string) => pageHref(locale, "home", hash)
@@ -25,7 +21,7 @@ export function Header({ locale = DEFAULT_LOCALE, page, alternatePath, partial }
       nav={[
         { href: home("#na-pratica"), label: t.nav.practice },
         { href: home("#networks"), label: t.nav.integrations },
-        { href: withBase(localePath(locale, "/toolkits")), label: m.footer.toolkits },
+        { href: pageHref(locale, "toolkits"), label: m.footer.toolkits },
         { href: home("#clientes"), label: t.nav.clients },
         { href: home("#ia"), label: t.nav.ai },
         { href: pricingHref(locale), label: t.nav.pricing },
@@ -35,7 +31,7 @@ export function Header({ locale = DEFAULT_LOCALE, page, alternatePath, partial }
       signup={{ href: appUrl(locale, "/signup"), label: t.signup }}
       menuLabels={{ open: t.openMenu, close: t.closeMenu }}
       languageLabel={m.language.label}
-      languageLinks={languageLinks(page, alternatePath, partial)}
+      languageLinks={languageLinks(page)}
     />
   )
 }

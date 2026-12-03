@@ -6,24 +6,38 @@ const PUBLIC_ORIGIN = "https://reportei.com"
 const OLD_HOST = "lp.connect.reportei.com"
 // `wrangler dev` serves over http and rewrites https redirects back to http, so local hosts skip the https step.
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1"])
-// Pages removed on purpose after Google's manual action for thin content on reportei.com (03/12/2026): the toolkit,
-// tool and LLM model pages, the metrics page of each integration (/metrics/{integration}), in every language, and the
-// toolkit sitemap. They answer 410 Gone, which drops them from the index faster than a 404. Only a path that no longer
-// exists in out/ gets the 410, so the /metrics hub and the capability pages under /llm/ and /metrics/ keep working.
-// scripts/check-removed-pages.mjs fails the build if one of these pages comes back to out/.
-const GONE = /^\/(?:(?:en|es|fr)\/)?(?:toolkit\/|llm\/|metrics\/)|^\/sitemap-toolkits\.xml$/
+// Pages removed on purpose after Google's manual action for thin content on reportei.com (03/12/2026). They answer
+// 410 Gone, which drops them from the index faster than a 404:
+// - pages generated in series: the toolkit and tool pages, the LLM model pages and the metrics page of each
+//   integration (/metrics/{integration}), in every language, and the toolkit sitemap;
+// - the thin translations, first kept online with noindex: every page under an area in English, Spanish and French
+//   (/en/posts/..., /es/ads/..., the action pages), the area hubs in Spanish and French (/es/posts, /fr/llm...), the
+//   translated integration lists (/en/integrations, /es/integraciones, /fr/integrations) and the toolkits hub in
+//   Spanish and French. With or without the trailing slash, .html or .txt (the RSC payload).
+// Only a path that no longer exists in out/ gets the 410, so the pages that stay (the Portuguese pages, the English
+// hubs and /en/toolkits) keep answering 200. scripts/check-removed-pages.mjs fails the build if one comes back.
+const END = "(?:/|\\.html|\\.txt)?$"
+const GONE = new RegExp(
+  [
+    "^/(?:(?:en|es|fr)/)?(?:toolkit/|llm/|metrics/)",
+    "^/sitemap-toolkits\\.xml$",
+    "^/(?:en|es|fr)/(?:posts|ads|metrics|llm)/",
+    `^/(?:es|fr)/(?:posts|ads|metrics|llm)${END}`,
+    `^/(?:en/integrations|es/integraciones|fr/integrations|(?:es|fr)/toolkits)${END}`,
+  ].join("|"),
+)
 // Pages that moved to another address for good: /documentacao was an old copy of the API docs, which live on
 // developers.reportei.com (the page already named that address as canonical). Keys are paths without the prefix.
 const MOVED = { "/documentacao": "https://developers.reportei.com/connect" }
-// Action pages merged into another one (03/12/2026), in every language: the LinkedIn profile page into the LinkedIn
-// page post, and the Facebook stories page into the Instagram stories one. Like GONE, they only redirect while the
-// file is missing from out/, so a page that exists is never hidden; scripts/check-removed-pages.mjs keeps them out.
-const MERGED = Object.fromEntries(
-  ["", "/en", "/es", "/fr"].flatMap((lang) => [
-    [`${lang}/posts/linkedin-profile-post`, `${lang}/posts/linkedin-page-post`],
-    [`${lang}/posts/facebook-stories`, `${lang}/posts/instagram-stories`],
-  ]),
-)
+// Action pages merged into another one (03/12/2026): the LinkedIn profile page into the LinkedIn page post, and the
+// Facebook stories page into the Instagram stories one. In Portuguese only: the action pages in the other languages
+// were taken offline, so those addresses answer 410 (GONE) in one step instead of a 301 to a 410. Like GONE, they
+// only redirect while the file is missing from out/, so a page that exists is never hidden;
+// scripts/check-removed-pages.mjs keeps them out.
+const MERGED = {
+  "/posts/linkedin-profile-post": "/posts/linkedin-page-post",
+  "/posts/facebook-stories": "/posts/instagram-stories",
+}
 // The RSC payload next to each page (/page.txt) is plain text that only the Next router fetches: keep it out of
 // the index. robots.txt and llms*.txt at the root are meant to be read, so they are left alone.
 const RSC_TXT = (pathname) => pathname.endsWith(".txt") && !/^\/(?:robots|llms[^/]*)\.txt$/.test(pathname)

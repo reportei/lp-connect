@@ -34,7 +34,12 @@ if (!fs.existsSync(outDir)) {
 }
 
 // The same lists the site is built from, so a new model or integration is covered without editing this script.
-const { LLM_MODELS, METRICS_INTEGRATIONS } = loadTs("lib/features/index.ts")
+const { LLM_MODELS, METRICS_INTEGRATIONS, FEATURE_AREAS } = loadTs("lib/features/index.ts")
+// The languages each page exists in (PAGES and CAPABILITY_LOCALES): a hub or an action page in any other language is
+// a removed thin translation. A page brought back on purpose is added there first, and this check follows.
+const { PAGES, CAPABILITY_LOCALES } = loadTs("lib/i18n.ts")
+const OTHER_LOCALES = ["en", "es", "fr"]
+const without = (locales) => OTHER_LOCALES.filter((locale) => !locales.includes(locale))
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 const alternatives = (slugs) => slugs.map(escape).join("|")
 const LANG = "(?:(?:en|es|fr)/)?"
@@ -52,6 +57,21 @@ const FAMILIES = [
   { name: "old docs copy (/documentacao)", pattern: new RegExp(`^${LANG}documentacao${PAGE}`) },
   // Merged into /posts/linkedin-page-post and /posts/instagram-stories: MERGED in worker/index.js redirects them.
   { name: "merged action pages", pattern: new RegExp(`^${LANG}posts/(?:linkedin-profile-post|facebook-stories)${PAGE}`) },
+  // The thin translations taken offline on 03/12/2026, first kept online with noindex.
+  {
+    name: "action pages outside their languages (/{lang}/{area}/{slug})",
+    pattern: new RegExp(`^(?:${without(CAPABILITY_LOCALES).join("|")})/(?:${FEATURE_AREAS.join("|")})/`),
+  },
+  ...FEATURE_AREAS.filter((area) => without(Object.keys(PAGES[area])).length).map((area) => ({
+    name: `${area} hub outside its languages`,
+    pattern: new RegExp(`^(?:${without(Object.keys(PAGES[area])).join("|")})/${area}${PAGE}`),
+  })),
+  {
+    name: "translated integration lists and toolkits hubs",
+    pattern: new RegExp(
+      `^(?:en/integrations|es/integraciones|fr/integrations|(?:${without(Object.keys(PAGES.toolkits)).join("|")})/toolkits)${PAGE}`,
+    ),
+  },
 ]
 
 function walk(dir, found = []) {

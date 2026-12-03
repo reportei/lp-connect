@@ -4,12 +4,11 @@ import { FaqList, faqJsonLd } from "@/components/platform-page"
 import { Breadcrumb, Page, breadcrumbJsonLd, truncate, withBrand } from "@/components/toolkit-pages"
 import { withBase } from "@/lib/base-path"
 import { HOME_TOOL_COUNT, NATIVE_COUNT, TOOLKIT_COUNT } from "@/lib/catalog"
-import { appUrl, indexedLocales, localePath, type Locale } from "@/lib/i18n"
+import { CAPABILITY_LOCALES, appUrl, localePath, pageHref, pagePath, type Locale, type LocalePaths } from "@/lib/i18n"
 import { fill } from "@/lib/fill"
 import { getMessages } from "@/lib/messages"
 import { platformPageForIntegration } from "@/lib/plataformas"
 import { absoluteUrl, pageMetadata } from "@/lib/seo"
-import { toolkitsHubPath } from "@/lib/toolkits"
 import {
   FEATURE_AREAS,
   LLM_MODELS,
@@ -30,6 +29,16 @@ import {
 const DOCS_URL = "https://developers.reportei.com/connect"
 
 const href = (locale: Locale, path: string) => withBase(localePath(locale, path))
+
+// The link to an action page, or null in a language where action pages do not exist (CAPABILITY_LOCALES): there the
+// action is named without a link, never sent to the Portuguese page.
+function capabilityHref(locale: Locale, capability: Capability) {
+  return CAPABILITY_LOCALES.includes(locale) ? href(locale, capabilityPath(capability)) : null
+}
+
+// The path of an action page in each language it exists in, for the language picker and the hreflang.
+const capabilityPaths = (capability: Capability): LocalePaths =>
+  Object.fromEntries(CAPABILITY_LOCALES.map((locale) => [locale, capabilityPath(capability)]))
 
 // Area titles carry {n} where they count the native integrations, the ones with metrics.
 const areaText = (text: string) => fill(text, { n: NATIVE_COUNT })
@@ -97,9 +106,10 @@ function Bullets({ items, icon = "check" }: { items: string[]; icon?: "check" | 
   )
 }
 
-function LinkCard({ href: to, title, body, logo }: { href: string; title: string; body?: string; logo?: string | null }) {
-  return (
-    <a href={to} className="flex h-full items-start gap-4 rounded-lg border bg-white p-5 transition-colors hover:border-primary">
+// Without `href` the card is plain, not a link: an action whose page does not exist in the reader's language.
+function LinkCard({ href: to, title, body, logo }: { href: string | null; title: string; body?: string; logo?: string | null }) {
+  const content = (
+    <>
       {logo !== undefined &&
         (logo ? (
           <img src={logo} alt="" loading="lazy" className="h-7 w-7 shrink-0 object-contain" />
@@ -110,7 +120,15 @@ function LinkCard({ href: to, title, body, logo }: { href: string; title: string
         <span className="block font-semibold">{title}</span>
         {body && <span className="mt-1 line-clamp-2 block text-sm leading-relaxed text-muted-foreground">{body}</span>}
       </span>
+    </>
+  )
+  const card = "flex h-full items-start gap-4 rounded-lg border bg-white p-5"
+  return to ? (
+    <a href={to} className={`${card} transition-colors hover:border-primary`}>
+      {content}
     </a>
+  ) : (
+    <div className={card}>{content}</div>
   )
 }
 
@@ -123,11 +141,11 @@ function OtherAreas({ locale, current }: { locale: Locale; current: FeatureArea 
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURE_AREAS.filter((area) => area !== current).map((area) => (
             <li key={area}>
-              <LinkCard href={href(locale, areaPath(area))} title={m.areas[area].name} body={areaText(m.areas[area].h1)} />
+              <LinkCard href={pageHref(locale, area)} title={m.areas[area].name} body={areaText(m.areas[area].h1)} />
             </li>
           ))}
           <li>
-            <LinkCard href={href(locale, "/toolkits")} title="Toolkits" body={getMessages(locale).toolkits.hub.h1(TOOLKIT_COUNT)} />
+            <LinkCard href={pageHref(locale, "toolkits")} title="Toolkits" body={getMessages(locale).toolkits.hub.h1(TOOLKIT_COUNT)} />
           </li>
         </ul>
       </div>
@@ -166,7 +184,7 @@ export function FeaturesHomeSection({ locale }: { locale: Locale }) {
           {HOME_AREAS.map((area) => (
             <li key={area} className="flex flex-col rounded-xl border bg-white p-6">
               <h3 className="text-lg font-semibold tracking-tight">
-                <a href={href(locale, areaPath(area))} className="hover:text-primary">
+                <a href={pageHref(locale, area)} className="hover:text-primary">
                   {m.areas[area].name}
                 </a>
               </h3>
@@ -175,15 +193,22 @@ export function FeaturesHomeSection({ locale }: { locale: Locale }) {
                 {HOME_PICKS[area]
                   .map((slug) => findCapability(area, slug))
                   .filter((capability): capability is Capability => Boolean(capability))
-                  .map((capability) => (
-                    <li key={capability.slug}>
-                      <a href={href(locale, capabilityPath(capability))} className="lp-link">
-                        {capabilityTitle(locale, capability)}
-                      </a>
-                    </li>
-                  ))}
+                  .map((capability) => {
+                    const to = capabilityHref(locale, capability)
+                    return (
+                      <li key={capability.slug}>
+                        {to ? (
+                          <a href={to} className="lp-link">
+                            {capabilityTitle(locale, capability)}
+                          </a>
+                        ) : (
+                          capabilityTitle(locale, capability)
+                        )}
+                      </li>
+                    )
+                  })}
               </ul>
-              <a href={href(locale, areaPath(area))} className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-primary">
+              <a href={pageHref(locale, area)} className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-primary">
                 {t.seeAll(m.areas[area].name)}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -191,12 +216,12 @@ export function FeaturesHomeSection({ locale }: { locale: Locale }) {
           ))}
           <li className="flex flex-col rounded-xl border bg-white p-6">
             <h3 className="text-lg font-semibold tracking-tight">
-              <a href={href(locale, toolkitsHubPath())} className="hover:text-primary">
+              <a href={pageHref(locale, "toolkits")} className="hover:text-primary">
                 {messages.toolkits.home.eyebrow}
               </a>
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.cards.toolkits(HOME_TOOL_COUNT, TOOLKIT_COUNT)}</p>
-            <a href={href(locale, toolkitsHubPath())} className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-primary">
+            <a href={pageHref(locale, "toolkits")} className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-primary">
               {t.toolkitsCta(TOOLKIT_COUNT)}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
@@ -212,16 +237,12 @@ export function FeaturesHomeSection({ locale }: { locale: Locale }) {
 export function areaMetadata(locale: Locale, area: FeatureArea) {
   const t = getMessages(locale).features.areas[area]
   const description = typeof t.metaDescription === "function" ? t.metaDescription(NATIVE_COUNT) : t.metaDescription
-  // In Spanish and French the hub stays online for visitors and out of the index (see NOINDEX_VERSIONS).
-  const locales = indexedLocales("featureHubs")
   return pageMetadata({
     title: withBrand(areaText(t.metaTitle)),
     description,
-    path: localePath(locale, areaPath(area)),
+    path: pagePath(locale, area)!,
     locale,
-    page: () => areaPath(area),
-    locales,
-    noindex: !locales.includes(locale),
+    page: area,
   })
 }
 
@@ -243,18 +264,18 @@ export function AreaPage({ locale, area }: { locale: Locale; area: FeatureArea }
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: areaText(t.h1),
-    // Only the Portuguese capability pages are indexed: the other languages name the items without their URL.
+    // Action pages exist in CAPABILITY_LOCALES only: the other languages name the items without a URL.
     itemListElement: areaSlugs(area).map((slug, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      ...(locale === "pt"
+      ...(CAPABILITY_LOCALES.includes(locale)
         ? { url: absoluteUrl(localePath(locale, `/${area}/${slug}`)) }
         : { name: capabilityCopy(slug)![locale].title }),
     })),
   }
 
   return (
-    <Page locale={locale} alternatePath={() => areaPath(area)} jsonLd={[itemList]}>
+    <Page locale={locale} page={area} jsonLd={[itemList]}>
       <Hero
         locale={locale}
         crumbs={[{ name: m.nav }, { name: t.name }]}
@@ -267,10 +288,15 @@ export function AreaPage({ locale, area }: { locale: Locale; area: FeatureArea }
             <figure>
               <Code>{requestSample(featuredCopy.sample, isCustomerRoute(featuredCopy.sample.path))}</Code>
               <figcaption className="mt-3 text-sm text-muted-foreground">
-                {m.hub.sampleCaption(featuredCopy[locale].title)}{" "}
-                <a href={href(locale, capabilityPath(featured))} className="lp-link">
-                  {m.hub.sampleLink}
-                </a>
+                {m.hub.sampleCaption(featuredCopy[locale].title)}
+                {capabilityHref(locale, featured) && (
+                  <>
+                    {" "}
+                    <a href={capabilityHref(locale, featured)!} className="lp-link">
+                      {m.hub.sampleLink}
+                    </a>
+                  </>
+                )}
               </figcaption>
             </figure>
           )
@@ -325,7 +351,7 @@ export function AreaPage({ locale, area }: { locale: Locale; area: FeatureArea }
               return (
                 <li key={capability.slug}>
                   <LinkCard
-                    href={href(locale, capabilityPath(capability))}
+                    href={capabilityHref(locale, capability)}
                     title={copy.title}
                     body={copy.tagline}
                     logo={capability.integrations[0] ? integrationLogo(capability.integrations[0]) : undefined}
@@ -376,8 +402,7 @@ export function areaSlugMetadata(locale: Locale, area: FeatureArea, slug: string
       description: truncate(copy.tagline, 160),
       path: localePath(locale, capabilityPath(capability)),
       locale,
-      // Only the Portuguese text is indexed; the translations stay online for visitors.
-      noindex: locale !== "pt",
+      page: capabilityPaths(capability),
     })
   }
   return {}
@@ -415,7 +440,7 @@ function CapabilityPage({ locale, capability }: { locale: Locale; capability: Ca
   return (
     <Page
       locale={locale}
-      alternatePath={() => capabilityPath(capability)}
+      page={capabilityPaths(capability)}
       jsonLd={[
         faqJsonLd(copy.faq),
         breadcrumbJsonLd(locale, [
@@ -518,19 +543,28 @@ function CapabilityPage({ locale, capability }: { locale: Locale; capability: Ca
           <div>
             <h2 className="mb-5 text-xl font-semibold tracking-tight">{t.related}</h2>
             <ul className="space-y-3">
-              {related.map((item) => (
-                <li key={item.slug}>
-                  <a
-                    href={href(locale, capabilityPath(item))}
-                    className="flex items-center justify-between gap-3 rounded-md border bg-white px-4 py-3 font-medium transition-colors hover:border-primary"
-                  >
-                    {capabilityTitle(locale, item)}
-                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
+              {related.map((item) => {
+                const href = capabilityHref(locale, item)
+                return (
+                  <li key={item.slug}>
+                    {href ? (
+                      <a
+                        href={href}
+                        className="flex items-center justify-between gap-3 rounded-md border bg-white px-4 py-3 font-medium transition-colors hover:border-primary"
+                      >
+                        {capabilityTitle(locale, item)}
+                        <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <span className="block rounded-md border bg-white px-4 py-3 font-medium">
+                        {capabilityTitle(locale, item)}
+                      </span>
+                    )}
+                  </li>
+                )
+              })}
             </ul>
-            <a href={href(locale, areaPath(capability.area))} className="lp-link mt-6 inline-flex items-center gap-1.5 text-sm">
+            <a href={pageHref(locale, capability.area)} className="lp-link mt-6 inline-flex items-center gap-1.5 text-sm">
               {t.seeAll(area.name)}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
