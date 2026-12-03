@@ -1792,7 +1792,6 @@ export default function DocumentacaoPage() {
                         { name: "Meta Ads", slug: "facebook_ads", icon: "meta_ads" },
                         { name: "Instagram", slug: "instagram", icon: "instagram_business" },
                         { name: "Threads", slug: "threads", icon: "threads" },
-                        { name: "Google Analytics", slug: "google_analytics", icon: "google_analytics" },
                         { name: "Google Analytics 4", slug: "google_analytics_4", icon: "google_analytics_4" },
                         { name: "Google Ads", slug: "google_adwords", icon: "google_ads" },
                         { name: "Google Search Console", slug: "search_console", icon: "search_console" },

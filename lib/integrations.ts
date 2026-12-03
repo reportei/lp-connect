@@ -32,7 +32,6 @@ export const INTEGRATIONS: Integration[] = [
   { name: "Instagram", category: "Redes sociais", logo: "instagram_business", aliases: "Instagram Login", page: "api-instagram" },
   { name: "Threads", category: "Redes sociais", logo: "threads" },
   { name: "Google Ads", category: "Mídia paga", logo: "google_ads", page: "api-google-ads" },
-  { name: "Google Analytics", category: "Analytics e SEO", logo: "google_analytics" },
   { name: "Google Analytics 4", category: "Analytics e SEO", logo: "google_analytics_4", aliases: "GA4", page: "api-google-analytics-4" },
   {
     name: "Perfil da Empresa no Google",
