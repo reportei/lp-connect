@@ -26,7 +26,7 @@ export function pricingPageText(locale: PricingLocale) {
 
   if (locale === "pt") {
     return {
-      title: `Veja o preço do Reportei Connect: ${total} apps por ${brl(locale, BRL.base)}/mês`,
+      title: `Veja os preços do Connect: ${total} plataformas por ${brl(locale, BRL.base)}/mês`,
       description: `O Reportei Connect custa ${brl(locale, BRL.base)} por mês com ${BRL.included} conexões e ${brl(locale, BRL.extra)} por conexão adicional. Veja a tabela de 10 a 200 conexões e simule o seu valor.`,
       breadcrumb: "Preços",
       eyebrow: "Planos e preços",
@@ -59,7 +59,7 @@ export function pricingPageText(locale: PricingLocale) {
         },
         {
           q: "O que conta como uma conexão?",
-          a: "Uma conta conectada de um cliente seu, ativa no Connect: um perfil do Instagram, uma conta do Meta Ads, uma conta do RD Station. Um cliente com Instagram, Facebook e Meta Ads soma 3 conexões. A quantidade do mês é a média diária, arredondada para cima.",
+          a: "Para a cobrança, cada conta ativa de um cliente seu numa integração nativa vale uma conexão: um perfil do Instagram, uma conta do Meta Ads, uma conta do RD Station. Um cliente com Instagram, Facebook e Meta Ads soma 3 conexões. A quantidade do mês é a média diária, arredondada para cima.",
         },
         {
           q: "Existe cobrança por chamada de API?",
@@ -67,7 +67,7 @@ export function pricingPageText(locale: PricingLocale) {
         },
         {
           q: "Todas as integrações têm o mesmo preço?",
-          a: `As ${NATIVE_COUNT} integrações nativas têm o mesmo preço por conexão. Os ${toolkits} toolkits estão incluídos no plano, e hoje as conexões de toolkit não entram na contagem cobrada.`,
+          a: `Todas as integrações nativas têm o mesmo preço por conexão. Os ${toolkits} toolkits estão incluídos no plano, e hoje as conexões de toolkit não entram na contagem cobrada.`,
         },
         {
           q: "Posso testar antes de pagar?",
@@ -117,7 +117,7 @@ export function pricingPageText(locale: PricingLocale) {
       },
       {
         q: "What counts as one connection?",
-        a: "One connected account of one of your customers, active in Connect: an Instagram profile, a Meta Ads account, a HubSpot account. A customer with Instagram, Facebook, and Meta Ads adds up to 3 connections. The month's quantity is the daily average, rounded up.",
+        a: "For billing, each active account of one of your customers on a native integration counts as one connection: an Instagram profile, a Meta Ads account, a HubSpot account. A customer with Instagram, Facebook, and Meta Ads adds up to 3 connections. The month's quantity is the daily average, rounded up.",
       },
       {
         q: "Is there a charge per API call?",
@@ -125,7 +125,7 @@ export function pricingPageText(locale: PricingLocale) {
       },
       {
         q: "Do all integrations cost the same?",
-        a: `The ${NATIVE_COUNT} native integrations all cost the same per connection. The ${toolkits} toolkits are included in the plan, and toolkit connections are not counted toward the bill today.`,
+        a: `All native integrations cost the same per connection. The ${toolkits} toolkits are included in the plan, and toolkit connections are not counted toward the bill today.`,
       },
       {
         q: "Is there a free trial?",

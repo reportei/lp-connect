@@ -5,6 +5,7 @@ import { Breadcrumb, Page, breadcrumbJsonLd, truncate, withBrand } from "@/compo
 import { withBase } from "@/lib/base-path"
 import { HOME_TOOL_COUNT, NATIVE_COUNT, TOOLKIT_COUNT } from "@/lib/catalog"
 import { appUrl, formatNumber, localePath, type Locale } from "@/lib/i18n"
+import { fill } from "@/lib/fill"
 import { getMessages } from "@/lib/messages"
 import { absoluteUrl, pageMetadata } from "@/lib/seo"
 import { TOOLKITS, findTool, findToolkit, toolPath, toolText, toolkitsHubPath } from "@/lib/toolkits"
@@ -32,6 +33,9 @@ import {
 const DOCS_URL = "https://developers.reportei.com/connect"
 
 const href = (locale: Locale, path: string) => withBase(localePath(locale, path))
+
+// Area titles carry {n} where they count the native integrations, the ones with metrics.
+const areaText = (text: string) => fill(text, { n: NATIVE_COUNT })
 
 function Hero({
   locale,
@@ -122,11 +126,11 @@ function OtherAreas({ locale, current }: { locale: Locale; current: FeatureArea 
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURE_AREAS.filter((area) => area !== current).map((area) => (
             <li key={area}>
-              <LinkCard href={href(locale, areaPath(area))} title={m.areas[area].name} body={m.areas[area].h1} />
+              <LinkCard href={href(locale, areaPath(area))} title={m.areas[area].name} body={areaText(m.areas[area].h1)} />
             </li>
           ))}
           <li>
-            <LinkCard href={href(locale, "/toolkits")} title="Toolkits" body={getMessages(locale).toolkits.hub.h1(TOOLKITS.length)} />
+            <LinkCard href={href(locale, "/toolkits")} title="Toolkits" body={getMessages(locale).toolkits.hub.h1(TOOLKIT_COUNT)} />
           </li>
         </ul>
       </div>
@@ -231,9 +235,9 @@ export function FeaturesHomeSection({ locale }: { locale: Locale }) {
 
 export function areaMetadata(locale: Locale, area: FeatureArea) {
   const t = getMessages(locale).features.areas[area]
-  const description = typeof t.metaDescription === "function" ? t.metaDescription(METRICS_INTEGRATIONS.length) : t.metaDescription
+  const description = typeof t.metaDescription === "function" ? t.metaDescription(NATIVE_COUNT) : t.metaDescription
   return pageMetadata({
-    title: withBrand(t.metaTitle),
+    title: withBrand(areaText(t.metaTitle)),
     description,
     path: localePath(locale, areaPath(area)),
     locale,
@@ -258,7 +262,7 @@ export function AreaPage({ locale, area }: { locale: Locale; area: FeatureArea }
   const itemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: t.h1,
+    name: areaText(t.h1),
     itemListElement: areaSlugs(area).map((slug, i) => ({
       "@type": "ListItem",
       position: i + 1,
@@ -272,7 +276,7 @@ export function AreaPage({ locale, area }: { locale: Locale; area: FeatureArea }
         locale={locale}
         crumbs={[{ name: m.nav }, { name: t.name }]}
         eyebrow={t.name}
-        h1={t.h1}
+        h1={areaText(t.h1)}
         intro={t.intro}
         aside={
           featured &&

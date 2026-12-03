@@ -61,7 +61,7 @@ export const ZERNIO_ALTERNATIVE: Article = {
             ["**Integrations**", `**${CONNECT.total} platforms**: ${CONNECT.native} native metrics integrations and ${CONNECT.toolkits} action toolkits`, "61 integrations listed in its docs, across social, messaging, blogs, ads, and CRM"],
             ["**Social publishing**", `${CONNECT.publishingCount} networks: ${CONNECT.publishing}`, "12 networks, adding TikTok, X, Bluesky, Google Business Profile, Reddit, and Snapchat (closed beta)"],
             ["**Scheduling and queues**", CONNECT.scheduling, "Yes, unlimited posts, queues, threads, first comments, and a calendar"],
-            ["**Inbox, WhatsApp, SMS, and voice**", "No", "Yes: DMs, comments, reviews, email, WhatsApp, Telegram, SMS, RCS, and voice"],
+            ["**Inbox, WhatsApp, SMS, and voice**", "Sends WhatsApp messages through the WhatsApp toolkit. No unified inbox, SMS or voice", "Yes: DMs, comments, reviews, email, WhatsApp, Telegram, SMS, RCS, and voice"],
             ["**CRM, e-commerce, and analytics metrics**", `Yes, ${CONNECT.native} native integrations, including HubSpot, Pipedrive, Kommo, Shopify, WooCommerce, GA4, Search Console, RD Station, Kiwify, and Hotmart`, "Social and ads analytics. Lists CRM integrations (HubSpot, Salesforce, HighLevel) and blog publishing (WordPress, Shopify, Wix, Webflow)"],
             ["**Hosted MCP server**", CONNECT.mcp, "Yes, at mcp.zernio.com"],
             ["**LatAm and Brazil platforms**", `Metrics from ${CONNECT.latamNative}. Toolkits for ${CONNECT.latamToolkits}`, "RD Station, Hotmart, Kiwify, and Kommo are not in its platform list"],

@@ -14,10 +14,10 @@ export const fr: Messages = {
   meta: {
     homeTitle: (total: number) => `API de données marketing : intégrez ${num(total)} plateformes | Reportei Connect`,
     homeDescription: (n, toolkits) =>
-      `Intégrez ${num(n + toolkits)} plateformes à votre logiciel avec une seule API : les métriques de ${n} plateformes marketing, CRM et e-commerce et des actions dans ${num(toolkits)} autres apps de vos clients.`,
+      `Connectez votre SaaS ou agent IA à ${num(n + toolkits)} plateformes avec une API : métriques, posts, publicités et actions dans les apps de vos clients.`,
     softwareDescription: (n) =>
       `Une API pour intégrer à votre produit les métriques de ${n} plateformes marketing, CRM et e-commerce de vos clients.`,
-    integrationsTitle: (n) => `Intégrations Reportei Connect : ${num(n)} plateformes dans une API`,
+    integrationsTitle: (n) => `Connectez votre produit à ${num(n)} plateformes via une API`,
     integrationsDescription: (n) =>
       `Meta Ads, Google Ads, Instagram, HubSpot, Shopify, WhatsApp, Slack et plus : les ${num(n)} plateformes auxquelles votre produit accède via une seule API.`,
     ogImageAlt: (n) => `Reportei Connect : ${num(n)} intégrations dans une API`,
@@ -41,7 +41,7 @@ export const fr: Messages = {
   },
   footer: {
     tagline: (n, toolkits) =>
-      `Les métriques de ${n} plateformes marketing, CRM et e-commerce et des actions dans ${num(toolkits)} autres apps, dans une API pour votre système.`,
+      `Une API pour connecter votre SaaS ou agent IA à ${num(n + toolkits)} plateformes.`,
     product: "Produit",
     company: "Entreprise",
     apis: "API",
@@ -67,7 +67,7 @@ export const fr: Messages = {
   hero: {
     title: (total) => `Connectez votre SaaS ou agent IA à ${num(total)} plateformes avec 1 API.`,
     copy: (n, toolkits, tools) =>
-      `Les métriques de ${n} plateformes marketing et ${num(tools)} actions dans ${num(toolkits)} apps, sans attendre des mois de validation chez Meta et Google.`,
+      `Les métriques de ${n} plateformes marketing sans attendre la validation de Meta et Google, et ${num(tools)} actions dans ${num(toolkits)} apps.`,
     signup: "Commencer l'essai gratuit",
     demo: "Réserver une démo",
     trial: "15 jours gratuits. Sans carte bancaire.",
@@ -200,7 +200,7 @@ export const fr: Messages = {
     steps: [
       {
         title: "Connectez les comptes",
-        body: (n) => `Choisissez parmi ${num(n)} intégrations et envoyez un lien pour que votre client autorise ses comptes.`,
+        body: (n) => `Choisissez la plateforme et envoyez à votre client le lien pour autoriser ses comptes.`,
       },
       {
         title: "Appelez l'API ou utilisez votre agent",
@@ -221,7 +221,7 @@ export const fr: Messages = {
       { problem: "Un parcours OAuth par réseau", solution: "Vous générez un lien et votre client autorise les comptes sur un écran Connect." },
       { problem: "Des tokens qui expirent", solution: "Connect renouvelle les tokens pour les intégrations qui le permettent." },
       { problem: "Des connexions qui tombent sans prévenir", solution: "Votre système reçoit un webhook quand une connexion change de statut." },
-      { problem: "Chaque API renvoie un format différent", solution: "Les métriques de toutes les plateformes arrivent dans le même format." },
+      { problem: "Chaque API renvoie un format différent", solution: "Les métriques des intégrations natives arrivent dans le même format." },
       { problem: "Des API qui changent sans arrêt", solution: "Les nouvelles versions et les champs obsolètes sont gérés par l'équipe Reportei." },
     ],
   },
@@ -246,14 +246,14 @@ export const fr: Messages = {
     ],
   },
   networks: {
-    title: "{n} intégrations pour votre produit",
+    title: "{n} plateformes pour votre produit",
     copy: "Les métriques des médias payants, réseaux sociaux, CRM et e-commerce, et des actions dans des apps comme WhatsApp, Slack et ClickUp.",
     searchLabel: "Rechercher une intégration",
     searchPlaceholder: "Ex. : Google Ads, HubSpot ou Shopify",
     filterLabel: "Filtrer les intégrations par catégorie",
-    all: "Toutes ({n})",
+    all: "Toutes",
     found: { one: "1 intégration trouvée", other: "{n} intégrations trouvées" },
-    seeAll: "Voir les {n} intégrations",
+    seeAll: "Explorer les plateformes",
     showAll: "Afficher les {n} trouvées",
     toolkitBadge: "Toolkit",
     toolkitHint: "Exécute des actions, sans métriques",
@@ -341,7 +341,7 @@ export const fr: Messages = {
         q: () => "Dois-je créer et faire valider une app sur chaque plateforme ?",
         a: (n) => [
           [
-            `Pas pour les ${n} intégrations natives : vous utilisez les apps approuvées de Connect. Les toolkits OAuth demandent l'app de votre produit, enregistrée une fois.`,
+            `Pas pour les intégrations natives : vous utilisez les apps approuvées de Connect. Les toolkits OAuth demandent l'app de votre produit, enregistrée une seule fois.`,
           ],
         ],
       },
@@ -407,12 +407,13 @@ export const fr: Messages = {
   },
   integrationsPage: {
     eyebrow: "Intégrations",
-    title: (n) => `${num(n)} plateformes dans une API pour votre produit`,
+    title: (n) => `Connectez votre produit à ${num(n)} plateformes via une API`,
     copy: (n, toolkits) =>
       `Les métriques de ${n} plateformes de médias payants, réseaux sociaux, CRM et e-commerce dans le même format, et des actions dans ${num(toolkits)} autres apps avec les toolkits.`,
     popular: "API les plus demandées",
     apiOf: (platform) => `API ${platform}`,
-    catalog: "Catalogue complet",
+    catalog: "Plateformes par catégorie",
+    catalogNote: (toolkits) => `La liste montre les intégrations natives et les toolkits qui ont une page sur le site. Les ${num(toolkits)} apps fonctionnent avec le même endpoint.`,
     comparisons: "Comparatifs",
     versus: (competitor) => `Connect ou ${competitor}`,
   },
@@ -427,17 +428,17 @@ export const fr: Messages = {
         "Un SaaS de vente met à jour les opportunités dans Capsule et ouvre des tâches dans Jira ou Asana.",
         "Un agent e-commerce croise les commandes Mercado Livre et les ventes Shopify avec les annonces.",
       ],
-      cta: (n) => `Voir les ${num(n)} toolkits`,
+      cta: (n) => "Explorer les toolkits",
     },
     hub: {
-      metaTitle: (n, tools) => `Toolkits Reportei Connect : ${n} apps et ${tools} tools via une API`,
+      metaTitle: (n, tools) => `Exécutez ${tools} actions dans ${num(n)} apps via une API`,
       metaDescription: (n, tools) =>
-        `WhatsApp, Notion, Jira, Stripe et ${n - 4} autres apps : ${tools} tools que votre produit et vos agents IA exécutent sur les comptes de vos clients.`,
+        `WhatsApp, Notion, Jira, Stripe et d'autres apps : ${tools} actions que votre produit et vos agents IA exécutent sur les comptes de vos clients.`,
       eyebrow: "Toolkits",
-      h1: (n) => `${n} apps que votre produit et vos agents IA pilotent via une API`,
-      copy: "Votre client connecte son compte une seule fois. Votre système envoie des messages, crée des tâches, lit des contacts et planifie des réunions en appelant les tools par le même endpoint, sans intégrer l'API de chaque app.",
+      h1: (n) => `${num(n)} apps que votre produit et vos agents IA pilotent via une API`,
+      copy: "Votre client connecte son compte une seule fois. Avec la même API, votre produit envoie des messages, crée des tâches, lit des contacts et planifie des réunions, sans intégrer l'API de chaque app.",
       toolCount: (n) => (n === 1 ? "1 tool" : `${n} tools`),
-      stats: (n, tools) => `${n} toolkits · ${tools} tools`,
+      stats: (n) => `Voici les toolkits qui ont une page sur le site. Les ${num(n)} apps de Connect fonctionnent avec le même endpoint.`,
     },
     categories: {
       communication: "Communication",
@@ -520,7 +521,7 @@ export const fr: Messages = {
         },
       ],
       relatedTitle: "Toolkits de la même catégorie",
-      allToolkits: (n) => `Voir les ${n} toolkits`,
+      allToolkits: () => "Voir la liste des toolkits",
       officialDocs: (name) => `Documentation officielle de ${name}`,
     },
     toolsPage: {
@@ -570,31 +571,31 @@ export const fr: Messages = {
           `${num(tools)} actions dans ${num(toolkits)} apps, comme WhatsApp, Slack, Notion et Jira.`,
       },
       seeAll: (area) => `Tout ${area}`,
-      toolkitsCta: () => "Voir tous les Toolkits",
+      toolkitsCta: () => "Explorer les toolkits",
     },
     nav: "Fonctionnalités",
     breadcrumbLabel: "Fil d'Ariane",
     areas: {
       posts: {
         name: "Posts",
-        metaTitle: "API de publication sur les réseaux sociaux pour SaaS",
+        metaTitle: "Publiez sur 6 réseaux sociaux via une API",
         metaDescription: "Publiez carrousels, reels, stories, épingles et Shorts sur les comptes Instagram, Facebook, Threads, LinkedIn, Pinterest et YouTube de vos clients via une API.",
-        h1: "Publiez sur les réseaux de vos clients via une API",
+        h1: "Publiez sur 6 réseaux sociaux de vos clients via une API",
         intro: "Votre client connecte ses comptes une seule fois. Votre produit publie sur Instagram, Facebook, Threads, LinkedIn, Pinterest et YouTube Shorts par le même endpoint, et suit chaque publication jusqu'au bout.",
       },
       ads: {
         name: "Ads",
-        metaTitle: "API Meta Ads, Google Ads et TikTok Ads pour créer et gérer des publicités",
-        metaDescription: "Créez campagnes, ensembles et publicités dans le Meta Ads, le Google Ads et le TikTok Ads de vos clients, boostez des posts, ciblez des audiences et modifiez les budgets via une API.",
-        h1: "Créez et gérez les publicités Meta Ads, Google Ads et TikTok Ads de vos clients via une API",
+        metaTitle: "Créez des pubs sur 3 plateformes : Meta, Google, TikTok Ads",
+        metaDescription: "Créez campagnes, ensembles et publicités Meta Ads, Google Ads et TikTok Ads pour vos clients. Sur Meta Ads, boostez aussi des posts, mettez des campagnes en pause et modifiez les budgets via une API.",
+        h1: "Créez des publicités sur 3 plateformes et gérez les campagnes Meta Ads via une API",
         intro: "Tout est créé en pause, chaque écriture est idempotente et un échec en cours de route annule ce qui avait déjà été créé. Votre produit pilote le compte publicitaire du client sans passer par la revue d'app de Meta.",
       },
       metrics: {
         name: "Metrics",
-        metaTitle: "API de métriques marketing pour SaaS",
+        metaTitle: "Consultez les métriques de {n} plateformes via une API",
         metaDescription: (n) => `Les métriques de ${n} plateformes marketing, CRM et e-commerce de vos clients via une API : chiffres, graphiques, tableaux et comparaison de périodes.`,
-        h1: "Les métriques marketing de vos clients via une API",
-        intro: "Votre client connecte ses comptes et votre produit interroge chiffres, graphiques et tableaux au même format, sur n'importe quelle plateforme du catalogue, immédiatement ou par webhook.",
+        h1: "Consultez les métriques de {n} plateformes de vos clients via une API",
+        intro: "Votre client connecte ses comptes et votre produit interroge chiffres, graphiques et tableaux au même format, depuis n'importe quelle intégration native, immédiatement ou par webhook.",
       },
       llm: {
         name: "LLM",

@@ -70,7 +70,8 @@ export function IntegrationsPage({ locale }: { locale: Locale }) {
 
         <section className="lp-section border-t bg-muted/40">
           <div className="lp-container">
-            <h2 className="lp-title mb-10">{t.catalog}</h2>
+            <h2 className="lp-title mb-4">{t.catalog}</h2>
+            <p className="mb-10 max-w-3xl leading-relaxed text-muted-foreground">{t.catalogNote(TOOLKIT_COUNT)}</p>
             <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
               {INTEGRATION_CATEGORIES.map((category) => (
                 <div key={category}>
