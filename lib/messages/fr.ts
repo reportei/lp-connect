@@ -1,13 +1,13 @@
 import type { Messages, Rich } from "@/lib/messages/pt"
-import { PRICING, money } from "@/lib/pricing"
+import { FREE_CONNECTIONS, money, paidTierPrices } from "@/lib/pricing"
 
 const num = (value: number) => value.toLocaleString("fr-FR")
 
 // The plan's price in this language's currency, from the single source in lib/pricing.ts.
 const price = {
-  base: money("USD", PRICING.USD.base),
-  extra: money("USD", PRICING.USD.extra),
-  included: PRICING.USD.included,
+  free: FREE_CONNECTIONS,
+  highest: money("USD", paidTierPrices("USD")[0]),
+  lowest: money("USD", paidTierPrices("USD").slice(-1)[0]),
 }
 
 export const fr: Messages = {
@@ -315,7 +315,7 @@ export const fr: Messages = {
   pricing: {
     eyebrow: "Offres et tarifs",
     title: "Grandissez avec vos clients. Connect suit le rythme.",
-    copy: `À partir de ${price.base} par mois avec ${price.included} connexions incluses et ${price.extra} par mois par connexion supplémentaire. Sans frais de mise en place.`,
+    copy: `Gratuit jusqu'à ${price.free} connexions. Ensuite, de ${price.highest} à ${price.lowest} par connexion et par mois : plus vous connectez, moins vous payez. Sans frais de mise en place.`,
     fullTable: "Voir la grille tarifaire complète",
     connectionLine: "1 connexion = 1 compte connecté (par exemple, un profil Instagram).",
     howWeBill: "Comment nous facturons",
@@ -372,14 +372,14 @@ export const fr: Messages = {
       {
         q: () => "Toutes les intégrations sont-elles incluses dans l'offre ?",
         a: () => [
-          ["Oui. Aujourd'hui, seules les connexions aux intégrations natives sont comptées, toutes au même prix."],
+          ["Oui. Chaque connexion compte de la même façon, sur une intégration native ou un toolkit, au même prix."],
         ],
       },
       {
         q: () => "Comment le montant facturé est-il calculé ?",
         a: () => [
           [
-            `L'offre coûte ${price.base} par mois avec ${price.included} connexions et ${price.extra} par mois par connexion supplémentaire. Les détails se trouvent dans `,
+            `Jusqu'à ${price.free} connexions, c'est gratuit. Ensuite, chaque connexion coûte le prix de la tranche où elle se trouve, de ${price.highest} à ${price.lowest} par mois. Les détails se trouvent dans `,
             { link: "billing", text: "Comment nous facturons" },
             ".",
           ],
@@ -388,7 +388,7 @@ export const fr: Messages = {
       {
         q: () => "Puis-je essayer sans carte bancaire ?",
         a: () => [
-          ["Oui. L'essai dure 15 jours, sans carte bancaire."],
+          [`Oui. L'essai dure 15 jours, sans carte bancaire. Ensuite, le compte reste gratuit avec jusqu'à ${price.free} connexions actives. Pour en utiliser plus, vous vous abonnez et payez selon le nombre de connexions.`],
         ],
       },
       {

@@ -1,4 +1,4 @@
-import { PRICING, money } from "@/lib/pricing"
+import { FREE_CONNECTIONS, money, paidTierPrices } from "@/lib/pricing"
 
 // A paragraph with inline links. `link` names a destination the component resolves for the current locale.
 export type Rich = (string | { link: "ia" | "precos" | "terms" | "billing"; text: string })[]
@@ -11,9 +11,9 @@ const num = (value: number) => value.toLocaleString("pt-BR")
 
 // The plan's price in this language's currency, from the single source in lib/pricing.ts.
 const price = {
-  base: money("BRL", PRICING.BRL.base),
-  extra: money("BRL", PRICING.BRL.extra),
-  included: PRICING.BRL.included,
+  free: FREE_CONNECTIONS,
+  highest: money("BRL", paidTierPrices("BRL")[0]),
+  lowest: money("BRL", paidTierPrices("BRL").slice(-1)[0]),
 }
 
 // Strings that reach client components must be plain data, so those use {placeholders} filled by `fill`.
@@ -320,7 +320,7 @@ export const pt = {
   pricing: {
     eyebrow: "Planos e preços",
     title: "Cresça com seus clientes. O Connect acompanha.",
-    copy: `A partir de ${price.base}/mês com ${price.included} conexões incluídas e ${price.extra}/mês por conexão adicional. Sem custo de implantação.`,
+    copy: `Grátis até ${price.free} conexões. Depois, de ${price.highest} a ${price.lowest} por conexão por mês: quanto mais você conecta, menos paga. Sem custo de implantação.`,
     fullTable: "Ver tabela completa de preços",
     connectionLine: "1 conexão = 1 conta conectada (ex.: um perfil do Instagram).",
     howWeBill: "Como cobramos",
@@ -377,14 +377,14 @@ export const pt = {
       {
         q: () => "Todas as integrações estão incluídas no plano?",
         a: (): Rich[] => [
-          ["Sim. Hoje só as conexões de integrações nativas entram na contagem, todas com o mesmo preço."],
+          ["Sim. Toda conexão conta igual, numa integração nativa ou num toolkit, e tem o mesmo preço."],
         ],
       },
       {
         q: () => "Como é calculado o valor da cobrança?",
         a: (): Rich[] => [
           [
-            `O plano custa ${price.base}/mês com ${price.included} conexões e ${price.extra}/mês por conexão adicional. Os detalhes estão em `,
+            `Até ${price.free} conexões, é grátis. A partir da ${price.free + 1}ª, cada conexão custa o preço da faixa em que cai, de ${price.highest} a ${price.lowest} por mês. Os detalhes estão em `,
             { link: "billing", text: "Como cobramos" },
             ".",
           ],
@@ -393,7 +393,7 @@ export const pt = {
       {
         q: () => "Posso testar sem cartão de crédito?",
         a: (): Rich[] => [
-          ["Sim. São 15 dias de teste, sem cartão de crédito."],
+          [`Sim. São 15 dias de teste, sem cartão de crédito. Depois, a conta segue grátis com até ${price.free} conexões funcionando. Para usar mais, você assina e paga pela quantidade de conexões.`],
         ],
       },
       {

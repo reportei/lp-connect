@@ -57,7 +57,7 @@ export const UNIFIED_APIS_GUIDE: Article = {
               `${CONNECT.toolkits} toolkits, plus ad creation on Meta, Google, and TikTok Ads`,
               "Hosted connection screen",
               `**${CONNECT.priceShort}**`,
-              "15-day trial, no card",
+              `15-day trial, no card, then free up to ${CONNECT.free} connections`,
             ],
             [
               "**Composio**",
@@ -147,7 +147,7 @@ export const UNIFIED_APIS_GUIDE: Article = {
               `**${usd(10)}/mo**`,
               `**${usd(50)}/mo**`,
               `**${usd(100)}/mo**`,
-              "Same price for every native integration, no charge per API call. Toolkit connections are not counted today",
+              `Free up to ${CONNECT.free}, then ${CONNECT.tiers}. Native integrations and toolkits cost the same, no charge per API call`,
             ],
             [
               "**Zernio**",
@@ -271,7 +271,7 @@ export const UNIFIED_APIS_GUIDE: Article = {
       blocks: [
         {
           list: [
-            `**A SaaS reporting, analytics, or marketing agent product with 10 to 200 customer accounts:** start with **Reportei Connect** (metrics from ${CONNECT.native} platforms in one format, ${CONNECT.toolkits} toolkits, hosted connection screen, ${CONNECT.base} to start).`,
+            `**A SaaS reporting, analytics, or marketing agent product with 10 to 200 customer accounts:** start with **Reportei Connect** (metrics from ${CONNECT.native} platforms in one format, ${CONNECT.toolkits} toolkits, hosted connection screen, free up to ${CONNECT.free} connections).`,
             "**A social scheduler with a unified inbox, WhatsApp, or SMS:** choose **Zernio**, or **Ayrshare** if you want profiles that bundle up to 14 networks.",
             "**A general AI agent across developer and productivity apps, with MCP ready:** choose **Composio**.",
             "**An internal marketing data warehouse with an MCP layer over business data:** choose **Peliqan**, or **Windsor.ai** or **Supermetrics** if you only need marketing data in a BI tool you already use.",
@@ -298,7 +298,7 @@ export const UNIFIED_APIS_GUIDE: Article = {
     },
     {
       q: "Which unified marketing API costs less for 10 to 100 customer connections?",
-      a: `On public pricing read on ${UPDATED.label}, Reportei Connect costs ${usd(10)} a month for 10 connections, ${usd(50)} for 50, and ${usd(100)} for 100. Zernio is free for 2 accounts and costs $${zernioPrice(10)} a month at 10 accounts, $${zernioPrice(50)} at 50, and $${zernioPrice(100)} at 100, before metered add-ons. Composio charges $29 a month plus usage, so its total follows the volume of tool calls.`,
+      a: `On public pricing read on ${UPDATED.label}, Reportei Connect is free for ${CONNECT.free} connections and costs ${usd(10)} a month for 10, ${usd(50)} for 50, and ${usd(100)} for 100, with no add-ons. Zernio is free for 2 accounts and costs $${zernioPrice(10)} a month at 10 accounts, $${zernioPrice(50)} at 50, and $${zernioPrice(100)} at 100, before metered add-ons. Composio charges $29 a month plus usage, so its total follows the volume of tool calls.`,
     },
     {
       q: "Which unified API covers Brazilian and Latin American marketing platforms?",
@@ -314,7 +314,7 @@ export const UNIFIED_APIS_GUIDE: Article = {
     },
     {
       q: "How can I evaluate these APIs without an annual contract?",
-      a: "Test your two main workflows on a free tier or trial. Reportei Connect has a 15-day trial with no credit card. Composio has a free Hobby plan. Zernio is free for 2 accounts. Peliqan has a 14-day trial with no credit card. Unified.to has a 30-day Test tier for non-production use.",
+      a: "Test your two main workflows on a free tier or trial. Reportei Connect has a 15-day trial with no credit card and a free plan with 2 connections. Composio has a free Hobby plan. Zernio is free for 2 accounts. Peliqan has a 14-day trial with no credit card. Unified.to has a 30-day Test tier for non-production use.",
     },
   ],
   sources: [

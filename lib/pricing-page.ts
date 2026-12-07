@@ -1,65 +1,96 @@
 // Text of the price page, /precos and /en/pricing. Every value is built from lib/pricing.ts and lib/catalog.ts:
 // nothing here is a literal price. The billing rules repeat what the app's own price page says
-// (resources/js/i18n/*/pricing.js in connect-app); check it before changing a sentence.
-// Toolkit connections are not billed while `bill_toolkits` is off in connect-app's config/billing.php. The text says
-// so ("hoje" / "today"). When that switch turns on, the app's price copy changes and these sentences change with it.
+// (resources/js/i18n/*/pricing.js in connect-app, the `tiers` and `a_tiers` keys); check it before changing a sentence.
 
 import { CATALOG_COUNT, NATIVE_COUNT, TOOLKIT_COUNT } from "@/lib/catalog"
 import { formatNumber } from "@/lib/i18n"
-import { PRICE_EXAMPLES, PRICING, TRIAL_DAYS, money, monthlyPrice } from "@/lib/pricing"
+import {
+  FREE_CONNECTIONS,
+  PRICE_EXAMPLES,
+  TRIAL_DAYS,
+  money,
+  ordinalEn,
+  monthlyPrice,
+  priceSummary,
+  tierLines,
+  tierSentence,
+  type Currency,
+} from "@/lib/pricing"
 
 export type PricingLocale = "pt" | "en"
 
 const brl = (locale: PricingLocale, value: number) => money("BRL", value, locale)
 const usd = (locale: PricingLocale, value: number) => money("USD", value, locale)
 
+// "2 grátis + 8 × R$ 32 + 15 × R$ 16", in the page's own currency.
+function breakdown(locale: PricingLocale, currency: Currency, connections: number) {
+  return tierLines(currency, connections)
+    .filter((line) => line.quantity > 0)
+    .map((line) =>
+      line.price === 0
+        ? `${line.quantity} ${locale === "pt" ? "grátis" : "free"}`
+        : `${line.quantity} × ${money(currency, line.price, locale)}`,
+    )
+    .join(" + ")
+}
+
 export function pricingPageText(locale: PricingLocale) {
   const total = formatNumber(locale, CATALOG_COUNT)
   const toolkits = formatNumber(locale, TOOLKIT_COUNT)
-  const { BRL, USD } = PRICING
+  const pageCurrency: Currency = locale === "pt" ? "BRL" : "USD"
   const rows = PRICE_EXAMPLES.map((connections) => ({
     connections,
     brl: brl(locale, monthlyPrice("BRL", connections)),
     usd: usd(locale, monthlyPrice("USD", connections)),
-    extras: connections - BRL.included,
+    free: monthlyPrice(pageCurrency, connections) === 0,
+    breakdown: breakdown(locale, pageCurrency, connections),
   }))
+  const brlLines = tierLines("BRL")
+  const usdLines = tierLines("USD")
+  const tiers = brlLines.map((line, i) => ({ from: line.from, upTo: line.upTo, brl: line.price, usd: usdLines[i].price }))
 
   if (locale === "pt") {
     return {
-      title: `Veja os preços do Connect: ${total} plataformas por ${brl(locale, BRL.base)}/mês`,
-      description: `O Reportei Connect custa ${brl(locale, BRL.base)} por mês com ${BRL.included} conexões e ${brl(locale, BRL.extra)} por conexão adicional. Veja a tabela de 10 a 200 conexões e simule o seu valor.`,
+      title: `Preços do Connect: ${total} plataformas, grátis até ${FREE_CONNECTIONS} conexões`,
+      description: `O Reportei Connect é ${priceSummary("BRL", locale)}. Veja as faixas, a tabela de 2 a 200 conexões e simule o seu valor.`,
       breadcrumb: "Preços",
       eyebrow: "Planos e preços",
-      h1: `Conecte ${total} plataformas ao seu produto a partir de ${brl(locale, BRL.base)}/mês`,
-      answer: `O Reportei Connect custa ${brl(locale, BRL.base)} por mês com ${BRL.included} conexões incluídas e ${brl(locale, BRL.extra)} por mês por conexão adicional, sem cobrança por chamada de API. As ${NATIVE_COUNT} integrações nativas de métricas têm o mesmo preço por conexão. Os ${toolkits} toolkits de ação estão incluídos no plano, e hoje as conexões de toolkit não entram na contagem. O teste é de ${TRIAL_DAYS} dias, sem cartão de crédito.`,
+      h1: `Conecte ${total} plataformas ao seu produto, grátis até ${FREE_CONNECTIONS} conexões`,
+      answer: `O Reportei Connect é grátis até ${FREE_CONNECTIONS} conexões, sem prazo. A partir da ${FREE_CONNECTIONS + 1}ª, cada conexão custa o preço da faixa em que cai: ${tierSentence("BRL", locale)}, por mês. Quanto mais você conecta, menos paga por conexão, e não há cobrança por chamada de API. Toda conexão tem o mesmo preço, numa das ${NATIVE_COUNT} integrações nativas ou num dos ${toolkits} toolkits. O teste é de ${TRIAL_DAYS} dias, sem cartão de crédito.`,
       signup: "Começar teste grátis",
       simulate: "Simular meu valor",
-      tableTitle: "Quanto custa de 10 a 200 conexões",
-      tableCopy: `Contas do Brasil pagam em reais. Contas de outros países pagam em dólar: ${usd(locale, USD.base)} por mês com ${USD.included} conexões e ${usd(locale, USD.extra)} por conexão adicional.`,
+      tiersTitle: "Preço por conexão em cada faixa",
+      tiersCopy: "Cada conexão é cobrada pelo preço da faixa em que cai. As primeiras são grátis, e as faixas seguintes ficam mais baratas.",
+      tierColumns: ["Faixa", "Em reais (Brasil)", "Em dólar (outros países)"],
+      tierRange: (from: number, upTo: number | null) => (upTo === null ? `${from} conexões ou mais` : `${from} a ${upTo} conexões`),
+      tierPrice: (currency: Currency, price: number) => (price === 0 ? "Grátis" : `${money(currency, price, locale)} por conexão/mês`),
+      tiers,
+      tableTitle: "Quanto custa de 2 a 200 conexões",
+      tableCopy: `Contas do Brasil pagam em reais. Contas de outros países pagam em dólar, com as mesmas faixas: ${tierSentence("USD", locale)}.`,
       columns: ["Conexões ativas", "Em reais (Brasil)", "Em dólar (outros países)", "Como chega no valor"],
       perMonth: "/mês",
+      freePrice: "Grátis",
       connections: (count: number) => `${count} conexões`,
-      baseRow: `Plano com ${BRL.included} conexões: todas as ${total} plataformas, tela de conexão pronta, webhooks de status e suporte`,
-      extraRow: (extras: number) => `${BRL.included} do plano + ${extras} adicionais`,
+      freeRow: `Plano grátis, sem prazo: todas as ${total} plataformas, tela de conexão pronta e webhooks de status`,
       rows,
       calculatorTitle: "Simule o valor para o seu número de conexões",
-      calculatorCopy: "A calculadora usa os mesmos valores da tabela acima.",
+      calculatorCopy: "A calculadora usa as mesmas faixas da tabela acima.",
       connectionTitle: "O que conta como 1 conexão",
       connectionLines: [
-        "1 conexão é 1 conta de 1 cliente seu conectada a uma integração nativa, como um perfil do Instagram ou uma conta do Meta Ads.",
-        "Um cliente com Instagram, Facebook e Meta Ads soma 3 conexões.",
-        "A quantidade do mês é a média diária das conexões ativas, arredondada para cima.",
+        "1 conexão é 1 conta de 1 cliente seu conectada ao Connect, numa integração nativa ou num toolkit: um perfil do Instagram, uma conta do Meta Ads, um workspace do Notion.",
+        "Um cliente com Instagram, Meta Ads e Notion soma 3 conexões. O cliente de demonstração não conta.",
+        "A cobrança é antecipada: na renovação, você paga o mês pelas conexões que tem no dia. Conexões novas no meio do ciclo são cobradas no dia seguinte, proporcionais aos dias que faltam.",
       ],
       howWeBill: "Como cobramos",
       faqTitle: "Perguntas frequentes sobre o preço",
       faq: [
         {
           q: "Quanto custa o Reportei Connect?",
-          a: `O plano custa ${brl(locale, BRL.base)} por mês e inclui ${BRL.included} conexões ativas. Cada conexão adicional custa ${brl(locale, BRL.extra)} por mês. Para contas de fora do Brasil, o plano custa ${usd(locale, USD.base)} por mês e cada conexão adicional, ${usd(locale, USD.extra)}.`,
+          a: `Até ${FREE_CONNECTIONS} conexões ativas, nada: o plano grátis não tem prazo. A partir da ${FREE_CONNECTIONS + 1}ª, cada conexão custa o preço da faixa em que cai: ${tierSentence("BRL", locale)}, por mês. Com 10 conexões, são ${brl(locale, monthlyPrice("BRL", 10))} por mês; com 100, ${brl(locale, monthlyPrice("BRL", 100))}. Contas de fora do Brasil pagam em dólar, com as mesmas faixas: ${tierSentence("USD", locale)}.`,
         },
         {
           q: "O que conta como uma conexão?",
-          a: "Para a cobrança, cada conta ativa de um cliente seu numa integração nativa vale uma conexão: um perfil do Instagram, uma conta do Meta Ads, uma conta do RD Station. Um cliente com Instagram, Facebook e Meta Ads soma 3 conexões. A quantidade do mês é a média diária, arredondada para cima.",
+          a: "Cada conta ativa de um cliente seu no Connect, numa integração nativa ou num toolkit: um perfil do Instagram, uma conta do Meta Ads, um workspace do Notion. Um cliente com Instagram, Meta Ads e Notion soma 3 conexões. O cliente de demonstração não conta.",
         },
         {
           q: "Existe cobrança por chamada de API?",
@@ -67,57 +98,67 @@ export function pricingPageText(locale: PricingLocale) {
         },
         {
           q: "Todas as integrações têm o mesmo preço?",
-          a: `Todas as integrações nativas têm o mesmo preço por conexão. Os ${toolkits} toolkits estão incluídos no plano, e hoje as conexões de toolkit não entram na contagem cobrada.`,
+          a: `Sim. Uma conexão custa o mesmo em qualquer uma das ${NATIVE_COUNT} integrações nativas ou dos ${toolkits} toolkits. O que muda o preço de cada conexão é a faixa: quanto mais conexões, menor o valor de cada uma.`,
         },
         {
           q: "Posso testar antes de pagar?",
-          a: `Sim. O teste é de ${TRIAL_DAYS} dias, sem cartão de crédito e sem limite de clientes ou conexões. Quando ele termina, a API para de responder até a assinatura, e nada é apagado.`,
+          a: `Sim. O teste é de ${TRIAL_DAYS} dias, sem cartão de crédito. Quando ele termina, a conta passa para o plano grátis, sem prazo: com até ${FREE_CONNECTIONS} conexões, todas seguem funcionando; com mais, só ${FREE_CONNECTIONS} continuam funcionando. Para usar todas, você assina e paga pela quantidade de conexões. Nada é apagado.`,
+        },
+        {
+          q: "Como fica a cobrança se eu conectar ou desconectar no meio do mês?",
+          a: "A cobrança é antecipada. Na renovação, você paga o mês pelas conexões que tem no dia. Se conectar mais no meio do ciclo, a diferença é cobrada no dia seguinte, proporcional aos dias que faltam. Se desconectar, o valor menor vale a partir da próxima renovação.",
         },
         {
           q: "Posso cancelar quando quiser?",
-          a: "Sim. O cancelamento vale ao final do ciclo de cobrança, e tudo segue funcionando até lá.",
+          a: `Sim. O cancelamento vale ao final do ciclo de cobrança, e tudo segue funcionando até lá. Depois, a conta volta para o plano grátis, com até ${FREE_CONNECTIONS} conexões.`,
         },
       ],
       schemaDescription: `API para SaaS e agentes de IA se conectarem a ${total} plataformas: ${NATIVE_COUNT} integrações nativas de métricas de marketing, CRM e e-commerce e ${toolkits} toolkits de ação.`,
-      offerDescription: `Inclui ${BRL.included} conexões ativas por mês. Cada conexão adicional custa ${brl(locale, BRL.extra)} por mês. Teste de ${TRIAL_DAYS} dias, sem cartão de crédito.`,
+      offerDescription: `Grátis até ${FREE_CONNECTIONS} conexões ativas, sem prazo. A partir da ${FREE_CONNECTIONS + 1}ª, ${tierSentence("BRL", locale)}, por mês. Teste de ${TRIAL_DAYS} dias, sem cartão de crédito.`,
     }
   }
 
   return {
-    title: `See Reportei Connect Pricing: ${total} Platforms From ${usd(locale, USD.base)}/mo`,
-    description: `Reportei Connect costs ${usd(locale, USD.base)} per month with ${USD.included} connections and ${usd(locale, USD.extra)} per extra connection. See the price from 10 to 200 connections and estimate yours.`,
+    title: `Reportei Connect Pricing: ${total} Platforms, Free up to ${FREE_CONNECTIONS} Connections`,
+    description: `Reportei Connect is ${priceSummary("USD", locale)}. See the tiers, the price from 2 to 200 connections, and estimate yours.`,
     breadcrumb: "Pricing",
     eyebrow: "Plans and pricing",
-    h1: `Connect ${total} platforms to your product starting at ${usd(locale, USD.base)}/month`,
-    answer: `Reportei Connect costs ${usd(locale, USD.base)} per month with ${USD.included} connections included and ${usd(locale, USD.extra)} per month for each additional connection, with no charge per API call. The ${NATIVE_COUNT} native metrics integrations all cost the same per connection. The ${toolkits} action toolkits are included in the plan, and toolkit connections are not counted today. The free trial lasts ${TRIAL_DAYS} days and needs no credit card.`,
+    h1: `Connect ${total} platforms to your product, free up to ${FREE_CONNECTIONS} connections`,
+    answer: `Reportei Connect is free up to ${FREE_CONNECTIONS} connections, with no end date. From the ${ordinalEn(FREE_CONNECTIONS + 1)} on, each connection costs the price of the tier it falls in: ${tierSentence("USD", locale)}, per month. The more you connect, the less you pay per connection, and there is no charge per API call. Every connection costs the same, on any of the ${NATIVE_COUNT} native integrations or the ${toolkits} toolkits. The free trial lasts ${TRIAL_DAYS} days and needs no credit card.`,
     signup: "Start free trial",
     simulate: "Estimate my price",
-    tableTitle: "What 10 to 200 connections cost",
-    tableCopy: `Accounts outside Brazil pay in US dollars. Accounts in Brazil pay in reais: ${brl(locale, BRL.base)} per month with ${BRL.included} connections and ${brl(locale, BRL.extra)} per extra connection.`,
+    tiersTitle: "Price per connection in each tier",
+    tiersCopy: "Each connection is charged at the price of the tier it falls in. The first ones are free, and each tier after that costs less.",
+    tierColumns: ["Tier", "US dollars", "Brazilian reais (Brazil)"],
+    tierRange: (from: number, upTo: number | null) => (upTo === null ? `${from} connections or more` : `${from} to ${upTo} connections`),
+    tierPrice: (currency: Currency, price: number) => (price === 0 ? "Free" : `${money(currency, price, locale)} per connection/month`),
+    tiers,
+    tableTitle: "What 2 to 200 connections cost",
+    tableCopy: `Accounts outside Brazil pay in US dollars. Accounts in Brazil pay in reais, with the same tiers: ${tierSentence("BRL", locale)}.`,
     columns: ["Active connections", "US dollars", "Brazilian reais (Brazil)", "How the price adds up"],
     perMonth: "/month",
+    freePrice: "Free",
     connections: (count: number) => `${count} connections`,
-    baseRow: `Plan with ${USD.included} connections: all ${total} platforms, hosted connection screen, status webhooks, and support`,
-    extraRow: (extras: number) => `${USD.included} in the plan + ${extras} extra`,
+    freeRow: `Free plan, no end date: all ${total} platforms, hosted connection screen, and status webhooks`,
     rows,
     calculatorTitle: "Estimate the price for your number of connections",
-    calculatorCopy: "The calculator uses the same prices as the table above.",
+    calculatorCopy: "The calculator uses the same tiers as the table above.",
     connectionTitle: "What counts as 1 connection",
     connectionLines: [
-      "1 connection is 1 account of 1 of your customers connected to a native integration, such as an Instagram profile or a Meta Ads account.",
-      "A customer with Instagram, Facebook, and Meta Ads adds up to 3 connections.",
-      "The month's quantity is the daily average of active connections, rounded up.",
+      "1 connection is 1 account of 1 of your customers connected to Connect, on a native integration or a toolkit: an Instagram profile, a Meta Ads account, a Notion workspace.",
+      "A customer with Instagram, Meta Ads, and Notion adds up to 3 connections. The demo customer does not count.",
+      "Billing is in advance: at renewal you pay the month for the connections you have that day. New connections mid-cycle are charged the next day, pro rata for the days left.",
     ],
     howWeBill: "How we bill",
     faqTitle: "Pricing questions",
     faq: [
       {
         q: "How much does Reportei Connect cost?",
-        a: `The plan costs ${usd(locale, USD.base)} per month and includes ${USD.included} active connections. Each additional connection costs ${usd(locale, USD.extra)} per month. Accounts in Brazil pay ${brl(locale, BRL.base)} per month and ${brl(locale, BRL.extra)} per additional connection.`,
+        a: `Nothing up to ${FREE_CONNECTIONS} active connections: the free plan has no end date. From the ${ordinalEn(FREE_CONNECTIONS + 1)} on, each connection costs the price of the tier it falls in: ${tierSentence("USD", locale)}, per month. 10 connections cost ${usd(locale, monthlyPrice("USD", 10))} a month; 100 cost ${usd(locale, monthlyPrice("USD", 100))}. Accounts in Brazil pay in reais, with the same tiers: ${tierSentence("BRL", locale)}.`,
       },
       {
         q: "What counts as one connection?",
-        a: "For billing, each active account of one of your customers on a native integration counts as one connection: an Instagram profile, a Meta Ads account, a HubSpot account. A customer with Instagram, Facebook, and Meta Ads adds up to 3 connections. The month's quantity is the daily average, rounded up.",
+        a: "Each active account of one of your customers on Connect, on a native integration or a toolkit: an Instagram profile, a Meta Ads account, a Notion workspace. A customer with Instagram, Meta Ads, and Notion adds up to 3 connections. The demo customer does not count.",
       },
       {
         q: "Is there a charge per API call?",
@@ -125,18 +166,22 @@ export function pricingPageText(locale: PricingLocale) {
       },
       {
         q: "Do all integrations cost the same?",
-        a: `All native integrations cost the same per connection. The ${toolkits} toolkits are included in the plan, and toolkit connections are not counted toward the bill today.`,
+        a: `Yes. A connection costs the same on any of the ${NATIVE_COUNT} native integrations or the ${toolkits} toolkits. What changes the price of each connection is the tier: the more connections, the less each one costs.`,
       },
       {
         q: "Is there a free trial?",
-        a: `Yes. The trial lasts ${TRIAL_DAYS} days, with no credit card and no limit on customers or connections. When it ends, the API stops responding until you subscribe, and nothing is deleted.`,
+        a: `Yes. The trial lasts ${TRIAL_DAYS} days, with no credit card. When it ends, the account moves to the free plan, with no end date: with up to ${FREE_CONNECTIONS} connections, all of them keep working; with more, only ${FREE_CONNECTIONS} keep working. To use them all, you subscribe and pay for the number of connections. Nothing is deleted.`,
+      },
+      {
+        q: "What if I connect or disconnect in the middle of the month?",
+        a: "Billing is in advance. At renewal you pay the month for the connections you have that day. If you connect more mid-cycle, the difference is charged the next day, pro rata for the days left. If you disconnect, the lower price applies from the next renewal.",
       },
       {
         q: "Can I cancel at any time?",
-        a: "Yes. The cancellation takes effect at the end of the billing cycle, and everything keeps working until then.",
+        a: `Yes. The cancellation takes effect at the end of the billing cycle, and everything keeps working until then. After that, the account goes back to the free plan, with up to ${FREE_CONNECTIONS} connections.`,
       },
     ],
     schemaDescription: `API for SaaS products and AI agents to connect to ${total} platforms: ${NATIVE_COUNT} native marketing, CRM, and e-commerce metrics integrations and ${toolkits} action toolkits.`,
-    offerDescription: `Includes ${USD.included} active connections per month. Each additional connection costs ${usd(locale, USD.extra)} per month. ${TRIAL_DAYS}-day free trial with no credit card.`,
+    offerDescription: `Free up to ${FREE_CONNECTIONS} active connections, with no end date. From the ${ordinalEn(FREE_CONNECTIONS + 1)} on, ${tierSentence("USD", locale)}, per month. ${TRIAL_DAYS}-day free trial with no credit card.`,
   }
 }

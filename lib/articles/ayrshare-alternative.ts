@@ -1,7 +1,7 @@
 // /en/ayrshare-alternative
 // Ayrshare figures come from ayrshare.com/pricing and ayrshare.com/docs, read on the date in UPDATED.
 
-import { monthlyPrice, usd } from "@/lib/pricing"
+import { breakEven, monthlyPrice, usd } from "@/lib/pricing"
 import { CONNECT, CONNECT_SOURCES, UPDATED } from "@/lib/articles/connect-facts"
 import type { Article } from "@/lib/articles/types"
 
@@ -13,6 +13,9 @@ const lower = (connections: number, ayrshare: number) =>
   `${Math.round((1 - monthlyPrice("USD", connections) / ayrshare) * 100)}% lower`
 
 const entryRatio = Math.floor(AYRSHARE.launch / monthlyPrice("USD", 10))
+
+// Account count from which a flat Business plan (30 profiles) costs no more than the Connect.
+const businessBreakEven = breakEven(() => AYRSHARE.business, 30)
 
 export const AYRSHARE_ALTERNATIVE: Article = {
   path: "/en/ayrshare-alternative",
@@ -29,7 +32,7 @@ export const AYRSHARE_ALTERNATIVE: Article = {
     { name: "Ayrshare alternative", path: "/en/ayrshare-alternative" },
   ],
   lead: [
-    `**Ayrshare** is a social media API for scheduling, posting, comments, messages, and analytics on 14 networks. It starts at $${AYRSHARE.premium} a month for 1 profile, or $${AYRSHARE.launch} a month for multi-tenant products with 10 profiles. **Reportei Connect** is a broader marketing data and action API with **${CONNECT.total} platforms**: ${CONNECT.native} native metrics integrations across ads, social, CRM, and e-commerce, plus ${CONNECT.toolkits} action toolkits, from **${CONNECT.base} with 10 connections**.`,
+    `**Ayrshare** is a social media API for scheduling, posting, comments, messages, and analytics on 14 networks. It starts at $${AYRSHARE.premium} a month for 1 profile, or $${AYRSHARE.launch} a month for multi-tenant products with 10 profiles. **Reportei Connect** is a broader marketing data and action API with **${CONNECT.total} platforms**: ${CONNECT.native} native metrics integrations across ads, social, CRM, and e-commerce, plus ${CONNECT.toolkits} action toolkits, free up to **${CONNECT.free} connections** and **${CONNECT.at10} with 10**.`,
     "Choose Ayrshare when your product is a dedicated multi-network social scheduler. Choose Reportei Connect when you need marketing analytics, CRM and e-commerce metrics, or a lower entry price.",
   ],
   sections: [
@@ -46,7 +49,7 @@ export const AYRSHARE_ALTERNATIVE: Article = {
             ["**Comments and messages**", "No inbox for comments or DMs", "Yes, a comments API, and messaging for Facebook, Instagram, and X billed per active conversation"],
             ["**Ads, CRM, and e-commerce metrics**", `Yes, ${CONNECT.native} native integrations, including Meta Ads, Google Ads, TikTok Ads, GA4, HubSpot, Pipedrive, Shopify, RD Station, Kiwify, and Hotmart`, "Ads API for Meta, Google, and TikTok on Launch and above. No CRM or e-commerce integrations in its docs"],
             ["**Billing unit**", `**Active connection:** ${CONNECT.price}`, "**User profile**, with one account per network and up to 14 networks"],
-            ["**Entry price for multi-tenant SaaS**", `**${CONNECT.base}** with 10 connections`, `**$${AYRSHARE.launch}/month** (Launch, 10 profiles) or **$${AYRSHARE.business}/month** (Business, 30 profiles)`],
+            ["**Entry price for multi-tenant SaaS**", `**Free** up to ${CONNECT.free} connections, **${CONNECT.at10}** with 10`, `**$${AYRSHARE.launch}/month** (Launch, 10 profiles) or **$${AYRSHARE.business}/month** (Business, 30 profiles)`],
             ["**Free trial**", CONNECT.trial, "28-day free trial on the Launch plan"],
           ],
         },
@@ -72,7 +75,7 @@ export const AYRSHARE_ALTERNATIVE: Article = {
           list: [
             `**CRM, e-commerce, and web analytics metrics:** Reportei Connect returns normalized metrics from ${CONNECT.native} platforms, including Meta Ads, Google Ads, TikTok Ads, GA4, Search Console, HubSpot, Pipedrive, Kommo, Shopify, WooCommerce, and Nuvemshop.`,
             `**${CONNECT.toolkits} action toolkits:** beyond social media, your app or agent can run actions in CRM, email, billing, docs, and project tools through the same API.`,
-            `**An entry price more than ${entryRatio} times lower:** a multi-tenant integration on Ayrshare Launch costs $${AYRSHARE.launch} a month. Reportei Connect starts at ${CONNECT.base} with 10 connections and a 15-day trial with no card.`,
+            `**An entry price more than ${entryRatio} times lower:** a multi-tenant integration on Ayrshare Launch costs $${AYRSHARE.launch} a month. Reportei Connect costs ${CONNECT.at10} with 10 connections, is free up to ${CONNECT.free}, and has a 15-day trial with no card.`,
             `**Brazilian and Latin American platforms:** metrics from ${CONNECT.latamNative}, and toolkits for ${CONNECT.latamToolkits}.`,
           ],
         },
@@ -88,7 +91,7 @@ export const AYRSHARE_ALTERNATIVE: Article = {
             ["**One brand testing** (3 connected accounts)", `**${usd(3)}/mo**`, `$${AYRSHARE.premium}/mo (Premium, 1 profile)`, `**Reportei Connect** (${lower(3, AYRSHARE.premium)})`],
             ["**Early SaaS** (10 customers, 15 accounts in total)", `**${usd(15)}/mo**`, `$${AYRSHARE.launch}/mo (Launch, 10 profiles)`, `**Reportei Connect** (${lower(15, AYRSHARE.launch)})`],
             ["**Growing SaaS** (30 customers with 2 accounts each, 60 accounts)", `**${usd(60)}/mo**`, `$${AYRSHARE.business}/mo (Business, 30 profiles)`, `**Reportei Connect** (${lower(60, AYRSHARE.business)})`],
-            ["**Agency SaaS** (30 customers with 10 social accounts each, 300 accounts)", `${usd(300)}/mo`, `**$${AYRSHARE.business}/mo** (Business, 30 profiles)`, "**About the same.** Ayrshare costs less when customers link 10 or more networks each"],
+            ["**Agency SaaS** (30 customers with 10 social accounts each, 300 accounts)", `**${usd(300)}/mo**`, `$${AYRSHARE.business}/mo (Business, 30 profiles)`, `**Reportei Connect** (${lower(300, AYRSHARE.business)}). Ayrshare Business costs less from ${businessBreakEven} accounts`],
           ],
         },
         { note: `Monthly prices read on the public pages on ${UPDATED.label}. Ayrshare shows 17% off on annual billing.` },
@@ -114,8 +117,8 @@ export const AYRSHARE_ALTERNATIVE: Article = {
           ordered: true,
           list: [
             "Your product needs **web analytics, CRM, or e-commerce metrics** next to ads and social channels.",
-            `You are building a **marketing agent or a SaaS MVP** and want to start at **${CONNECT.base}** instead of $${AYRSHARE.launch} to $${AYRSHARE.business} a month.`,
-            `Your customers connect 1 to 5 accounts each, so paying ${CONNECT.extra} per extra connection costs less than a tier of profiles.`,
+            `You are building a **marketing agent or a SaaS MVP** and want to start free, or at **${CONNECT.at10}** for 10 connections, instead of $${AYRSHARE.launch} to $${AYRSHARE.business} a month.`,
+            `Your customers connect 1 to 5 accounts each, so paying per connection (${CONNECT.price}) costs less than a tier of profiles.`,
             "You serve Brazilian or Latin American customers who use RD Station, Kiwify, Hotmart, Kommo, or Nuvemshop.",
           ],
         },

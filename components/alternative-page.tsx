@@ -11,7 +11,7 @@ import { SIGNUP_URL } from "@/lib/seo"
 
 const PRICE_FAQ: PlatformFaq = {
   q: "Quanto custa o Reportei Connect?",
-  a: `O plano custa ${CONNECT_PRICE_PT} O valor por conexão é igual em qualquer integração nativa, e o teste é de 15 dias, sem cartão de crédito. A tabela completa está na página de preços.`,
+  a: `${CONNECT_PRICE_PT} Toda conexão tem o mesmo preço, numa integração nativa ou num toolkit, e o teste é de 15 dias, sem cartão de crédito. A tabela completa está na página de preços.`,
 }
 
 export function AlternativePageView({ page }: { page: AlternativePage }) {

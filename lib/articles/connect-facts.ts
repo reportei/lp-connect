@@ -3,7 +3,7 @@
 // the app already state: check them before changing a sentence here.
 
 import { CATALOG_COUNT, NATIVE_COUNT, TOOLKIT_COUNT } from "@/lib/catalog"
-import { PRICING, TRIAL_DAYS, money } from "@/lib/pricing"
+import { FREE_CONNECTIONS, TRIAL_DAYS, money, monthlyPrice, priceSummary, tierSentence } from "@/lib/pricing"
 
 const n = (value: number) => new Intl.NumberFormat("en-US").format(value)
 
@@ -13,13 +13,14 @@ export const CONNECT = {
   total: n(CATALOG_COUNT),
   native: String(NATIVE_COUNT),
   toolkits: n(TOOLKIT_COUNT),
-  // "US$ 25/month with 10 connections included and US$ 2/month per extra connection"
-  price: `${money("USD", PRICING.USD.base, "en")}/month with ${PRICING.USD.included} connections included and ${money("USD", PRICING.USD.extra, "en")}/month per extra connection`,
-  priceShort: `${money("USD", PRICING.USD.base, "en")}/mo with ${PRICING.USD.included} connections, ${money("USD", PRICING.USD.extra, "en")} per extra`,
-  base: `${money("USD", PRICING.USD.base, "en")}/month`,
-  extra: money("USD", PRICING.USD.extra, "en"),
-  brl: `${money("BRL", PRICING.BRL.base, "en")}/month with ${PRICING.BRL.included} connections and ${money("BRL", PRICING.BRL.extra, "en")} per extra connection`,
-  trial: `${TRIAL_DAYS}-day free trial, no credit card`,
+  // "free up to 2 connections, then US$ 6 down to US$ 1 per connection a month, by volume tier"
+  price: priceSummary("USD", "en"),
+  priceShort: `Free up to ${FREE_CONNECTIONS} connections, then ${tierSentence("USD", "en")} a month`,
+  tiers: tierSentence("USD", "en"),
+  free: FREE_CONNECTIONS,
+  at10: `${money("USD", monthlyPrice("USD", 10), "en")}/month`,
+  brl: `free up to ${FREE_CONNECTIONS} connections, then ${tierSentence("BRL", "en")} a month`,
+  trial: `${TRIAL_DAYS}-day free trial, no credit card, then a free plan with up to ${FREE_CONNECTIONS} connections and no end date`,
   // Posts: the six networks of the Posts area.
   publishing: "Instagram, Facebook, Threads, LinkedIn, Pinterest, and YouTube Shorts",
   publishingCount: 6,
