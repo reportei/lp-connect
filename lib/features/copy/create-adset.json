@@ -147,12 +147,67 @@
         "es": "En TikTok Ads: ids de ubicación de TikTok (estados y regiones), de GET /ads/targeting/search (type geo). En la respuesta, los países del grupo también vuelven aquí, como ids de ubicación.",
         "fr": "Sur TikTok Ads : ids de lieu TikTok (États et régions), de GET /ads/targeting/search (type geo). Dans la réponse, les pays du groupe reviennent ici aussi, en ids de lieu."
       }
+    },
+    {
+      "name": "linkedin_ads.organization_id",
+      "type": "string",
+      "required": false,
+      "description": {
+        "pt": "LinkedIn Ads: a página da empresa que assina o anúncio, de GET /ads/linkedin_ads/organizations. Obrigatório no conjunto novo.",
+        "en": "LinkedIn Ads: the company page that signs the ad, from GET /ads/linkedin_ads/organizations. Required on a new ad set.",
+        "es": "LinkedIn Ads: la página de empresa que firma el anuncio, de GET /ads/linkedin_ads/organizations. Obligatorio en el conjunto nuevo.",
+        "fr": "LinkedIn Ads : la page d'entreprise qui signe l'annonce, de GET /ads/linkedin_ads/organizations. Obligatoire sur le nouvel ensemble."
+      }
+    },
+    {
+      "name": "linkedin_ads.location_ids",
+      "type": "string",
+      "required": false,
+      "description": {
+        "pt": "LinkedIn Ads: ids de local do LinkedIn, de GET /ads/targeting/search (type geo). Obrigatório no conjunto novo.",
+        "en": "LinkedIn Ads: LinkedIn location ids, from GET /ads/targeting/search (type geo). Required on a new ad set.",
+        "es": "LinkedIn Ads: ids de ubicación de LinkedIn, de GET /ads/targeting/search (type geo). Obligatorio en el conjunto nuevo.",
+        "fr": "LinkedIn Ads : ids de lieu LinkedIn, de GET /ads/targeting/search (type geo). Obligatoire sur le nouvel ensemble."
+      }
+    },
+    {
+      "name": "linkedin_ads.political_intent",
+      "type": "string",
+      "required": false,
+      "description": {
+        "pt": "LinkedIn Ads: not_political, political ou not_declared. A declaração é do merchant, e o Connect nunca a preenche.",
+        "en": "LinkedIn Ads: not_political, political or not_declared. The declaration is the merchant's, and Connect never fills it in.",
+        "es": "LinkedIn Ads: not_political, political o not_declared. La declaración es del merchant, y Connect nunca la rellena.",
+        "fr": "LinkedIn Ads : not_political, political ou not_declared. La déclaration revient au merchant, et Connect ne la remplit jamais."
+      }
+    },
+    {
+      "name": "pinterest_ads.bid_strategy",
+      "type": "string",
+      "required": false,
+      "description": {
+        "pt": "Pinterest Ads: automatic (padrão) ou max_bid, que exige bid_amount.",
+        "en": "Pinterest Ads: automatic (default) or max_bid, which requires bid_amount.",
+        "es": "Pinterest Ads: automatic (por defecto) o max_bid, que exige bid_amount.",
+        "fr": "Pinterest Ads : automatic (par défaut) ou max_bid, qui exige bid_amount."
+      }
+    },
+    {
+      "name": "chatgpt_ads.bid_strategy",
+      "type": "string",
+      "required": false,
+      "description": {
+        "pt": "ChatGPT Ads: fixed_bid, com bid_amount, ou maximize_clicks, sem valor e só em campanha de Cliques com orçamento diário.",
+        "en": "ChatGPT Ads: fixed_bid, with bid_amount, or maximize_clicks, with no value and only on a Clicks campaign with a daily budget.",
+        "es": "ChatGPT Ads: fixed_bid, con bid_amount, o maximize_clicks, sin valor y solo en una campaña de Clics con presupuesto diario.",
+        "fr": "ChatGPT Ads : fixed_bid, avec bid_amount, ou maximize_clicks, sans valeur et seulement sur une campagne Clics avec budget quotidien."
+      }
     }
   ],
   "pt": {
-    "title": "Criar conjunto ou grupo de anúncios no Meta, Google e TikTok Ads",
-    "tagline": "Crie conjuntos no Meta Ads e grupos de anúncios no Google Ads (Demand Gen) e no TikTok Ads (Tráfego, Alcance e Visualizações de vídeo). Pausados e idempotentes.",
-    "intro": "Crie o conjunto dentro de uma campanha existente na conta que o cliente conectou: público, agenda, posicionamentos, meta de otimização e lance. Os campos comuns a qualquer plataforma ficam no topo e o que é específico do Meta vai no bloco facebook_ads. Sem app review e sem lidar com tokens. No Google Ads, a mesma rota cria um grupo de anúncios numa campanha Demand Gen. No TikTok Ads, ela cria um grupo de anúncios numa campanha de Tráfego, Alcance ou Visualizações de vídeo, com orçamento diário ou total, local, público e agenda.",
+    "title": "Criar conjunto ou grupo de anúncios em 6 plataformas",
+    "tagline": "Crie conjuntos e grupos de anúncios no Meta, Google, TikTok, LinkedIn, Pinterest e ChatGPT Ads por uma API. Pausados e idempotentes.",
+    "intro": "Crie o conjunto dentro de uma campanha existente na conta que o cliente conectou: público, agenda, posicionamentos, meta de otimização e lance. Os campos comuns a qualquer plataforma ficam no topo e o que é específico do Meta vai no bloco facebook_ads. Sem app review e sem lidar com tokens. No Google Ads, a mesma rota cria um grupo de anúncios numa campanha Demand Gen. No TikTok Ads, ela cria um grupo de anúncios numa campanha de Tráfego, Alcance ou Visualizações de vídeo, com orçamento diário ou total, local, público e agenda. No LinkedIn Ads, ela cria o conjunto de Visita ao site, com orçamento diário, locais, idioma e a página da empresa que assina o anúncio. No Pinterest Ads, cria um grupo de anúncios numa campanha de Tráfego, com local, idade, gênero, públicos e lance. No ChatGPT Ads, cria um grupo só com o lance, porque orçamento, agenda e lugar ficam na campanha.",
     "can": [
       "Segmentar por países, idade (age_min e age_max) e gêneros.",
       "Segmentar por interesses e públicos personalizados, incluindo exclusões, em facebook_ads.targeting.",
@@ -161,7 +216,10 @@
       "Escolher lance com bid_strategy (lowest_cost, bid_cap, cost_cap) e bid_amount.",
       "Informar promoted_object, destination_type e attribution_spec na criação.",
       "No Google Ads, criar um grupo de anúncios numa campanha Demand Gen só com campaign_id, name e status.",
-      "No TikTok Ads, criar um grupo de anúncios numa campanha de Tráfego, Alcance ou Visualizações de vídeo, com local, idade, gênero, públicos, agenda e meta de otimização."
+      "No TikTok Ads, criar um grupo de anúncios numa campanha de Tráfego, Alcance ou Visualizações de vídeo, com local, idade, gênero, públicos, agenda e meta de otimização.",
+      "No LinkedIn Ads, criar um conjunto de Visita ao site, com orçamento diário, locais, idioma, página da empresa e declaração política.",
+      "No Pinterest Ads, criar um grupo de anúncios numa campanha de Tráfego, com local, idade, gênero, interesses, públicos, posicionamento e lance.",
+      "No ChatGPT Ads, criar um grupo de anúncios só com o lance (chatgpt_ads.bid_strategy) e, se quiser, dicas de contexto (context_hints)."
     ],
     "rules": [
       "Idempotency-Key é obrigatório no header; repetir com a mesma chave devolve 200 com Idempotent-Replay: true.",
@@ -172,7 +230,10 @@
       "promoted_object (pixel, página ou conversão personalizada) deve pertencer à conta da conexão, e vale só na criação.",
       "bid_amount exige bid_strategy.",
       "No Google Ads, budget, schedule, targeting e facebook_ads são recusados: o orçamento fica na campanha. Numa campanha Performance Max, a rota responde 422 ads_unsupported_operation, e o grupo de recursos é criado com os recursos pelo POST /ads.",
-      "No TikTok Ads, targeting.countries ou tiktok_ads.location_ids é obrigatório, e facebook_ads é recusado. Se a campanha reparte o orçamento (CBO), o grupo não leva budget; sem CBO, budget é obrigatório, diário ou total, e o total exige schedule.end. Numa campanha com CBO, budget no grupo responde 409 budget_level_mismatch. Idade, gênero, tiktok_ads.audience_ids e schedule são opcionais; sem schedule.start, começa agora. A meta vem de tiktok_ads.optimization_goal e o lance de tiktok_ads.bid_strategy (lowest_cost ou cost_cap com bid_amount); tiktok_ads.frequency vale só no Alcance. O grupo roda só no posicionamento TikTok. Numa campanha de outro objetivo, a rota responde 422 ads_unsupported_operation."
+      "No TikTok Ads, targeting.countries ou tiktok_ads.location_ids é obrigatório, e facebook_ads é recusado. Se a campanha reparte o orçamento (CBO), o grupo não leva budget; sem CBO, budget é obrigatório, diário ou total, e o total exige schedule.end. Numa campanha com CBO, budget no grupo responde 409 budget_level_mismatch. Idade, gênero, tiktok_ads.audience_ids e schedule são opcionais; sem schedule.start, começa agora. A meta vem de tiktok_ads.optimization_goal e o lance de tiktok_ads.bid_strategy (lowest_cost ou cost_cap com bid_amount); tiktok_ads.frequency vale só no Alcance. O grupo roda só no posicionamento TikTok. Numa campanha de outro objetivo, a rota responde 422 ads_unsupported_operation.",
+      "No LinkedIn Ads, o budget é só diário e fica no conjunto. O conjunto novo leva linkedin_ads.organization_id (de GET /ads/linkedin_ads/organizations), location_ids (de GET /ads/targeting/search com type geo), locale (country e language) e political_intent (not_political, political ou not_declared). A declaração política é sua: o Connect nunca a preenche. O targeting comum é recusado. cost_type é cpc (padrão) ou cpm, e optimization_goal é max_clicks (padrão), max_impressions ou manual, que exige bid_amount. Só o objetivo Visita ao site, em conteúdo patrocinado, é aceito: outro responde 422 ads_unsupported_operation.",
+      "No Pinterest Ads, o grupo não leva budget nem schedule: os dois ficam na campanha (CBO), e mandá-los responde 409 budget_level_mismatch. Ele leva targeting.countries e/ou pinterest_ads.regions, pelo menos um; age_min e age_max de 18 a 65; targeting.genders; e, se quiser, locales, interest_ids, audience_ids, excluded_audience_ids e placement_group (all, search, browse ou other). A cobrança é por clique, e pinterest_ads.bid_strategy é automatic (padrão) ou max_bid, que exige bid_amount. Só campanha de Tráfego com orçamento compartilhado é aceita.",
+      "No ChatGPT Ads, o grupo não leva orçamento, agenda nem segmentação: tudo isso é da campanha. chatgpt_ads.bid_strategy é fixed_bid, com bid_amount, ou maximize_clicks, sem valor, que só vale numa campanha de Cliques com orçamento diário. No Alcance o lance é fixo, e o bid_amount é por impressão."
     ],
     "useCases": [
       {
@@ -204,9 +265,9 @@
     ]
   },
   "en": {
-    "title": "Create an ad set or ad group on Meta, Google and TikTok Ads",
-    "tagline": "Create Meta Ads ad sets and ad groups on Google Ads (Demand Gen) and TikTok Ads (Traffic, Reach and Video views) by API. Paused and idempotent.",
-    "intro": "Create the ad set inside an existing campaign, in the account your client connected: audience, schedule, placements, optimization goal and bid. Fields common to any platform sit at the top level and what is specific to Meta goes in the facebook_ads block. No app review and no token handling. On Google Ads, the same route creates an ad group in a Demand Gen campaign. On TikTok Ads, it creates an ad group in a Traffic, Reach or Video views campaign, with a daily or lifetime budget, location, audience and schedule.",
+    "title": "Create an ad set or ad group on 6 ad platforms",
+    "tagline": "Create ad sets and ad groups on Meta, Google, TikTok, LinkedIn, Pinterest and ChatGPT Ads through one API. Created paused and idempotent.",
+    "intro": "Create the ad set inside an existing campaign, in the account your client connected: audience, schedule, placements, optimization goal and bid. Fields common to any platform sit at the top level and what is specific to Meta goes in the facebook_ads block. No app review and no token handling. On Google Ads, the same route creates an ad group in a Demand Gen campaign. On TikTok Ads, it creates an ad group in a Traffic, Reach or Video views campaign, with a daily or lifetime budget, location, audience and schedule. On LinkedIn Ads, it creates the Website visits ad set, with a daily budget, locations, language and the company page that signs the ad. On Pinterest Ads, it creates an ad group in a Traffic campaign, with location, age, gender, audiences and bid. On ChatGPT Ads, it creates a group with only the bid, because budget, schedule and location live on the campaign.",
     "can": [
       "Target by countries, age (age_min and age_max) and genders.",
       "Target by interests and custom audiences, including exclusions, in facebook_ads.targeting.",
@@ -215,7 +276,10 @@
       "Choose a bid with bid_strategy (lowest_cost, bid_cap, cost_cap) and bid_amount.",
       "Send promoted_object, destination_type and attribution_spec on create.",
       "On Google Ads, create an ad group in a Demand Gen campaign with just campaign_id, name and status.",
-      "On TikTok Ads, create an ad group in a Traffic, Reach or Video views campaign, with location, age, gender, audiences, schedule and optimization goal."
+      "On TikTok Ads, create an ad group in a Traffic, Reach or Video views campaign, with location, age, gender, audiences, schedule and optimization goal.",
+      "On LinkedIn Ads, create a Website visits ad set, with a daily budget, locations, language, company page and political declaration.",
+      "On Pinterest Ads, create an ad group in a Traffic campaign, with location, age, gender, interests, audiences, placement and bid.",
+      "On ChatGPT Ads, create an ad group with only the bid (chatgpt_ads.bid_strategy) and, if you want, context hints (context_hints)."
     ],
     "rules": [
       "Idempotency-Key is required in the header; repeating with the same key returns 200 with Idempotent-Replay: true.",
@@ -226,7 +290,10 @@
       "promoted_object (pixel, page or custom conversion) must belong to the connection's account, and applies on create only.",
       "bid_amount requires bid_strategy.",
       "On Google Ads, budget, schedule, targeting and facebook_ads are refused: the budget lives on the campaign. Under a Performance Max campaign the route answers 422 ads_unsupported_operation, and the asset group is created with its assets through POST /ads.",
-      "On TikTok Ads, targeting.countries or tiktok_ads.location_ids is required, and facebook_ads is refused. If the campaign shares its budget (CBO), the ad group takes no budget; without CBO, budget is required, daily or lifetime, and lifetime needs schedule.end. Under a CBO campaign, a budget on the ad group answers 409 budget_level_mismatch. Age, gender, tiktok_ads.audience_ids and schedule are optional; without schedule.start, it starts now. The goal comes from tiktok_ads.optimization_goal and the bid from tiktok_ads.bid_strategy (lowest_cost or cost_cap with bid_amount); tiktok_ads.frequency applies on Reach only. The ad group runs on the TikTok placement only. Under a campaign with another objective, the route answers 422 ads_unsupported_operation."
+      "On TikTok Ads, targeting.countries or tiktok_ads.location_ids is required, and facebook_ads is refused. If the campaign shares its budget (CBO), the ad group takes no budget; without CBO, budget is required, daily or lifetime, and lifetime needs schedule.end. Under a CBO campaign, a budget on the ad group answers 409 budget_level_mismatch. Age, gender, tiktok_ads.audience_ids and schedule are optional; without schedule.start, it starts now. The goal comes from tiktok_ads.optimization_goal and the bid from tiktok_ads.bid_strategy (lowest_cost or cost_cap with bid_amount); tiktok_ads.frequency applies on Reach only. The ad group runs on the TikTok placement only. Under a campaign with another objective, the route answers 422 ads_unsupported_operation.",
+      "On LinkedIn Ads, budget is daily only and lives on the ad set. A new ad set takes linkedin_ads.organization_id (from GET /ads/linkedin_ads/organizations), location_ids (from GET /ads/targeting/search with type geo), locale (country and language) and political_intent (not_political, political or not_declared). The political declaration is yours: Connect never fills it in. The common targeting is refused. cost_type is cpc (default) or cpm, and optimization_goal is max_clicks (default), max_impressions or manual, which requires bid_amount. Only the Website visits objective, on sponsored content, is accepted: any other answers 422 ads_unsupported_operation.",
+      "On Pinterest Ads, the ad group takes no budget or schedule: both live on the campaign (CBO), and sending them answers 409 budget_level_mismatch. It takes targeting.countries and/or pinterest_ads.regions, at least one; age_min and age_max from 18 to 65; targeting.genders; and, if you want, locales, interest_ids, audience_ids, excluded_audience_ids and placement_group (all, search, browse or other). Billing is per click, and pinterest_ads.bid_strategy is automatic (default) or max_bid, which requires bid_amount. Only a Traffic campaign with a shared budget is accepted.",
+      "On ChatGPT Ads, the ad group takes no budget, schedule or targeting: all of that is the campaign's. chatgpt_ads.bid_strategy is fixed_bid, with bid_amount, or maximize_clicks, with no value, which only works on a Clicks campaign with a daily budget. On Reach the bid is fixed, and bid_amount is per impression."
     ],
     "useCases": [
       {
@@ -258,9 +325,9 @@
     ]
   },
   "es": {
-    "title": "Crear un conjunto o grupo de anuncios en Meta, Google y TikTok Ads",
-    "tagline": "Crea conjuntos en Meta Ads y grupos de anuncios en Google Ads (Demand Gen) y TikTok Ads (Tráfico, Alcance y Visualizaciones de video). Pausados e idempotentes.",
-    "intro": "Crea el conjunto dentro de una campaña existente, en la cuenta que el cliente conectó: público, agenda, ubicaciones, meta de optimización y puja. Los campos comunes a cualquier plataforma van arriba y lo específico de Meta va en el bloque facebook_ads. Sin revisión de app y sin manejar tokens. En Google Ads, la misma ruta crea un grupo de anuncios en una campaña Demand Gen. En TikTok Ads, crea un grupo de anuncios en una campaña de Tráfico, Alcance o Visualizaciones de video, con presupuesto diario o total, ubicación, público y agenda.",
+    "title": "Crear un conjunto o grupo de anuncios en 6 plataformas",
+    "tagline": "Crea conjuntos y grupos de anuncios en Meta, Google, TikTok, LinkedIn, Pinterest y ChatGPT Ads con una API. Pausados e idempotentes.",
+    "intro": "Crea el conjunto dentro de una campaña existente, en la cuenta que el cliente conectó: público, agenda, ubicaciones, meta de optimización y puja. Los campos comunes a cualquier plataforma van arriba y lo específico de Meta va en el bloque facebook_ads. Sin revisión de app y sin manejar tokens. En Google Ads, la misma ruta crea un grupo de anuncios en una campaña Demand Gen. En TikTok Ads, crea un grupo de anuncios en una campaña de Tráfico, Alcance o Visualizaciones de video, con presupuesto diario o total, ubicación, público y agenda. En LinkedIn Ads, crea el conjunto de Visitas al sitio web, con presupuesto diario, ubicaciones, idioma y la página de empresa que firma el anuncio. En Pinterest Ads, crea un grupo de anuncios en una campaña de Tráfico, con ubicación, edad, género, públicos y puja. En ChatGPT Ads, crea un grupo solo con la puja, porque presupuesto, agenda y lugar quedan en la campaña.",
     "can": [
       "Segmentar por países, edad (age_min y age_max) y géneros.",
       "Segmentar por intereses y públicos personalizados, incluidas exclusiones, en facebook_ads.targeting.",
@@ -269,7 +336,10 @@
       "Elegir la puja con bid_strategy (lowest_cost, bid_cap, cost_cap) y bid_amount.",
       "Enviar promoted_object, destination_type y attribution_spec al crear.",
       "En Google Ads, crear un grupo de anuncios en una campaña Demand Gen solo con campaign_id, name y status.",
-      "En TikTok Ads, crear un grupo de anuncios en una campaña de Tráfico, Alcance o Visualizaciones de video, con ubicación, edad, género, públicos, agenda y meta de optimización."
+      "En TikTok Ads, crear un grupo de anuncios en una campaña de Tráfico, Alcance o Visualizaciones de video, con ubicación, edad, género, públicos, agenda y meta de optimización.",
+      "En LinkedIn Ads, crear un conjunto de Visitas al sitio web, con presupuesto diario, ubicaciones, idioma, página de empresa y declaración política.",
+      "En Pinterest Ads, crear un grupo de anuncios en una campaña de Tráfico, con ubicación, edad, género, intereses, públicos, ubicación del anuncio y puja.",
+      "En ChatGPT Ads, crear un grupo de anuncios solo con la puja (chatgpt_ads.bid_strategy) y, si quieres, pistas de contexto (context_hints)."
     ],
     "rules": [
       "Idempotency-Key es obligatorio en el header; repetir con la misma clave devuelve 200 con Idempotent-Replay: true.",
@@ -280,7 +350,10 @@
       "promoted_object (píxel, página o conversión personalizada) debe pertenecer a la cuenta de la conexión y vale solo al crear.",
       "bid_amount exige bid_strategy.",
       "En Google Ads, budget, schedule, targeting y facebook_ads se rechazan: el presupuesto va en la campaña. En una campaña Performance Max, la ruta responde 422 ads_unsupported_operation, y el grupo de recursos se crea con sus recursos por POST /ads.",
-      "En TikTok Ads, targeting.countries o tiktok_ads.location_ids es obligatorio, y facebook_ads se rechaza. Si la campaña reparte el presupuesto (CBO), el grupo no lleva budget; sin CBO, budget es obligatorio, diario o total, y el total exige schedule.end. En una campaña con CBO, budget en el grupo responde 409 budget_level_mismatch. Edad, género, tiktok_ads.audience_ids y schedule son opcionales; sin schedule.start, empieza ahora. La meta viene de tiktok_ads.optimization_goal y la puja de tiktok_ads.bid_strategy (lowest_cost o cost_cap con bid_amount); tiktok_ads.frequency vale solo en Alcance. El grupo corre solo en la ubicación TikTok. En una campaña de otro objetivo, la ruta responde 422 ads_unsupported_operation."
+      "En TikTok Ads, targeting.countries o tiktok_ads.location_ids es obligatorio, y facebook_ads se rechaza. Si la campaña reparte el presupuesto (CBO), el grupo no lleva budget; sin CBO, budget es obligatorio, diario o total, y el total exige schedule.end. En una campaña con CBO, budget en el grupo responde 409 budget_level_mismatch. Edad, género, tiktok_ads.audience_ids y schedule son opcionales; sin schedule.start, empieza ahora. La meta viene de tiktok_ads.optimization_goal y la puja de tiktok_ads.bid_strategy (lowest_cost o cost_cap con bid_amount); tiktok_ads.frequency vale solo en Alcance. El grupo corre solo en la ubicación TikTok. En una campaña de otro objetivo, la ruta responde 422 ads_unsupported_operation.",
+      "En LinkedIn Ads, el budget es solo diario y queda en el conjunto. El conjunto nuevo lleva linkedin_ads.organization_id (de GET /ads/linkedin_ads/organizations), location_ids (de GET /ads/targeting/search con type geo), locale (country y language) y political_intent (not_political, political o not_declared). La declaración política es tuya: Connect nunca la rellena. El targeting común se rechaza. cost_type es cpc (por defecto) o cpm, y optimization_goal es max_clicks (por defecto), max_impressions o manual, que exige bid_amount. Solo se acepta el objetivo Visitas al sitio web, en contenido patrocinado: otro responde 422 ads_unsupported_operation.",
+      "En Pinterest Ads, el grupo no lleva budget ni schedule: los dos quedan en la campaña (CBO), y enviarlos responde 409 budget_level_mismatch. Lleva targeting.countries y/o pinterest_ads.regions, al menos uno; age_min y age_max de 18 a 65; targeting.genders; y, si quieres, locales, interest_ids, audience_ids, excluded_audience_ids y placement_group (all, search, browse u other). El cobro es por clic, y pinterest_ads.bid_strategy es automatic (por defecto) o max_bid, que exige bid_amount. Solo se acepta una campaña de Tráfico con presupuesto compartido.",
+      "En ChatGPT Ads, el grupo no lleva presupuesto, agenda ni segmentación: todo eso es de la campaña. chatgpt_ads.bid_strategy es fixed_bid, con bid_amount, o maximize_clicks, sin valor, que solo vale en una campaña de Clics con presupuesto diario. En Alcance la puja es fija, y el bid_amount es por impresión."
     ],
     "useCases": [
       {
@@ -312,9 +385,9 @@
     ]
   },
   "fr": {
-    "title": "Créer un ensemble ou groupe d'annonces Meta, Google et TikTok Ads",
-    "tagline": "Créez des ensembles Meta Ads et des groupes d'annonces Google Ads (Demand Gen) et TikTok Ads (Trafic, Couverture, Vues de vidéo) par API. En pause, idempotents.",
-    "intro": "Créez l'ensemble dans une campagne existante, dans le compte que le client a connecté : audience, calendrier, emplacements, objectif d'optimisation et enchère. Les champs communs à toute plateforme sont au premier niveau et ce qui est propre à Meta va dans le bloc facebook_ads. Sans revue d'app ni gestion de tokens. Sur Google Ads, la même route crée un groupe d'annonces dans une campagne Demand Gen. Sur TikTok Ads, elle crée un groupe d'annonces dans une campagne Trafic, Couverture ou Vues de vidéo, avec un budget quotidien ou total, un lieu, une audience et un calendrier.",
+    "title": "Créer un ensemble ou groupe d'annonces sur 6 plateformes",
+    "tagline": "Créez des ensembles et groupes d'annonces sur Meta, Google, TikTok, LinkedIn, Pinterest et ChatGPT Ads via une API. En pause et idempotents.",
+    "intro": "Créez l'ensemble dans une campagne existante, dans le compte que le client a connecté : audience, calendrier, emplacements, objectif d'optimisation et enchère. Les champs communs à toute plateforme sont au premier niveau et ce qui est propre à Meta va dans le bloc facebook_ads. Sans revue d'app ni gestion de tokens. Sur Google Ads, la même route crée un groupe d'annonces dans une campagne Demand Gen. Sur TikTok Ads, elle crée un groupe d'annonces dans une campagne Trafic, Couverture ou Vues de vidéo, avec un budget quotidien ou total, un lieu, une audience et un calendrier. Sur LinkedIn Ads, elle crée l'ensemble Visites du site web, avec un budget quotidien, des lieux, la langue et la page d'entreprise qui signe l'annonce. Sur Pinterest Ads, elle crée un groupe d'annonces dans une campagne Trafic, avec lieu, âge, genre, audiences et enchère. Sur ChatGPT Ads, elle crée un groupe avec seulement l'enchère, car budget, calendrier et lieu restent sur la campagne.",
     "can": [
       "Cibler par pays, âge (age_min et age_max) et genres.",
       "Cibler par centres d'intérêt et audiences personnalisées, exclusions comprises, dans facebook_ads.targeting.",
@@ -323,7 +396,10 @@
       "Choisir une enchère avec bid_strategy (lowest_cost, bid_cap, cost_cap) et bid_amount.",
       "Envoyer promoted_object, destination_type et attribution_spec à la création.",
       "Sur Google Ads, créer un groupe d'annonces dans une campagne Demand Gen avec seulement campaign_id, name et status.",
-      "Sur TikTok Ads, créer un groupe d'annonces dans une campagne Trafic, Couverture ou Vues de vidéo, avec lieu, âge, genre, audiences, calendrier et objectif d'optimisation."
+      "Sur TikTok Ads, créer un groupe d'annonces dans une campagne Trafic, Couverture ou Vues de vidéo, avec lieu, âge, genre, audiences, calendrier et objectif d'optimisation.",
+      "Sur LinkedIn Ads, créer un ensemble Visites du site web, avec budget quotidien, lieux, langue, page d'entreprise et déclaration politique.",
+      "Sur Pinterest Ads, créer un groupe d'annonces dans une campagne Trafic, avec lieu, âge, genre, centres d'intérêt, audiences, emplacement et enchère.",
+      "Sur ChatGPT Ads, créer un groupe d'annonces avec seulement l'enchère (chatgpt_ads.bid_strategy) et, si vous voulez, des indices de contexte (context_hints)."
     ],
     "rules": [
       "Idempotency-Key est obligatoire dans le header ; répéter avec la même clé renvoie 200 avec Idempotent-Replay: true.",
@@ -334,7 +410,10 @@
       "promoted_object (pixel, page ou conversion personnalisée) doit appartenir au compte de la connexion et ne vaut qu'à la création.",
       "bid_amount exige bid_strategy.",
       "Sur Google Ads, budget, schedule, targeting et facebook_ads sont refusés : le budget est sur la campagne. Sous une campagne Performance Max, la route répond 422 ads_unsupported_operation, et le groupe d'éléments est créé avec ses éléments par POST /ads.",
-      "Sur TikTok Ads, targeting.countries ou tiktok_ads.location_ids est obligatoire, et facebook_ads est refusé. Si la campagne répartit le budget (CBO), le groupe ne prend pas de budget ; sans CBO, budget est obligatoire, quotidien ou total, et le total exige schedule.end. Sous une campagne avec CBO, budget sur le groupe répond 409 budget_level_mismatch. L'âge, le genre, tiktok_ads.audience_ids et schedule sont facultatifs ; sans schedule.start, il démarre maintenant. L'objectif vient de tiktok_ads.optimization_goal et l'enchère de tiktok_ads.bid_strategy (lowest_cost ou cost_cap avec bid_amount) ; tiktok_ads.frequency ne vaut que sur Couverture. Le groupe diffuse uniquement sur l'emplacement TikTok. Sous une campagne d'un autre objectif, la route répond 422 ads_unsupported_operation."
+      "Sur TikTok Ads, targeting.countries ou tiktok_ads.location_ids est obligatoire, et facebook_ads est refusé. Si la campagne répartit le budget (CBO), le groupe ne prend pas de budget ; sans CBO, budget est obligatoire, quotidien ou total, et le total exige schedule.end. Sous une campagne avec CBO, budget sur le groupe répond 409 budget_level_mismatch. L'âge, le genre, tiktok_ads.audience_ids et schedule sont facultatifs ; sans schedule.start, il démarre maintenant. L'objectif vient de tiktok_ads.optimization_goal et l'enchère de tiktok_ads.bid_strategy (lowest_cost ou cost_cap avec bid_amount) ; tiktok_ads.frequency ne vaut que sur Couverture. Le groupe diffuse uniquement sur l'emplacement TikTok. Sous une campagne d'un autre objectif, la route répond 422 ads_unsupported_operation.",
+      "Sur LinkedIn Ads, le budget est uniquement quotidien et reste sur l'ensemble. Le nouvel ensemble prend linkedin_ads.organization_id (de GET /ads/linkedin_ads/organizations), location_ids (de GET /ads/targeting/search avec type geo), locale (country et language) et political_intent (not_political, political ou not_declared). La déclaration politique est la vôtre : Connect ne la remplit jamais. Le targeting commun est refusé. cost_type vaut cpc (par défaut) ou cpm, et optimization_goal vaut max_clicks (par défaut), max_impressions ou manual, qui exige bid_amount. Seul l'objectif Visites du site web, en contenu sponsorisé, est accepté : un autre répond 422 ads_unsupported_operation.",
+      "Sur Pinterest Ads, le groupe ne prend ni budget ni schedule : les deux restent sur la campagne (CBO), et les envoyer répond 409 budget_level_mismatch. Il prend targeting.countries et/ou pinterest_ads.regions, au moins un ; age_min et age_max de 18 à 65 ; targeting.genders ; et, si vous voulez, locales, interest_ids, audience_ids, excluded_audience_ids et placement_group (all, search, browse ou other). La facturation est au clic, et pinterest_ads.bid_strategy vaut automatic (par défaut) ou max_bid, qui exige bid_amount. Seule une campagne Trafic avec budget partagé est acceptée.",
+      "Sur ChatGPT Ads, le groupe ne prend ni budget, ni calendrier, ni ciblage : tout cela appartient à la campagne. chatgpt_ads.bid_strategy vaut fixed_bid, avec bid_amount, ou maximize_clicks, sans valeur, qui ne vaut que sur une campagne Clics avec budget quotidien. En Couverture, l'enchère est fixe, et bid_amount est par impression."
     ],
     "useCases": [
       {

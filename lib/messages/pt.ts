@@ -598,7 +598,7 @@ export const pt = {
       title: "Leia dados, publique, gerencie anúncios e execute ações pela mesma API",
       cards: {
         posts: "Publique no Instagram, Facebook, Threads, LinkedIn, Pinterest e YouTube Shorts.",
-        ads: "Crie anúncios no Meta Ads, no Google Ads e no TikTok Ads. No Meta Ads, impulsione posts e gerencie campanhas.",
+        ads: "Crie anúncios no Meta Ads, Google Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads e ChatGPT Ads. No Meta Ads, impulsione posts e gerencie campanhas.",
         metrics: (n: number) => `Números, gráficos e tabelas de ${n} plataformas no mesmo formato.`,
         toolkits: (tools: number, toolkits: number) =>
           `${num(tools)} ações em ${num(toolkits)} apps, como WhatsApp, Slack, Notion e Jira.`,
@@ -618,9 +618,9 @@ export const pt = {
       },
       ads: {
         name: "Ads",
-        metaTitle: "Crie anúncios em 3 plataformas: Meta, Google e TikTok Ads",
-        metaDescription: "Crie campanhas, conjuntos e anúncios no Meta Ads, no Google Ads e no TikTok Ads dos seus clientes. No Meta Ads, também impulsione posts, pause campanhas e edite orçamentos por uma API.",
-        h1: "Crie anúncios em 3 plataformas e gerencie campanhas no Meta Ads por uma API",
+        metaTitle: "Crie anúncios em 6 plataformas: Meta, Google, TikTok e mais",
+        metaDescription: "Crie campanhas, conjuntos e anúncios no Meta Ads, Google Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads e ChatGPT Ads dos seus clientes. No Meta Ads, também impulsione posts, pause campanhas e edite orçamentos por uma API.",
+        h1: "Crie anúncios em 6 plataformas e gerencie campanhas no Meta Ads por uma API",
         intro: "Tudo nasce pausado, toda escrita é idempotente e uma falha no meio desfaz o que já tinha sido criado. Seu produto opera a conta de anúncios do cliente sem passar pela revisão de app da Meta.",
       },
       metrics: {

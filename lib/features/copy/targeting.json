@@ -100,8 +100,8 @@
     }
   ],
   "pt": {
-    "title": "Buscar interesses, locais e idiomas no Meta Ads e no Google Ads",
-    "tagline": "Transforme um termo como \"corrida\" nos ids de interesse, local ou comportamento do Meta Ads, ou de local e idioma do Google Ads, que a segmentação espera.",
+    "title": "Buscar interesses, locais e idiomas para segmentar anúncios",
+    "tagline": "Transforme um termo como \"corrida\" nos ids de interesse, local ou comportamento do Meta Ads, ou de local e idioma do Google, LinkedIn e Pinterest Ads.",
     "intro": "Uma rota resolve um termo nos ids que a segmentação de um conjunto de anúncios espera, para você não precisar conhecer o id de antemão. Funciona para interesses, locais e comportamentos, com a conta do cliente conectada e sem passar pelo app review da Meta.",
     "can": [
       "Buscar interesses por termo com type=interest e usar o id em targeting.interests.",
@@ -109,7 +109,9 @@
       "Navegar por todos os comportamentos com type=behavior, sem precisar de q.",
       "Ver o tamanho estimado do público em audience_size, como faixa de lower a upper.",
       "Limitar a quantidade de resultados com limit, de 1 a 200.",
-      "No Google Ads, buscar locais com type=geo (subtype é o tipo do local e path o nome completo) e idiomas com type=language, os dois com q."
+      "No Google Ads, buscar locais com type=geo (subtype é o tipo do local e path o nome completo) e idiomas com type=language, os dois com q.",
+      "No LinkedIn Ads, buscar locais com type=geo e usar o id em linkedin_ads.location_ids.",
+      "No Pinterest Ads, buscar regiões com type=geo, interesses com type=interest e idiomas com type=language."
     ],
     "rules": [
       "q é obrigatório para interest e geo. Só behavior lista tudo sem termo, e country_code só tem efeito em geo.",
@@ -118,7 +120,9 @@
       "A resposta não é paginada: vêm no máximo 200 itens por busca.",
       "Cache de 600 s por conexão. meta.cached e meta.cached_at dizem se veio do cache, e refresh=true ignora.",
       "No Google Ads, type aceita só geo e language, e o id é a constante de local ou de idioma do Google.",
-      "No Google Ads, os resultados ainda não entram na criação: campanha e grupo nascem sem segmentação de local, idioma ou público."
+      "No Google Ads, os resultados ainda não entram na criação: campanha e grupo nascem sem segmentação de local, idioma ou público.",
+      "No LinkedIn Ads, type aceita só geo (language não está disponível), e o id é o de local que linkedin_ads.location_ids espera.",
+      "No Pinterest Ads, type aceita geo (regiões), interest e language. O resultado de geo entra em pinterest_ads.regions e o de interest em pinterest_ads.interest_ids."
     ],
     "useCases": [
       {
@@ -150,8 +154,8 @@
     ]
   },
   "en": {
-    "title": "Search interests, places and languages on Meta Ads and Google Ads",
-    "tagline": "Turn a term like \"running\" into the Meta Ads interest, place or behavior ids, or the Google Ads place and language ids, that targeting expects.",
+    "title": "Search interests, locations and languages for ad targeting",
+    "tagline": "Turn a term like \"running\" into the Meta Ads interest, place or behavior ids, or the Google, LinkedIn and Pinterest Ads place and language ids.",
     "intro": "One route resolves a term into the ids an ad set's targeting expects, so you do not have to know the id up front. It works for interests, places and behaviors, with the customer's account connected and no Meta app review.",
     "can": [
       "Search interests by term with type=interest and use the id in targeting.interests.",
@@ -159,7 +163,9 @@
       "Browse all behaviors with type=behavior, without needing q.",
       "See the estimated audience size in audience_size, as a range from lower to upper.",
       "Limit the number of results with limit, from 1 to 200.",
-      "On Google Ads, search places with type=geo (subtype is the kind of place and path its full name) and languages with type=language, both with q."
+      "On Google Ads, search places with type=geo (subtype is the kind of place and path its full name) and languages with type=language, both with q.",
+      "On LinkedIn Ads, search locations with type=geo and use the id in linkedin_ads.location_ids.",
+      "On Pinterest Ads, search regions with type=geo, interests with type=interest and languages with type=language."
     ],
     "rules": [
       "q is required for interest and geo. Only behavior lists everything without a term, and country_code only takes effect on geo.",
@@ -168,7 +174,9 @@
       "The response is not paginated: at most 200 items come back per search.",
       "Cached for 600 s per connection. meta.cached and meta.cached_at say whether it came from the cache, and refresh=true bypasses it.",
       "On Google Ads, type takes only geo and language, and the id is Google's location or language constant.",
-      "On Google Ads, the results do not feed creation yet: campaigns and groups are created without location, language or audience targeting."
+      "On Google Ads, the results do not feed creation yet: campaigns and groups are created without location, language or audience targeting.",
+      "On LinkedIn Ads, type accepts only geo (language is not available), and the id is the location id that linkedin_ads.location_ids expects.",
+      "On Pinterest Ads, type accepts geo (regions), interest and language. The geo result goes into pinterest_ads.regions and the interest result into pinterest_ads.interest_ids."
     ],
     "useCases": [
       {
@@ -200,8 +208,8 @@
     ]
   },
   "es": {
-    "title": "Buscar intereses, lugares e idiomas en Meta Ads y Google Ads",
-    "tagline": "Convierte un término como \"running\" en los ids de interés, lugar o comportamiento de Meta Ads, o de lugar e idioma de Google Ads, que espera la segmentación.",
+    "title": "Buscar intereses, ubicaciones e idiomas para segmentar anuncios",
+    "tagline": "Convierte un término como \"running\" en los ids de interés, lugar o comportamiento de Meta Ads, o de lugar e idioma de Google, LinkedIn y Pinterest Ads.",
     "intro": "Una ruta resuelve un término en los ids que espera la segmentación de un conjunto de anuncios, para que no tengas que conocer el id de antemano. Funciona para intereses, lugares y comportamientos, con la cuenta del cliente conectada y sin pasar por el app review de Meta.",
     "can": [
       "Buscar intereses por término con type=interest y usar el id en targeting.interests.",
@@ -209,7 +217,9 @@
       "Navegar por todos los comportamientos con type=behavior, sin necesitar q.",
       "Ver el tamaño estimado de la audiencia en audience_size, como rango de lower a upper.",
       "Limitar la cantidad de resultados con limit, de 1 a 200.",
-      "En Google Ads, buscar lugares con type=geo (subtype es el tipo de lugar y path su nombre completo) e idiomas con type=language, los dos con q."
+      "En Google Ads, buscar lugares con type=geo (subtype es el tipo de lugar y path su nombre completo) e idiomas con type=language, los dos con q.",
+      "En LinkedIn Ads, buscar ubicaciones con type=geo y usar el id en linkedin_ads.location_ids.",
+      "En Pinterest Ads, buscar regiones con type=geo, intereses con type=interest e idiomas con type=language."
     ],
     "rules": [
       "q es obligatorio para interest y geo. Solo behavior lista todo sin término, y country_code solo tiene efecto en geo.",
@@ -218,7 +228,9 @@
       "La respuesta no está paginada: vienen como máximo 200 ítems por búsqueda.",
       "Caché de 600 s por conexión. meta.cached y meta.cached_at indican si vino del caché, y refresh=true lo ignora.",
       "En Google Ads, type acepta solo geo y language, y el id es la constante de lugar o de idioma de Google.",
-      "En Google Ads, los resultados todavía no entran en la creación: campaña y grupo se crean sin segmentación de lugar, idioma ni público."
+      "En Google Ads, los resultados todavía no entran en la creación: campaña y grupo se crean sin segmentación de lugar, idioma ni público.",
+      "En LinkedIn Ads, type acepta solo geo (language no está disponible), y el id es el de ubicación que espera linkedin_ads.location_ids.",
+      "En Pinterest Ads, type acepta geo (regiones), interest y language. El resultado de geo entra en pinterest_ads.regions y el de interest en pinterest_ads.interest_ids."
     ],
     "useCases": [
       {
@@ -250,8 +262,8 @@
     ]
   },
   "fr": {
-    "title": "Rechercher intérêts, lieux et langues sur Meta Ads et Google Ads",
-    "tagline": "Transformez un terme comme \"running\" en ids d'intérêt, de lieu ou de comportement Meta Ads, ou de lieu et de langue Google Ads, attendus par le ciblage.",
+    "title": "Rechercher intérêts, lieux et langues pour le ciblage publicitaire",
+    "tagline": "Transformez un terme comme \"running\" en ids d'intérêt, de lieu ou de comportement Meta Ads, ou de lieu et de langue Google, LinkedIn et Pinterest Ads.",
     "intro": "Une route résout un terme en ids attendus par le ciblage d'un ensemble d'annonces, pour que vous n'ayez pas à connaître l'id à l'avance. Elle fonctionne pour les intérêts, lieux et comportements, avec le compte du client connecté et sans app review Meta.",
     "can": [
       "Rechercher des intérêts par terme avec type=interest et utiliser l'id dans targeting.interests.",
@@ -259,7 +271,9 @@
       "Parcourir tous les comportements avec type=behavior, sans besoin de q.",
       "Voir la taille d'audience estimée dans audience_size, sous forme de fourchette de lower à upper.",
       "Limiter le nombre de résultats avec limit, de 1 à 200.",
-      "Sur Google Ads, chercher des lieux avec type=geo (subtype est le type de lieu et path son nom complet) et des langues avec type=language, les deux avec q."
+      "Sur Google Ads, chercher des lieux avec type=geo (subtype est le type de lieu et path son nom complet) et des langues avec type=language, les deux avec q.",
+      "Sur LinkedIn Ads, rechercher des lieux avec type=geo et utiliser l'id dans linkedin_ads.location_ids.",
+      "Sur Pinterest Ads, rechercher des régions avec type=geo, des intérêts avec type=interest et des langues avec type=language."
     ],
     "rules": [
       "q est obligatoire pour interest et geo. Seul behavior liste tout sans terme, et country_code n'a d'effet que sur geo.",
@@ -268,7 +282,9 @@
       "La réponse n'est pas paginée : 200 éléments maximum par recherche.",
       "Cache de 600 s par connexion. meta.cached et meta.cached_at indiquent si cela vient du cache, et refresh=true l'ignore.",
       "Sur Google Ads, type n'accepte que geo et language, et l'id est la constante de lieu ou de langue de Google.",
-      "Sur Google Ads, les résultats n'alimentent pas encore la création : campagne et groupe sont créés sans ciblage de lieu, de langue ni d'audience."
+      "Sur Google Ads, les résultats n'alimentent pas encore la création : campagne et groupe sont créés sans ciblage de lieu, de langue ni d'audience.",
+      "Sur LinkedIn Ads, type accepte seulement geo (language n'est pas disponible), et l'id est l'id de lieu qu'attend linkedin_ads.location_ids.",
+      "Sur Pinterest Ads, type accepte geo (régions), interest et language. Le résultat de geo entre dans pinterest_ads.regions et celui de interest dans pinterest_ads.interest_ids."
     ],
     "useCases": [
       {

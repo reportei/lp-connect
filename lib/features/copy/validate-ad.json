@@ -169,16 +169,19 @@
     }
   ],
   "pt": {
-    "title": "Validar anúncio do Meta Ads, Google Ads ou TikTok Ads sem criar",
-    "tagline": "Valide a árvore campanha, conjunto e anúncio no Meta Ads, no Google Ads ou no TikTok Ads com o mesmo corpo do POST /ads, sem criar nada.",
-    "intro": "POST /ads/validate recebe exatamente o corpo do POST /ads e valida cada nível sem criar nada na conta do cliente. Você descobre erros de campo, de página ou de mídia antes de gastar tempo e antes de qualquer risco de verba. No TikTok Ads, que não tem dry run, o Connect confere cada nível na conta só com leituras.",
+    "title": "Validar anúncio em 6 plataformas sem criar nada",
+    "tagline": "Valide a árvore campanha, conjunto e anúncio no Meta, Google, TikTok, LinkedIn, Pinterest ou ChatGPT Ads com o mesmo corpo do POST /ads, sem criar nada.",
+    "intro": "POST /ads/validate recebe exatamente o corpo do POST /ads e valida cada nível sem criar nada na conta do cliente. Você descobre erros de campo, de página ou de mídia antes de gastar tempo e antes de qualquer risco de verba. No TikTok Ads, que não tem dry run, o Connect confere cada nível na conta só com leituras. No LinkedIn Ads, no Pinterest Ads e no ChatGPT Ads, que também não têm dry run, o Connect confere cada nível na conta sem escrever.",
     "can": [
       "Validar a árvore inteira (campanha, conjunto e anúncio) antes de criar.",
       "Validar um anúncio sobre campanha e conjunto existentes, passando {\"id\": ...}.",
       "Receber o resultado por nível.",
       "Usar o mesmo corpo depois no POST /ads, sem adaptar nada.",
       "Validar no Google Ads um anúncio Demand Gen ou um grupo de recursos Performance Max, com o mesmo corpo do POST /ads.",
-      "Validar no TikTok Ads um anúncio de vídeo: campanha e grupo citados, objetivo, orçamento entre os níveis, meta, países, identidade, vídeo e capa."
+      "Validar no TikTok Ads um anúncio de vídeo: campanha e grupo citados, objetivo, orçamento entre os níveis, meta, países, identidade, vídeo e capa.",
+      "Validar no LinkedIn Ads um anúncio de imagem única: página da empresa, locais e imagem.",
+      "Validar no Pinterest Ads uma campanha de Tráfego com seu grupo e seu Pin: objetivo, orçamento na campanha, públicos, Pin e dono.",
+      "Validar no ChatGPT Ads a conta, o nível pai e a estratégia de lance, sem escrever."
     ],
     "rules": [
       "Não cria nada na conta do cliente e não registra operação.",
@@ -187,7 +190,10 @@
       "Erros de campo respondem 422 validation_error com errors e supported_values quando o campo é um enum.",
       "Usa só a conexão em customer_integration, na query, e confere que ela pertence ao cliente.",
       "No Google Ads, o resultado vem por nível como no Meta Ads. Na Performance Max não há nível ad: o grupo de recursos é o conjunto.",
-      "No TikTok Ads, cada nível volta validated e a resposta traz integration_dry_run: false. O que só a criação revela, como um orçamento abaixo do mínimo da TikTok, aparece no POST /ads."
+      "No TikTok Ads, cada nível volta validated e a resposta traz integration_dry_run: false. O que só a criação revela, como um orçamento abaixo do mínimo da TikTok, aparece no POST /ads.",
+      "No LinkedIn Ads, no Pinterest Ads e no ChatGPT Ads, a resposta traz integration_dry_run: false: a rede não tem dry run, e a conferência é feita na conta sem escrever.",
+      "No Pinterest Ads, um grupo que traz budget ou schedule responde 409 budget_level_mismatch, como na criação.",
+      "No ChatGPT Ads, um id de lugar ou um file_id não têm consulta por id, então só a criação real os recusa. Com a marca da conta rejeitada, a rota responde 422 ads_account_not_ready."
     ],
     "useCases": [
       {
@@ -219,16 +225,19 @@
     ]
   },
   "en": {
-    "title": "Validate a Meta Ads, Google Ads or TikTok Ads ad without creating it",
-    "tagline": "Validate the campaign, ad set and ad tree on Meta Ads, Google Ads or TikTok Ads with the same body as POST /ads, without creating anything.",
-    "intro": "POST /ads/validate takes exactly the body of POST /ads and validates each level without creating anything in the client's account. You find field, page or media errors before wasting time and before any risk to the budget. On TikTok Ads, which has no dry run, Connect checks each level against the account with reads only.",
+    "title": "Validate an ad on 6 ad platforms without creating it",
+    "tagline": "Validate the campaign, ad set and ad tree on Meta, Google, TikTok, LinkedIn, Pinterest or ChatGPT Ads with the POST /ads body, without creating anything.",
+    "intro": "POST /ads/validate takes exactly the body of POST /ads and validates each level without creating anything in the client's account. You find field, page or media errors before wasting time and before any risk to the budget. On TikTok Ads, which has no dry run, Connect checks each level against the account with reads only. On LinkedIn Ads, Pinterest Ads and ChatGPT Ads, which also have no dry run, Connect checks each level against the account without writing.",
     "can": [
       "Validate the whole tree (campaign, ad set and ad) before creating.",
       "Validate an ad over an existing campaign and ad set, by passing {\"id\": ...}.",
       "Get the result per level.",
       "Reuse the same body later in POST /ads, with no changes.",
       "Validate a Demand Gen ad or a Performance Max asset group on Google Ads, with the same body as POST /ads.",
-      "Validate a video ad on TikTok Ads: the campaign and ad group named, objective, budget across levels, goal, countries, identity, video and cover."
+      "Validate a video ad on TikTok Ads: the campaign and ad group named, objective, budget across levels, goal, countries, identity, video and cover.",
+      "Validate a single-image ad on LinkedIn Ads: company page, locations and image.",
+      "Validate a Traffic campaign on Pinterest Ads with its ad group and its Pin: objective, budget on the campaign, audiences, Pin and owner.",
+      "Validate the account, the parent level and the bid strategy on ChatGPT Ads, without writing."
     ],
     "rules": [
       "Creates nothing in the client's account and records no operation.",
@@ -237,7 +246,10 @@
       "Field errors return 422 validation_error with errors and, for enums, supported_values.",
       "Uses only the connection in customer_integration, in the query, and checks that it belongs to the customer.",
       "On Google Ads the result comes per level, as on Meta Ads. Performance Max has no ad level: the asset group is the ad set.",
-      "On TikTok Ads, every level comes back validated and the response carries integration_dry_run: false. What only creating reveals, such as a budget below TikTok's minimum, shows up on POST /ads."
+      "On TikTok Ads, every level comes back validated and the response carries integration_dry_run: false. What only creating reveals, such as a budget below TikTok's minimum, shows up on POST /ads.",
+      "On LinkedIn Ads, Pinterest Ads and ChatGPT Ads, the response carries integration_dry_run: false: the network has no dry run, and the check is made against the account without writing.",
+      "On Pinterest Ads, an ad group that carries budget or schedule answers 409 budget_level_mismatch, as on creation.",
+      "On ChatGPT Ads, a location id or a file_id cannot be looked up by id, so only the real creation refuses them. With the account's brand rejected, the route answers 422 ads_account_not_ready."
     ],
     "useCases": [
       {
@@ -269,16 +281,19 @@
     ]
   },
   "es": {
-    "title": "Validar un anuncio de Meta Ads, Google Ads o TikTok Ads sin crearlo",
-    "tagline": "Valida el árbol campaña, conjunto y anuncio en Meta Ads, Google Ads o TikTok Ads con el mismo cuerpo del POST /ads, sin crear nada.",
-    "intro": "POST /ads/validate recibe exactamente el cuerpo de POST /ads y valida cada nivel sin crear nada en la cuenta del cliente. Descubres errores de campo, de página o de media antes de perder tiempo y antes de cualquier riesgo para el presupuesto. En TikTok Ads, que no tiene dry run, Connect verifica cada nivel en la cuenta solo con lecturas.",
+    "title": "Validar un anuncio en 6 plataformas sin crearlo",
+    "tagline": "Valida el árbol campaña, conjunto y anuncio en Meta, Google, TikTok, LinkedIn, Pinterest o ChatGPT Ads con el mismo cuerpo del POST /ads, sin crear nada.",
+    "intro": "POST /ads/validate recibe exactamente el cuerpo de POST /ads y valida cada nivel sin crear nada en la cuenta del cliente. Descubres errores de campo, de página o de media antes de perder tiempo y antes de cualquier riesgo para el presupuesto. En TikTok Ads, que no tiene dry run, Connect verifica cada nivel en la cuenta solo con lecturas. En LinkedIn Ads, Pinterest Ads y ChatGPT Ads, que tampoco tienen dry run, Connect verifica cada nivel en la cuenta sin escribir.",
     "can": [
       "Validar el árbol completo (campaña, conjunto y anuncio) antes de crear.",
       "Validar un anuncio sobre una campaña y un conjunto existentes, pasando {\"id\": ...}.",
       "Recibir el resultado por nivel.",
       "Usar luego el mismo cuerpo en POST /ads, sin adaptar nada.",
       "Validar en Google Ads un anuncio Demand Gen o un grupo de recursos Performance Max, con el mismo cuerpo del POST /ads.",
-      "Validar en TikTok Ads un anuncio de video: campaña y grupo citados, objetivo, presupuesto entre niveles, meta, países, identidad, video y portada."
+      "Validar en TikTok Ads un anuncio de video: campaña y grupo citados, objetivo, presupuesto entre niveles, meta, países, identidad, video y portada.",
+      "Validar en LinkedIn Ads un anuncio de imagen única: página de empresa, ubicaciones e imagen.",
+      "Validar en Pinterest Ads una campaña de Tráfico con su grupo y su Pin: objetivo, presupuesto en la campaña, públicos, Pin y dueño.",
+      "Validar en ChatGPT Ads la cuenta, el nivel padre y la estrategia de puja, sin escribir."
     ],
     "rules": [
       "No crea nada en la cuenta del cliente y no registra operación.",
@@ -287,7 +302,10 @@
       "Los errores de campo responden 422 validation_error con errors y, en enums, supported_values.",
       "Usa solo la conexión de customer_integration, en la query, y comprueba que pertenece al cliente.",
       "En Google Ads el resultado viene por nivel, como en Meta Ads. En Performance Max no hay nivel ad: el grupo de recursos es el conjunto.",
-      "En TikTok Ads, cada nivel vuelve validated y la respuesta trae integration_dry_run: false. Lo que solo la creación revela, como un presupuesto por debajo del mínimo de TikTok, aparece en el POST /ads."
+      "En TikTok Ads, cada nivel vuelve validated y la respuesta trae integration_dry_run: false. Lo que solo la creación revela, como un presupuesto por debajo del mínimo de TikTok, aparece en el POST /ads.",
+      "En LinkedIn Ads, Pinterest Ads y ChatGPT Ads, la respuesta trae integration_dry_run: false: la red no tiene dry run, y la verificación se hace en la cuenta sin escribir.",
+      "En Pinterest Ads, un grupo que trae budget o schedule responde 409 budget_level_mismatch, como en la creación.",
+      "En ChatGPT Ads, un id de lugar o un file_id no tienen consulta por id, así que solo la creación real los rechaza. Con la marca de la cuenta rechazada, la ruta responde 422 ads_account_not_ready."
     ],
     "useCases": [
       {
@@ -319,16 +337,19 @@
     ]
   },
   "fr": {
-    "title": "Valider une annonce Meta Ads, Google Ads ou TikTok Ads sans la créer",
-    "tagline": "Validez l'arbre campagne, ensemble et annonce sur Meta Ads, Google Ads ou TikTok Ads avec le même corps que POST /ads, sans rien créer.",
-    "intro": "POST /ads/validate reçoit exactement le corps de POST /ads et valide chaque niveau sans rien créer dans le compte du client. Vous détectez les erreurs de champ, de page ou de média avant de perdre du temps et avant tout risque pour le budget. Sur TikTok Ads, qui n'a pas de dry run, Connect vérifie chaque niveau dans le compte par des lectures seulement.",
+    "title": "Valider une annonce sur 6 plateformes sans la créer",
+    "tagline": "Validez l'arbre campagne, ensemble et annonce sur Meta, Google, TikTok, LinkedIn, Pinterest ou ChatGPT Ads avec le même corps que POST /ads, sans rien créer.",
+    "intro": "POST /ads/validate reçoit exactement le corps de POST /ads et valide chaque niveau sans rien créer dans le compte du client. Vous détectez les erreurs de champ, de page ou de média avant de perdre du temps et avant tout risque pour le budget. Sur TikTok Ads, qui n'a pas de dry run, Connect vérifie chaque niveau dans le compte par des lectures seulement. Sur LinkedIn Ads, Pinterest Ads et ChatGPT Ads, qui n'ont pas non plus de dry run, Connect vérifie chaque niveau dans le compte sans écrire.",
     "can": [
       "Valider tout l'arbre (campagne, ensemble et annonce) avant de créer.",
       "Valider une annonce sur une campagne et un ensemble existants, en passant {\"id\": ...}.",
       "Obtenir le résultat par niveau.",
       "Réutiliser ensuite le même corps dans POST /ads, sans rien adapter.",
       "Valider sur Google Ads une annonce Demand Gen ou un groupe d'éléments Performance Max, avec le même corps que POST /ads.",
-      "Valider sur TikTok Ads une annonce vidéo : campagne et groupe cités, objectif, budget entre les niveaux, objectif d'optimisation, pays, identité, vidéo et couverture."
+      "Valider sur TikTok Ads une annonce vidéo : campagne et groupe cités, objectif, budget entre les niveaux, objectif d'optimisation, pays, identité, vidéo et couverture.",
+      "Valider sur LinkedIn Ads une annonce à image unique : page d'entreprise, lieux et image.",
+      "Valider sur Pinterest Ads une campagne Trafic avec son groupe et son Pin : objectif, budget sur la campagne, audiences, Pin et propriétaire.",
+      "Valider sur ChatGPT Ads le compte, le niveau parent et la stratégie d'enchère, sans écrire."
     ],
     "rules": [
       "Ne crée rien dans le compte du client et n'enregistre aucune opération.",
@@ -337,7 +358,10 @@
       "Les erreurs de champ renvoient 422 validation_error avec errors et, pour les enums, supported_values.",
       "N'utilise que la connexion de customer_integration, dans la query, et vérifie qu'elle appartient au client.",
       "Sur Google Ads, le résultat vient par niveau, comme sur Meta Ads. Performance Max n'a pas de niveau ad : le groupe d'éléments est l'ensemble.",
-      "Sur TikTok Ads, chaque niveau revient validated et la réponse porte integration_dry_run: false. Ce que seule la création révèle, comme un budget sous le minimum de TikTok, apparaît sur POST /ads."
+      "Sur TikTok Ads, chaque niveau revient validated et la réponse porte integration_dry_run: false. Ce que seule la création révèle, comme un budget sous le minimum de TikTok, apparaît sur POST /ads.",
+      "Sur LinkedIn Ads, Pinterest Ads et ChatGPT Ads, la réponse porte integration_dry_run: false : le réseau n'a pas de dry run, et la vérification se fait dans le compte sans écrire.",
+      "Sur Pinterest Ads, un groupe qui porte budget ou schedule répond 409 budget_level_mismatch, comme à la création.",
+      "Sur ChatGPT Ads, un id de lieu ou un file_id ne se consulte pas par id, donc seule la vraie création les refuse. Avec la marque du compte rejetée, la route répond 422 ads_account_not_ready."
     ],
     "useCases": [
       {
