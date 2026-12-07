@@ -4,9 +4,7 @@
 // The Connect price always comes from lib/pricing.ts.
 
 import { NATIVE_COUNT, TOOLKIT_COUNT } from "@/lib/catalog"
-import { BREAK_EVEN, CHEAPER_FROM } from "@/lib/articles/zernio-alternative"
-import { zernioPrice } from "@/lib/articles/unified-marketing-apis"
-import { PRICING, money, monthlyPrice } from "@/lib/pricing"
+import { FREE_CONNECTIONS, money, monthlyPrice, tierSentence } from "@/lib/pricing"
 import type { PlatformFaq } from "@/lib/plataformas"
 
 export const CHECKED_AT = "27/10/2026"
@@ -35,9 +33,9 @@ const CONNECT = {
   focus: "Métricas de marketing, CRM e e-commerce das contas dos seus clientes, dentro do seu produto. Também publica no Instagram e no Facebook e gerencia campanhas de Meta Ads.",
   tenants: "Sim. Seu sistema gera um link de conexão e o cliente autoriza as contas numa tela pronta do Connect.",
   brazil: "RD Station Marketing e CRM, Nuvemshop, Hotmart, Kiwify, Eduzz, Kommo, iFood, Magazord e Olist",
-  billing: "Em reais, com conexões incluídas no plano e valor fixo por conexão adicional",
+  billing: `Em reais, por conexão ativa: grátis até ${FREE_CONNECTIONS} conexões e, depois, preço por faixa, menor quanto mais conexões`,
   language: "Português, com documentação e suporte do time do Reportei",
-  trial: "15 dias grátis, sem cartão de crédito",
+  trial: `15 dias grátis, sem cartão de crédito. Depois, plano grátis com até ${FREE_CONNECTIONS} conexões, sem prazo`,
 }
 
 // Current product scope for the comparisons rechecked on 11/11/2026.
@@ -49,11 +47,7 @@ const CONNECT_CURRENT = {
   auth: "Integrações que usam o app Reportei dispensam um app próprio. Toolkits OAuth exigem o app do seu produto; outros modos usam as credenciais previstas no catálogo.",
 }
 
-// "R$ 299 por mês com 10 conexões e R$ 16 por conexão adicional", and the same in dollars.
-const priceLine = (currency: "BRL" | "USD") =>
-  `${money(currency, PRICING[currency].base, "pt")} por mês com ${PRICING[currency].included} conexões e ${money(currency, PRICING[currency].extra, "pt")} por conexão adicional`
-
-export const CONNECT_PRICE_PT = `${priceLine("BRL")}. Para contas de fora do Brasil, ${priceLine("USD")}.`
+export const CONNECT_PRICE_PT = `Grátis até ${FREE_CONNECTIONS} conexões. A partir da ${FREE_CONNECTIONS + 1}ª, ${tierSentence("BRL", "pt")}, por mês. Para contas de fora do Brasil, ${tierSentence("USD", "pt")}.`
 
 const usdAt = (accounts: number) => money("USD", monthlyPrice("USD", accounts), "pt")
 
@@ -122,7 +116,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
     whenConnect: [
       "Seu produto precisa reunir dados de mídia, CRM e e-commerce, incluindo plataformas usadas por empresas brasileiras.",
       "Você quer combinar métricas com posts, gestão de Meta Ads ou ações nos apps atendidos pelos toolkits.",
-      "Cobrança em reais, documentação e suporte em português são importantes para sua operação.",
+      "Cobrança em reais, sem adicional por mensagem ou anúncio, documentação e suporte em português são importantes para sua operação.",
     ],
     faq: [
       {
@@ -131,7 +125,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
       },
       {
         q: "O Reportei Connect custa menos que a Zernio?",
-        a: `Na tabela em dólar, sim, de ${CHEAPER_FROM} a ${BREAK_EVEN - 1} contas conectadas. Com 10 contas, o Connect custa ${usdAt(10)} por mês e a Zernio, US$ ${zernioPrice(10)}. Com 50, ${usdAt(50)} e US$ ${zernioPrice(50)}. Com 100, ${usdAt(100)} e US$ ${zernioPrice(100)}. A Zernio custa menos com 1 ou 2 contas, que são grátis, e acima de ${BREAK_EVEN} contas, quando a faixa de US$ 1 por conta alcança o Connect. Valores das páginas públicas em 01/12/2026, sem os adicionais da Zernio por mensagens e anúncios.`,
+        a: `Por conta conectada, as duas custam o mesmo na tabela em dólar: são grátis até 2 contas e cobram US$ 6, US$ 3 e US$ 1 por conta nas mesmas faixas. Com 10 contas, ${usdAt(10)} por mês; com 50, ${usdAt(50)}; com 100, ${usdAt(100)}. A diferença está no que vem por fora: a Zernio cobra à parte mensagens enviadas e anúncios gerenciados acima da franquia, e o Connect não cobra por chamada de API. Contas do Brasil pagam o Connect em reais. Valores das páginas públicas em 01/12/2026.`,
       },
       {
         q: "O Connect substitui todas as funções da Zernio?",

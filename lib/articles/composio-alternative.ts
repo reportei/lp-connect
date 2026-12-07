@@ -78,8 +78,8 @@ export const COMPOSIO_ALTERNATIVE: Article = {
         {
           table: [
             ["Scenario", "Reportei Connect", "Composio", "What decides"],
-            ["**Prototype or internal test** (1 to 5 accounts, few calls)", `15-day trial, then ${usd(5)}/mo`, "**$0/mo** on Hobby, inside the monthly cap", "**Composio** is free within its cap"],
-            ["**Early SaaS** (10 accounts)", `**${usd(10)}/mo**, any call volume`, "$29/mo on Pro, plus usage above the credit", "Similar entry price. Connect does not change with call volume"],
+            ["**Prototype or internal test** (1 to 5 accounts, few calls)", `15-day trial, then free up to ${CONNECT.free} accounts and ${usd(5)}/mo for 5`, "**$0/mo** on Hobby, inside the monthly cap", `Both free up to ${CONNECT.free} accounts. Above that, **Composio** is free within its cap`],
+            ["**Early SaaS** (10 accounts)", `**${usd(10)}/mo**, any call volume`, "$29/mo on Pro, plus usage above the credit", "**Composio** has the lower entry price. Connect does not change with call volume"],
             ["**Growing SaaS** (50 accounts, hourly syncs)", `**${usd(50)}/mo**, any call volume`, "$29/mo plus metered tool calls and managed app fees", "Your call volume per account"],
             ["**Scaling SaaS** (100 accounts)", `**${usd(100)}/mo**, any call volume`, "$29/mo plus metered tool calls and managed app fees", "Your call volume per account"],
             ["**Many accounts, few calls** (500 accounts, 10 calls each a month)", `${usd(500)}/mo`, "**$29/mo**: 5,000 calls fit inside the plan", "**Composio**, which bills calls, not accounts"],
@@ -146,7 +146,7 @@ export const COMPOSIO_ALTERNATIVE: Article = {
     },
     {
       q: "Does Reportei Connect offer a free trial?",
-      a: `Yes. A 15-day free trial with all ${CONNECT.total} platforms and no credit card.`,
+      a: `Yes. A 15-day free trial with all ${CONNECT.total} platforms and no credit card, then a free plan with up to ${CONNECT.free} connections and no end date.`,
     },
   ],
   sources: [

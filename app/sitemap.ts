@@ -9,7 +9,7 @@ import { absoluteUrl, languageAlternates } from "@/lib/seo"
 export const dynamic = "force-static"
 
 // Date of the last content change in the price page and the comparisons. Move it when one of them changes.
-const PARTIAL_PAGES_UPDATED = "2026-12-01"
+const PARTIAL_PAGES_UPDATED = "2026-12-07"
 const DATED: SitePage[] = ["pricing", "zernioAlternative", "composioAlternative", "ayrshareAlternative", "unifiedApisGuide"]
 const PRIORITY: Partial<Record<SitePage, number>> = { home: 1, pricing: 0.9, toolkits: 0.8, posts: 0.8, ads: 0.8, metrics: 0.8, llm: 0.8 }
 

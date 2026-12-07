@@ -7,7 +7,7 @@ import { FaqList, JsonLd } from "@/components/platform-page"
 import { appEmbedUrl, appUrl, localePath, pagePath as sitePagePath } from "@/lib/i18n"
 import { billingHelpUrl } from "@/lib/links"
 import { getMessages } from "@/lib/messages"
-import { PRICING, currencyFor } from "@/lib/pricing"
+import { currencyFor } from "@/lib/pricing"
 import { pricingPageText, type PricingLocale } from "@/lib/pricing-page"
 import { SITE_NAME, absoluteUrl, pageMetadata } from "@/lib/seo"
 
@@ -28,6 +28,10 @@ export function PricingPage({ locale }: { locale: PricingLocale }) {
   const home = absoluteUrl(localePath(locale, "/"))
   // Each language leads with its own currency.
   const amounts = (row: (typeof t.rows)[number]) => (locale === "pt" ? [row.brl, row.usd] : [row.usd, row.brl])
+  const tierPrices = (tier: (typeof t.tiers)[number]) =>
+    locale === "pt"
+      ? [t.tierPrice("BRL", tier.brl), t.tierPrice("USD", tier.usd)]
+      : [t.tierPrice("USD", tier.usd), t.tierPrice("BRL", tier.brl)]
 
   return (
     <div className="connect-page min-h-screen">
@@ -44,7 +48,7 @@ export function PricingPage({ locale }: { locale: PricingLocale }) {
               description: t.schemaDescription,
               offers: {
                 "@type": "Offer",
-                price: PRICING[currency].base.toFixed(2),
+                price: "0.00",
                 priceCurrency: currency,
                 url,
                 availability: "https://schema.org/InStock",
@@ -89,6 +93,36 @@ export function PricingPage({ locale }: { locale: PricingLocale }) {
 
         <section className="lp-section border-t">
           <div className="lp-container max-w-5xl">
+            <h2 className="lp-title mb-4">{t.tiersTitle}</h2>
+            <p className="mb-8 max-w-3xl leading-relaxed text-muted-foreground">{t.tiersCopy}</p>
+            <div className="mb-16 overflow-x-auto rounded-xl border">
+              <table className="w-full min-w-[560px] border-collapse text-left">
+                <thead className="bg-muted/60 text-sm">
+                  <tr>
+                    {t.tierColumns.map((column, i) => (
+                      <th key={column} scope="col" className={`px-5 py-4 font-semibold ${i > 0 ? "text-right" : ""}`}>
+                        {column}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {t.tiers.map((tier) => {
+                    const [first, second] = tierPrices(tier)
+                    return (
+                      <tr key={tier.from} className="border-t">
+                        <th scope="row" className="px-5 py-4 font-semibold">
+                          {t.tierRange(tier.from, tier.upTo)}
+                        </th>
+                        <td className="whitespace-nowrap px-5 py-4 text-right font-semibold">{first}</td>
+                        <td className="whitespace-nowrap px-5 py-4 text-right text-muted-foreground">{second}</td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+
             <h2 className="lp-title mb-4">{t.tableTitle}</h2>
             <p className="mb-8 max-w-3xl leading-relaxed text-muted-foreground">{t.tableCopy}</p>
             <div className="overflow-x-auto rounded-xl border">
@@ -111,15 +145,13 @@ export function PricingPage({ locale }: { locale: PricingLocale }) {
                           {t.connections(row.connections)}
                         </th>
                         <td className="whitespace-nowrap px-5 py-4 text-right font-semibold">
-                          {first}
-                          {t.perMonth}
+                          {row.free ? t.freePrice : `${first}${t.perMonth}`}
                         </td>
                         <td className="whitespace-nowrap px-5 py-4 text-right text-muted-foreground">
-                          {second}
-                          {t.perMonth}
+                          {row.free ? t.freePrice : `${second}${t.perMonth}`}
                         </td>
                         <td className="px-5 py-4 text-sm leading-relaxed text-muted-foreground">
-                          {row.extras > 0 ? t.extraRow(row.extras) : t.baseRow}
+                          {row.free ? t.freeRow : row.breakdown}
                         </td>
                       </tr>
                     )

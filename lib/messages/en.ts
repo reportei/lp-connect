@@ -1,13 +1,13 @@
 import type { Messages, Rich } from "@/lib/messages/pt"
-import { PRICING, money } from "@/lib/pricing"
+import { FREE_CONNECTIONS, money, paidTierPrices } from "@/lib/pricing"
 
 const num = (value: number) => value.toLocaleString("en-US")
 
 // The plan's price in this language's currency, from the single source in lib/pricing.ts.
 const price = {
-  base: money("USD", PRICING.USD.base),
-  extra: money("USD", PRICING.USD.extra),
-  included: PRICING.USD.included,
+  free: FREE_CONNECTIONS,
+  highest: money("USD", paidTierPrices("USD")[0]),
+  lowest: money("USD", paidTierPrices("USD").slice(-1)[0]),
 }
 
 export const en: Messages = {
@@ -314,7 +314,7 @@ export const en: Messages = {
   pricing: {
     eyebrow: "Plans and pricing",
     title: "Grow with your customers. Connect keeps up.",
-    copy: `Starting at ${price.base}/month with ${price.included} connections included and ${price.extra}/month per additional connection. No setup fee.`,
+    copy: `Free up to ${price.free} connections. Then ${price.highest} down to ${price.lowest} per connection a month: the more you connect, the less you pay. No setup fee.`,
     fullTable: "See full pricing breakdown",
     connectionLine: "1 connection = 1 connected account (e.g. an Instagram profile).",
     howWeBill: "How we bill",
@@ -371,14 +371,14 @@ export const en: Messages = {
       {
         q: () => "Is every integration included in the plan?",
         a: () => [
-          ["Yes. Today only native integration connections are counted, all at the same price."],
+          ["Yes. Every connection counts the same, on a native integration or a toolkit, at the same price."],
         ],
       },
       {
         q: () => "How is the bill calculated?",
         a: () => [
           [
-            `The plan costs ${price.base}/month with ${price.included} connections and ${price.extra}/month per additional connection. Full details are in `,
+            `Free up to ${price.free} connections. After that, each connection costs the price of the tier it falls in, from ${price.highest} down to ${price.lowest} a month. Full details are in `,
             { link: "billing", text: "How we bill" },
             ".",
           ],
@@ -387,7 +387,7 @@ export const en: Messages = {
       {
         q: () => "Can I try it without a credit card?",
         a: () => [
-          ["Yes. The trial lasts 15 days, with no credit card."],
+          [`Yes. The trial lasts 15 days, with no credit card. After that, the account stays free with up to ${price.free} working connections. To use more, you subscribe and pay for the number of connections.`],
         ],
       },
       {

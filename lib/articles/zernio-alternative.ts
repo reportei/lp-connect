@@ -1,8 +1,8 @@
 // /en/zernio-alternative
-// Zernio figures come from zernio.com/pricing and docs.zernio.com, read on the date in UPDATED. The price table and
-// the break-even point are calculated from the two rulers, so they follow a price change on either side.
+// Zernio figures come from zernio.com/pricing and docs.zernio.com, read on the date in UPDATED. The price table is
+// calculated from the two rulers, so it follows a price change on either side.
 
-import { breakEven, monthlyPrice, usd } from "@/lib/pricing"
+import { monthlyPrice, usd } from "@/lib/pricing"
 import { CONNECT, CONNECT_SOURCES, UPDATED } from "@/lib/articles/connect-facts"
 import { zernioPrice } from "@/lib/articles/unified-marketing-apis"
 import type { Article } from "@/lib/articles/types"
@@ -11,12 +11,14 @@ const z = (accounts: number) => `$${new Intl.NumberFormat("en-US").format(zernio
 const connect = (accounts: number) => monthlyPrice("USD", accounts)
 const percentLower = (low: number, high: number) => `${Math.round((1 - low / high) * 100)}% lower`
 
-// Where the Connect starts to cost less (Zernio's free tier wins below it) and where Zernio's $1 tier catches up.
-export const CHEAPER_FROM = (() => {
-  for (let accounts = 1; accounts < 500; accounts++) if (connect(accounts) < zernioPrice(accounts)) return accounts
-  return 0
-})()
-export const BREAK_EVEN = breakEven(zernioPrice, 100) ?? 0
+// The English and Portuguese pages say both rulers charge the same per account. If either ruler changes, the
+// build stops here instead of publishing that claim.
+export const SAME_ACCOUNT_PRICE = Array.from({ length: 1000 }, (_, i) => i + 1).every(
+  (accounts) => connect(accounts) === zernioPrice(accounts),
+)
+if (!SAME_ACCOUNT_PRICE) {
+  throw new Error("Reportei Connect and Zernio no longer charge the same per account: rewrite the price claims in lib/articles/zernio-alternative.ts and lib/alternativas.ts")
+}
 
 function row(accounts: number) {
   const ours = connect(accounts)
@@ -30,7 +32,6 @@ function row(accounts: number) {
   return [`**${accounts} accounts**`, `${usd(accounts)}/mo`, theirs === 0 ? "$0/mo" : `${z(accounts)}/mo`, winner]
 }
 
-const range = `${percentLower(connect(100), zernioPrice(100)).replace(" lower", "")} to ${percentLower(connect(10), zernioPrice(10))}`
 
 export const ZERNIO_ALTERNATIVE: Article = {
   path: "/en/zernio-alternative",
@@ -48,7 +49,7 @@ export const ZERNIO_ALTERNATIVE: Article = {
   ],
   lead: [
     `**Zernio** (formerly Late) is a developer API and hosted MCP built around social publishing on 12 networks, a unified inbox, messaging through WhatsApp, SMS, and voice, and ads management. **Reportei Connect** is a marketing API built around **normalized metrics from ${CONNECT.native} marketing, CRM, and e-commerce platforms**, plus **${CONNECT.toolkits} action toolkits**, social publishing, and ad creation on Meta, Google, and TikTok Ads.`,
-    "Choose Zernio when you need a unified inbox, SMS or voice, post scheduling, or hosted MCP today. Choose Reportei Connect when you need marketing, CRM, and e-commerce analytics across channels, Latin American platforms, or a lower price between 10 and 200 connected accounts.",
+    "Choose Zernio when you need a unified inbox, SMS or voice, post scheduling, or hosted MCP today. Choose Reportei Connect when you need marketing, CRM, and e-commerce analytics across channels, Latin American platforms, or a bill made only of connected accounts. Both charge the same per account.",
   ],
   sections: [
     {
@@ -65,7 +66,7 @@ export const ZERNIO_ALTERNATIVE: Article = {
             ["**CRM, e-commerce, and analytics metrics**", `Yes, ${CONNECT.native} native integrations, including HubSpot, Pipedrive, Kommo, Shopify, WooCommerce, GA4, Search Console, RD Station, Kiwify, and Hotmart`, "Social and ads analytics. Lists CRM integrations (HubSpot, Salesforce, HighLevel) and blog publishing (WordPress, Shopify, Wix, Webflow)"],
             ["**Hosted MCP server**", CONNECT.mcp, "Yes, at mcp.zernio.com"],
             ["**LatAm and Brazil platforms**", `Metrics from ${CONNECT.latamNative}. Toolkits for ${CONNECT.latamToolkits}`, "RD Station, Hotmart, Kiwify, and Kommo are not in its platform list"],
-            ["**Price from 10 to 100 accounts**", `**${usd(10)} to ${usd(100)} a month** (${CONNECT.extra} per connection above 10)`, `**${z(10)} to ${z(100)} a month** (2 free, $6 from 3 to 10, $3 from 11 to 100, $1 above)`],
+            ["**Price from 10 to 100 accounts**", `**${usd(10)} to ${usd(100)} a month** (${CONNECT.free} free, then ${CONNECT.tiers}). No charge per API call`, `**${z(10)} to ${z(100)} a month** (2 free, $6 from 3 to 10, $3 from 11 to 100, $1 above). Sent messages and managed ads above the allowance cost extra`],
           ],
         },
       ],
@@ -91,7 +92,7 @@ export const ZERNIO_ALTERNATIVE: Article = {
           list: [
             `**Normalized metrics across the marketing stack:** Reportei Connect returns metrics in one format from ${CONNECT.native} platforms, including Meta Ads, Google Ads, TikTok Ads, GA4, Google Search Console, HubSpot, Pipedrive, Kommo, Shopify, WooCommerce, and Nuvemshop.`,
             `**${CONNECT.toolkits} action toolkits beyond social:** the same API connects your product or agent to business, CRM, billing, and productivity apps.`,
-            `**A base price ${range} between 10 and 100 accounts:** Zernio charges $6 per account from 3 to 10 and $3 from 11 to 100. Reportei Connect costs less from **${CHEAPER_FROM} to ${BREAK_EVEN - 1} connected accounts**.`,
+            "**No metered add-ons on top of the account price:** both APIs charge the same per connected account. Zernio also bills sent messages above 10,000 a month and managed ads above 500; Reportei Connect has no charge per API call, message, or ad.",
             `**Brazilian and Latin American platforms, with billing in reais:** metrics from ${CONNECT.latamNative}, toolkits for ${CONNECT.latamToolkits}, billing in BRL for accounts in Brazil (${CONNECT.brl}), and support in Portuguese.`,
           ],
         },
@@ -105,10 +106,10 @@ export const ZERNIO_ALTERNATIVE: Article = {
           numeric: true,
           table: [
             ["Connected accounts", "Reportei Connect", "Zernio, account fees", "Lower cost"],
-            ...[2, 10, 50, 100, 200, BREAK_EVEN, 500].map(row),
+            ...[2, 10, 50, 100, 200, 500].map(row),
           ],
         },
-        { note: "Reportei Connect prices apply after the 15-day trial. Zernio's ruler is graduated: each price applies only to the accounts inside its band." },
+        { note: "Both rulers are graduated: each price applies only to the accounts inside its band." },
       ],
     },
     {
@@ -119,7 +120,6 @@ export const ZERNIO_ALTERNATIVE: Article = {
           list: [
             "Your product needs a **unified inbox for DMs and comments, WhatsApp, SMS, RCS, or voice**, or publishing to **TikTok, X, Bluesky, WordPress, or Webflow**.",
             "You need a **hosted MCP server** with write access today.",
-            `You are prototyping with 1 or 2 accounts on the free tier, or you run **more than ${BREAK_EVEN} social accounts**, where the $1 tier costs less than ${CONNECT.extra} per connection.`,
           ],
         },
       ],
@@ -132,7 +132,7 @@ export const ZERNIO_ALTERNATIVE: Article = {
           list: [
             `Your SaaS or agent needs **normalized metrics across ads, social, analytics, CRM, and e-commerce** (${CONNECT.native} native integrations), not only social posting and messaging.`,
             `You want **${CONNECT.toolkits} action toolkits** next to marketing data in the same API.`,
-            "You are growing between **10 and 200 connected accounts** and want a lower monthly cost with no metering per message or per active ad.",
+            "You want the account price to be the whole bill, with no metering per message or per active ad.",
             `You need Brazilian and Latin American platforms (${CONNECT.latamNative}) or billing in BRL.`,
           ],
         },
@@ -148,7 +148,7 @@ export const ZERNIO_ALTERNATIVE: Article = {
   faq: [
     {
       q: "Is Reportei Connect cheaper than Zernio?",
-      a: `For most early and mid-stage products, yes. Between ${CHEAPER_FROM} and ${BREAK_EVEN - 1} connected accounts, Reportei Connect (${CONNECT.price}) costs less than Zernio's account fees (${z(10)} at 10 accounts, ${z(50)} at 50, ${z(100)} at 100). Zernio costs less for 1 or 2 accounts, which are free, and above ${BREAK_EVEN} accounts, where its $1 tier catches up.`,
+      a: `On account fees, they cost the same: both are free up to 2 accounts and charge $6, $3, and $1 per account in the same bands (${usd(10)} a month at 10 accounts, ${usd(50)} at 50, ${usd(100)} at 100). The difference is what comes on top: Zernio meters sent messages above 10,000 a month and managed ads above 500, and Reportei Connect has no charge per API call.`,
     },
     {
       q: "Does Reportei Connect support WhatsApp, SMS, or a unified DM inbox like Zernio?",
@@ -164,7 +164,7 @@ export const ZERNIO_ALTERNATIVE: Article = {
     },
     {
       q: "How do the free options compare?",
-      a: `Zernio is free for up to 2 connected accounts, with no credit card. Reportei Connect has a 15-day free trial with all ${CONNECT.total} platforms and no credit card.`,
+      a: `Zernio is free for up to 2 connected accounts, with no credit card. Reportei Connect starts with a 15-day free trial with all ${CONNECT.total} platforms and no credit card, then stays free for up to ${CONNECT.free} connections with no end date.`,
     },
   ],
   sources: [
