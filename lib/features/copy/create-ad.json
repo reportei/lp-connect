@@ -298,7 +298,7 @@
   "pt": {
     "title": "Criar anúncio em 6 plataformas com um único POST",
     "tagline": "Crie o anúncio e a árvore acima dele no Meta, Google, TikTok, LinkedIn, Pinterest ou ChatGPT Ads com um POST. Tudo nasce pausado.",
-    "intro": "Um único POST /ads cria o anúncio e, se você quiser, a campanha e o conjunto acima dele. Cada nível usa um existente ({\"id\": ...}) ou descreve o novo. Se algo falhar no meio, o que foi criado é desfeito, e nada fica gastando. No Google Ads, o mesmo POST /ads cria anúncios Demand Gen e grupos de recursos Performance Max. No TikTok Ads, ele cria um anúncio de vídeo numa campanha de Tráfego, Alcance ou Visualizações de vídeo. No LinkedIn Ads, ele cria um anúncio de imagem única assinado por uma página da empresa. No Pinterest Ads, cria um anúncio com um Pin promovido numa campanha de Tráfego. No ChatGPT Ads, cria um anúncio de imagem numa campanha de Cliques ou Alcance.",
+    "intro": "Um único POST /ads cria o anúncio e, se você quiser, a campanha e o conjunto acima dele. Cada nível usa um existente ({\"id\": ...}) ou descreve o novo. Se algo falhar no meio, o que foi criado é desfeito, e nada fica gastando. No Google Ads, o mesmo POST /ads cria anúncios Demand Gen e grupos de recursos Performance Max. No TikTok Ads, ele cria um anúncio de vídeo numa campanha de Tráfego, Alcance ou Visualizações de vídeo. No LinkedIn Ads, ele cria um anúncio de imagem única assinado por uma página da empresa. No Pinterest Ads, cria um anúncio com um Pin promovido numa campanha de Tráfego. No ChatGPT Ads, cria um anúncio de imagem numa campanha de Tráfego ou Alcance.",
     "can": [
       "Criar campanha, conjunto e anúncio em uma só chamada.",
       "Reaproveitar uma campanha ou um conjunto existente passando {\"id\": ...}.",
@@ -311,7 +311,7 @@
       "No TikTok Ads, criar um anúncio de vídeo com capa, numa campanha de Tráfego, Alcance ou Visualizações de vídeo e num grupo de anúncios novos ou existentes, rodando como uma das contas do TikTok de GET /ads/tiktok_ads/identities.",
       "No LinkedIn Ads, criar um anúncio de imagem única, assinado por uma página da empresa de GET /ads/linkedin_ads/organizations, com campanha e conjunto novos ou existentes.",
       "No Pinterest Ads, promover um Pin de imagem da conta (de GET /ads/pinterest_ads/library) ou criar um Pin só de anúncio com POST /ads/pinterest_ads/media, numa campanha de Tráfego.",
-      "No ChatGPT Ads, criar um anúncio de imagem com título, texto e link, numa campanha de Cliques ou Alcance."
+      "No ChatGPT Ads, criar um anúncio de imagem com título, texto e link, numa campanha de Tráfego ou Alcance."
     ],
     "rules": [
       "Tudo é criado pausado. O status pedido é aplicado no último passo, depois que a árvore inteira existe.",
@@ -354,14 +354,14 @@
       },
       {
         "q": "Funciona em outras plataformas além do Meta Ads?",
-        "a": "Sim, em campanhas Demand Gen e Performance Max. O corpo é o mesmo POST /ads, com os campos do Google no bloco google_adwords. Na Performance Max, a resposta é o grupo de recursos, porque ela não tem anúncio. No TikTok Ads, em campanhas de Tráfego, Alcance e Visualizações de vídeo com um anúncio de vídeo, com os campos da TikTok no bloco tiktok_ads. No LinkedIn Ads, com um anúncio de imagem única, no objetivo Visita ao site. No Pinterest Ads, com um Pin promovido numa campanha de Tráfego. No ChatGPT Ads, com um anúncio de imagem em campanhas de Cliques ou Alcance. Cada um com os campos no seu bloco: linkedin_ads, pinterest_ads ou chatgpt_ads."
+        "a": "Sim, em campanhas Demand Gen e Performance Max. O corpo é o mesmo POST /ads, com os campos do Google no bloco google_adwords. Na Performance Max, a resposta é o grupo de recursos, porque ela não tem anúncio. No TikTok Ads, em campanhas de Tráfego, Alcance e Visualizações de vídeo com um anúncio de vídeo, com os campos da TikTok no bloco tiktok_ads. No LinkedIn Ads, com um anúncio de imagem única, no objetivo Visita ao site. No Pinterest Ads, com um Pin promovido numa campanha de Tráfego. No ChatGPT Ads, com um anúncio de imagem em campanhas de Tráfego ou Alcance. Cada um com os campos no seu bloco: linkedin_ads, pinterest_ads ou chatgpt_ads."
       }
     ]
   },
   "en": {
     "title": "Create an ad on 6 ad platforms with a single POST",
     "tagline": "Create the ad and the tree above it on Meta, Google, TikTok, LinkedIn, Pinterest or ChatGPT Ads with one POST. Everything starts paused.",
-    "intro": "A single POST /ads creates the ad and, if you want, the campaign and ad set above it. Each level uses an existing one ({\"id\": ...}) or describes the new one. If something fails midway, what was created is undone, so nothing is left spending. On Google Ads, the same POST /ads creates Demand Gen ads and Performance Max asset groups. On TikTok Ads, it creates a video ad in a Traffic, Reach or Video views campaign. On LinkedIn Ads, it creates a single-image ad signed by a company page. On Pinterest Ads, it creates an ad that promotes a Pin in a Traffic campaign. On ChatGPT Ads, it creates an image ad in a Clicks or Reach campaign.",
+    "intro": "A single POST /ads creates the ad and, if you want, the campaign and ad set above it. Each level uses an existing one ({\"id\": ...}) or describes the new one. If something fails midway, what was created is undone, so nothing is left spending. On Google Ads, the same POST /ads creates Demand Gen ads and Performance Max asset groups. On TikTok Ads, it creates a video ad in a Traffic, Reach or Video views campaign. On LinkedIn Ads, it creates a single-image ad signed by a company page. On Pinterest Ads, it creates an ad that promotes a Pin in a Traffic campaign. On ChatGPT Ads, it creates an image ad in a Traffic or Reach campaign.",
     "can": [
       "Create campaign, ad set and ad in one call.",
       "Reuse an existing campaign or ad set by passing {\"id\": ...}.",
@@ -374,7 +374,7 @@
       "On TikTok Ads, create a video ad with a cover, in a new or existing Traffic, Reach or Video views campaign and ad group, running as one of the TikTok accounts from GET /ads/tiktok_ads/identities.",
       "On LinkedIn Ads, create a single-image ad, signed by a company page from GET /ads/linkedin_ads/organizations, with new or existing campaign and ad set.",
       "On Pinterest Ads, promote an image Pin from the account (from GET /ads/pinterest_ads/library) or create an ad-only Pin with POST /ads/pinterest_ads/media, in a Traffic campaign.",
-      "On ChatGPT Ads, create an image ad with a headline, text and link, in a Clicks or Reach campaign."
+      "On ChatGPT Ads, create an image ad with a headline, text and link, in a Traffic or Reach campaign."
     ],
     "rules": [
       "Everything is created paused. The requested status is applied in the last step, after the whole tree exists.",
@@ -417,14 +417,14 @@
       },
       {
         "q": "Does it work on platforms other than Meta Ads?",
-        "a": "Yes, on Demand Gen and Performance Max campaigns. The body is the same POST /ads, with Google's fields in the google_adwords block. On Performance Max the response is the asset group, since it has no ads. On TikTok Ads, on Traffic, Reach and Video views campaigns with a video ad, with TikTok's fields in the tiktok_ads block. On LinkedIn Ads, with a single-image ad, on the Website visits objective. On Pinterest Ads, with a promoted Pin in a Traffic campaign. On ChatGPT Ads, with an image ad in Clicks or Reach campaigns. Each with its fields in its own block: linkedin_ads, pinterest_ads or chatgpt_ads."
+        "a": "Yes, on Demand Gen and Performance Max campaigns. The body is the same POST /ads, with Google's fields in the google_adwords block. On Performance Max the response is the asset group, since it has no ads. On TikTok Ads, on Traffic, Reach and Video views campaigns with a video ad, with TikTok's fields in the tiktok_ads block. On LinkedIn Ads, with a single-image ad, on the Website visits objective. On Pinterest Ads, with a promoted Pin in a Traffic campaign. On ChatGPT Ads, with an image ad in Traffic or Reach campaigns. Each with its fields in its own block: linkedin_ads, pinterest_ads or chatgpt_ads."
       }
     ]
   },
   "es": {
     "title": "Crear un anuncio en 6 plataformas con un solo POST",
     "tagline": "Crea el anuncio y el árbol por encima en Meta, Google, TikTok, LinkedIn, Pinterest o ChatGPT Ads con un POST. Todo nace pausado.",
-    "intro": "Un solo POST /ads crea el anuncio y, si quieres, la campaña y el conjunto que lo contienen. Cada nivel usa uno existente ({\"id\": ...}) o describe el nuevo. Si algo falla a mitad, lo creado se deshace y nada queda gastando. En Google Ads, el mismo POST /ads crea anuncios Demand Gen y grupos de recursos Performance Max. En TikTok Ads, crea un anuncio de video en una campaña de Tráfico, Alcance o Visualizaciones de video. En LinkedIn Ads, crea un anuncio de imagen única firmado por una página de empresa. En Pinterest Ads, crea un anuncio con un Pin promocionado en una campaña de Tráfico. En ChatGPT Ads, crea un anuncio de imagen en una campaña de Clics o Alcance.",
+    "intro": "Un solo POST /ads crea el anuncio y, si quieres, la campaña y el conjunto que lo contienen. Cada nivel usa uno existente ({\"id\": ...}) o describe el nuevo. Si algo falla a mitad, lo creado se deshace y nada queda gastando. En Google Ads, el mismo POST /ads crea anuncios Demand Gen y grupos de recursos Performance Max. En TikTok Ads, crea un anuncio de video en una campaña de Tráfico, Alcance o Visualizaciones de video. En LinkedIn Ads, crea un anuncio de imagen única firmado por una página de empresa. En Pinterest Ads, crea un anuncio con un Pin promocionado en una campaña de Tráfico. En ChatGPT Ads, crea un anuncio de imagen en una campaña de Tráfico o Alcance.",
     "can": [
       "Crear campaña, conjunto y anuncio en una sola llamada.",
       "Reutilizar una campaña o un conjunto existente pasando {\"id\": ...}.",
@@ -437,7 +437,7 @@
       "En TikTok Ads, crear un anuncio de video con portada, en una campaña de Tráfico, Alcance o Visualizaciones de video y un grupo de anuncios nuevos o existentes, que corre como una de las cuentas de TikTok de GET /ads/tiktok_ads/identities.",
       "En LinkedIn Ads, crear un anuncio de imagen única, firmado por una página de empresa de GET /ads/linkedin_ads/organizations, con campaña y conjunto nuevos o existentes.",
       "En Pinterest Ads, promocionar un Pin de imagen de la cuenta (de GET /ads/pinterest_ads/library) o crear un Pin solo de anuncio con POST /ads/pinterest_ads/media, en una campaña de Tráfico.",
-      "En ChatGPT Ads, crear un anuncio de imagen con título, texto y enlace, en una campaña de Clics o Alcance."
+      "En ChatGPT Ads, crear un anuncio de imagen con título, texto y enlace, en una campaña de Tráfico o Alcance."
     ],
     "rules": [
       "Todo se crea pausado. El status pedido se aplica en el último paso, cuando todo el árbol ya existe.",
@@ -480,14 +480,14 @@
       },
       {
         "q": "¿Funciona en otras plataformas además de Meta Ads?",
-        "a": "Sí, en campañas Demand Gen y Performance Max. El cuerpo es el mismo POST /ads, con los campos de Google en el bloque google_adwords. En Performance Max la respuesta es el grupo de recursos, porque no tiene anuncios. En TikTok Ads, en campañas de Tráfico, Alcance y Visualizaciones de video con un anuncio de video, con los campos de TikTok en el bloque tiktok_ads. En LinkedIn Ads, con un anuncio de imagen única, en el objetivo Visitas al sitio web. En Pinterest Ads, con un Pin promocionado en una campaña de Tráfico. En ChatGPT Ads, con un anuncio de imagen en campañas de Clics o Alcance. Cada uno con sus campos en su propio bloque: linkedin_ads, pinterest_ads o chatgpt_ads."
+        "a": "Sí, en campañas Demand Gen y Performance Max. El cuerpo es el mismo POST /ads, con los campos de Google en el bloque google_adwords. En Performance Max la respuesta es el grupo de recursos, porque no tiene anuncios. En TikTok Ads, en campañas de Tráfico, Alcance y Visualizaciones de video con un anuncio de video, con los campos de TikTok en el bloque tiktok_ads. En LinkedIn Ads, con un anuncio de imagen única, en el objetivo Visitas al sitio web. En Pinterest Ads, con un Pin promocionado en una campaña de Tráfico. En ChatGPT Ads, con un anuncio de imagen en campañas de Tráfico o Alcance. Cada uno con sus campos en su propio bloque: linkedin_ads, pinterest_ads o chatgpt_ads."
       }
     ]
   },
   "fr": {
     "title": "Créer une annonce sur 6 plateformes avec un seul POST",
     "tagline": "Créez l'annonce et l'arbre au-dessus sur Meta, Google, TikTok, LinkedIn, Pinterest ou ChatGPT Ads en un POST. Tout naît en pause.",
-    "intro": "Un seul POST /ads crée l'annonce et, si vous le souhaitez, la campagne et l'ensemble au-dessus. Chaque niveau utilise un niveau existant ({\"id\": ...}) ou décrit le nouveau. Si une étape échoue, ce qui a été créé est annulé et rien ne reste en train de dépenser. Sur Google Ads, le même POST /ads crée des annonces Demand Gen et des groupes d'éléments Performance Max. Sur TikTok Ads, il crée une annonce vidéo dans une campagne Trafic, Couverture ou Vues de vidéo. Sur LinkedIn Ads, il crée une annonce à image unique signée par une page d'entreprise. Sur Pinterest Ads, il crée une annonce qui promeut un Pin dans une campagne Trafic. Sur ChatGPT Ads, il crée une annonce image dans une campagne Clics ou Couverture.",
+    "intro": "Un seul POST /ads crée l'annonce et, si vous le souhaitez, la campagne et l'ensemble au-dessus. Chaque niveau utilise un niveau existant ({\"id\": ...}) ou décrit le nouveau. Si une étape échoue, ce qui a été créé est annulé et rien ne reste en train de dépenser. Sur Google Ads, le même POST /ads crée des annonces Demand Gen et des groupes d'éléments Performance Max. Sur TikTok Ads, il crée une annonce vidéo dans une campagne Trafic, Couverture ou Vues de vidéo. Sur LinkedIn Ads, il crée une annonce à image unique signée par une page d'entreprise. Sur Pinterest Ads, il crée une annonce qui promeut un Pin dans une campagne Trafic. Sur ChatGPT Ads, il crée une annonce image dans une campagne Trafic ou Couverture.",
     "can": [
       "Créer campagne, ensemble et annonce en un seul appel.",
       "Réutiliser une campagne ou un ensemble existant en passant {\"id\": ...}.",
@@ -500,7 +500,7 @@
       "Sur TikTok Ads, créer une annonce vidéo avec couverture, dans une campagne Trafic, Couverture ou Vues de vidéo et un groupe d'annonces nouveaux ou existants, diffusée sous l'un des comptes TikTok de GET /ads/tiktok_ads/identities.",
       "Sur LinkedIn Ads, créer une annonce à image unique, signée par une page d'entreprise de GET /ads/linkedin_ads/organizations, avec campagne et ensemble nouveaux ou existants.",
       "Sur Pinterest Ads, promouvoir un Pin image du compte (de GET /ads/pinterest_ads/library) ou créer un Pin réservé à l'annonce avec POST /ads/pinterest_ads/media, dans une campagne Trafic.",
-      "Sur ChatGPT Ads, créer une annonce image avec titre, texte et lien, dans une campagne Clics ou Couverture."
+      "Sur ChatGPT Ads, créer une annonce image avec titre, texte et lien, dans une campagne Trafic ou Couverture."
     ],
     "rules": [
       "Tout est créé en pause. Le status demandé est appliqué à la dernière étape, quand tout l'arbre existe.",
@@ -543,7 +543,7 @@
       },
       {
         "q": "Est-ce que ça fonctionne sur d'autres plateformes que Meta Ads ?",
-        "a": "Oui, sur les campagnes Demand Gen et Performance Max. Le corps est le même POST /ads, avec les champs de Google dans le bloc google_adwords. Sur Performance Max, la réponse est le groupe d'éléments, car il n'y a pas d'annonce. Sur TikTok Ads, sur les campagnes Trafic, Couverture et Vues de vidéo avec une annonce vidéo, avec les champs de TikTok dans le bloc tiktok_ads. Sur LinkedIn Ads, avec une annonce à image unique, sur l'objectif Visites du site web. Sur Pinterest Ads, avec un Pin promu dans une campagne Trafic. Sur ChatGPT Ads, avec une annonce image dans des campagnes Clics ou Couverture. Chacun avec ses champs dans son propre bloc : linkedin_ads, pinterest_ads ou chatgpt_ads."
+        "a": "Oui, sur les campagnes Demand Gen et Performance Max. Le corps est le même POST /ads, avec les champs de Google dans le bloc google_adwords. Sur Performance Max, la réponse est le groupe d'éléments, car il n'y a pas d'annonce. Sur TikTok Ads, sur les campagnes Trafic, Couverture et Vues de vidéo avec une annonce vidéo, avec les champs de TikTok dans le bloc tiktok_ads. Sur LinkedIn Ads, avec une annonce à image unique, sur l'objectif Visites du site web. Sur Pinterest Ads, avec un Pin promu dans une campagne Trafic. Sur ChatGPT Ads, avec une annonce image dans des campagnes Trafic ou Couverture. Chacun avec ses champs dans son propre bloc : linkedin_ads, pinterest_ads ou chatgpt_ads."
       }
     ]
   }
