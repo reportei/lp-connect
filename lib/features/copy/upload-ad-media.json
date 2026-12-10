@@ -172,8 +172,8 @@
       "No Google Ads, listar as imagens e os vídeos do YouTube que já estão na conta com GET /ads/google_adwords/library, com o asset_id, para não enviar de novo.",
       "No TikTok Ads, enviar o vídeo e a capa com POST /ads/tiktok_ads/media, acompanhar o vídeo com GET /ads/tiktok_ads/videos/{id} e listar o que a conta já tem com GET /ads/tiktok_ads/library.",
       "No LinkedIn Ads, enviar uma imagem JPEG ou PNG de até 5 MB, receber o image_urn e listar as imagens da conta com GET /ads/linkedin_ads/library.",
-      "No Pinterest Ads, enviar uma imagem, que vira um Pin só de anúncio, receber o pin_id e listar os Pins de imagem da conta com GET /ads/pinterest_ads/library.",
-      "No ChatGPT Ads, enviar por URL uma imagem de pelo menos 640 x 640 e receber o file_id."
+      "No Pinterest Ads, enviar uma imagem, que vira um Pin só de anúncio, receber o pin_id e listar os Pins de imagem que a conta pode promover com GET /ads/pinterest_ads/library.",
+      "No ChatGPT Ads, enviar uma imagem por URL e receber o file_id."
     ],
     "rules": [
       "O Idempotency-Key é obrigatório e vai sempre no header. Gere uma vez e reenvie a mesma chave nas tentativas. Repetir o mesmo pedido devolve 200 com Idempotent-Replay: true.",
@@ -183,8 +183,8 @@
       "O Connect não guarda o arquivo: guarde o hash ou o id do seu lado. Se um anúncio usar um vídeo ainda processando, a resposta é 409 ads_video_not_ready, e repetir com a mesma chave retoma.",
       "No Google Ads, um vídeo enviado por arquivo começa em processing, e GET /ads/google_adwords/videos/{id} diz quando fica ready e devolve o asset_id. O envio ao YouTube precisa terminar em 60 segundos: para um vídeo grande, publique no YouTube e mande o link.",
       "No TikTok Ads, a TikTok baixa o arquivo da URL. A imagem volta ready com o image_id; o vídeo começa em processing, e a TikTok costuma levar de 30 segundos a 5 minutos para deixá-lo ready.",
-      "No LinkedIn Ads, o Connect baixa a imagem (JPEG ou PNG, até 5 MB) e a guarda na biblioteca da conta, em nome da organização da conta. O anúncio só aceita uma imagem da página que o assina e já pronta; antes disso, a resposta é 422 image_not_ready.",
-      "No Pinterest Ads, a imagem cria um Pin só de anúncio, fora de qualquer board, e a resposta traz o pin_id, que o anúncio usa em ad.pinterest_ads.pin_id. Não há rota de status de vídeo.",
+      "No LinkedIn Ads, o Connect baixa a imagem (JPEG ou PNG, até 5 MB) e a guarda na biblioteca da conta, em nome da organização da conta, o que exige o papel de Administrator ou Sponsored Content Poster do membro conectado nessa página; sem ele, a resposta é 422 organization_role_required. O anúncio só aceita uma imagem da página que o assina e já pronta; antes disso, a resposta é 422 image_not_ready.",
+      "No Pinterest Ads, a imagem cria um Pin só de anúncio, fora de qualquer board, e a resposta traz o pin_id, que o anúncio usa em ad.pinterest_ads.pin_id. Criar o Pin exige as permissões pins:write e boards:write, mesmo fora de board: uma conexão feita sem elas responde 422 ads_integration_permission_denied até o cliente conectar de novo. Não há rota de status de vídeo.",
       "No ChatGPT Ads, o ChatGPT Ads busca a imagem na URL e responde o file_id. A API não lista arquivos, então não há /library."
     ],
     "useCases": [
@@ -231,8 +231,8 @@
       "On Google Ads, list the images and YouTube videos already in the account with GET /ads/google_adwords/library, with their asset_id, so you don't upload them again.",
       "On TikTok Ads, send the video and its cover with POST /ads/tiktok_ads/media, follow the video with GET /ads/tiktok_ads/videos/{id} and list what the account already has with GET /ads/tiktok_ads/library.",
       "On LinkedIn Ads, upload a JPEG or PNG image of up to 5 MB, get the image_urn and list the account's images with GET /ads/linkedin_ads/library.",
-      "On Pinterest Ads, upload an image, which becomes an ad-only Pin, get the pin_id and list the account's image Pins with GET /ads/pinterest_ads/library.",
-      "On ChatGPT Ads, upload by URL an image of at least 640 x 640 and get the file_id."
+      "On Pinterest Ads, upload an image, which becomes an ad-only Pin, get the pin_id and list the image Pins the account can promote with GET /ads/pinterest_ads/library.",
+      "On ChatGPT Ads, upload an image by URL and get the file_id."
     ],
     "rules": [
       "Idempotency-Key is required and always goes in the header. Generate it once and resend the same key on retries. Repeating the same request returns 200 with Idempotent-Replay: true.",
@@ -242,8 +242,8 @@
       "Connect does not store the file: keep the hash or id on your side. If an ad uses a video still processing, the response is 409 ads_video_not_ready, and retrying with the same key resumes.",
       "On Google Ads, a video uploaded as a file starts as processing, and GET /ads/google_adwords/videos/{id} says when it is ready and returns its asset_id. The upload to YouTube must finish within 60 seconds: for a large video, publish it on YouTube and send the link.",
       "On TikTok Ads, TikTok downloads the file from the URL. An image comes back ready with its image_id; a video starts in processing, and TikTok usually takes 30 seconds to 5 minutes to make it ready.",
-      "On LinkedIn Ads, Connect downloads the image (JPEG or PNG, up to 5 MB) and stores it in the account's library, under the account's organization. The ad only accepts an image from the page that signs it, and ready; before that, the answer is 422 image_not_ready.",
-      "On Pinterest Ads, the image creates an ad-only Pin, outside any board, and the response carries the pin_id, which the ad uses in ad.pinterest_ads.pin_id. There is no video status route.",
+      "On LinkedIn Ads, Connect downloads the image (JPEG or PNG, up to 5 MB) and stores it in the account's library, under the account's organization, which needs the connected member's Administrator or Sponsored Content Poster role on that page; without it, the answer is 422 organization_role_required. The ad only accepts an image from the page that signs it, and ready; before that, the answer is 422 image_not_ready.",
+      "On Pinterest Ads, the image creates an ad-only Pin, outside any board, and the response carries the pin_id, which the ad uses in ad.pinterest_ads.pin_id. Creating the Pin needs the pins:write and boards:write permissions, even outside a board: a connection made without them answers 422 ads_integration_permission_denied until the customer connects again. There is no video status route.",
       "On ChatGPT Ads, ChatGPT Ads fetches the image from the URL and answers the file_id. The API does not list files, so there is no /library."
     ],
     "useCases": [
@@ -290,8 +290,8 @@
       "En Google Ads, listar las imágenes y los videos de YouTube que ya están en la cuenta con GET /ads/google_adwords/library, con el asset_id, para no subirlos de nuevo.",
       "En TikTok Ads, enviar el video y la portada con POST /ads/tiktok_ads/media, seguir el video con GET /ads/tiktok_ads/videos/{id} y listar lo que la cuenta ya tiene con GET /ads/tiktok_ads/library.",
       "En LinkedIn Ads, enviar una imagen JPEG o PNG de hasta 5 MB, recibir el image_urn y listar las imágenes de la cuenta con GET /ads/linkedin_ads/library.",
-      "En Pinterest Ads, enviar una imagen, que se vuelve un Pin solo de anuncio, recibir el pin_id y listar los Pins de imagen de la cuenta con GET /ads/pinterest_ads/library.",
-      "En ChatGPT Ads, enviar por URL una imagen de al menos 640 x 640 y recibir el file_id."
+      "En Pinterest Ads, enviar una imagen, que se vuelve un Pin solo de anuncio, recibir el pin_id y listar los Pins de imagen que la cuenta puede promocionar con GET /ads/pinterest_ads/library.",
+      "En ChatGPT Ads, enviar una imagen por URL y recibir el file_id."
     ],
     "rules": [
       "Idempotency-Key es obligatorio y va siempre en el header. Genéralo una vez y reenvía la misma clave en los reintentos. Repetir el mismo pedido devuelve 200 con Idempotent-Replay: true.",
@@ -301,8 +301,8 @@
       "Connect no guarda el archivo: guarda el hash o el id de tu lado. Si un anuncio usa un video aún en procesamiento, la respuesta es 409 ads_video_not_ready, y repetir con la misma clave retoma.",
       "En Google Ads, un video subido como archivo empieza en processing, y GET /ads/google_adwords/videos/{id} indica cuándo queda ready y devuelve el asset_id. La subida a YouTube debe terminar en 60 segundos: para un video grande, publícalo en YouTube y envía el enlace.",
       "En TikTok Ads, TikTok descarga el archivo de la URL. La imagen vuelve ready con el image_id; el video empieza en processing, y TikTok suele tardar de 30 segundos a 5 minutos en dejarlo ready.",
-      "En LinkedIn Ads, Connect descarga la imagen (JPEG o PNG, hasta 5 MB) y la guarda en la biblioteca de la cuenta, a nombre de la organización de la cuenta. El anuncio solo acepta una imagen de la página que lo firma y ya lista; antes de eso, la respuesta es 422 image_not_ready.",
-      "En Pinterest Ads, la imagen crea un Pin solo de anuncio, fuera de cualquier board, y la respuesta trae el pin_id, que el anuncio usa en ad.pinterest_ads.pin_id. No hay ruta de estado de video.",
+      "En LinkedIn Ads, Connect descarga la imagen (JPEG o PNG, hasta 5 MB) y la guarda en la biblioteca de la cuenta, a nombre de la organización de la cuenta, lo que exige el rol de Administrator o Sponsored Content Poster del miembro conectado en esa página; sin él, la respuesta es 422 organization_role_required. El anuncio solo acepta una imagen de la página que lo firma y ya lista; antes de eso, la respuesta es 422 image_not_ready.",
+      "En Pinterest Ads, la imagen crea un Pin solo de anuncio, fuera de cualquier board, y la respuesta trae el pin_id, que el anuncio usa en ad.pinterest_ads.pin_id. Crear el Pin exige los permisos pins:write y boards:write, aun fuera de un board: una conexión hecha sin ellos responde 422 ads_integration_permission_denied hasta que el cliente vuelva a conectar. No hay ruta de estado de video.",
       "En ChatGPT Ads, ChatGPT Ads busca la imagen en la URL y responde el file_id. La API no lista archivos, así que no hay /library."
     ],
     "useCases": [
@@ -349,8 +349,8 @@
       "Sur Google Ads, lister les images et les vidéos YouTube déjà dans le compte avec GET /ads/google_adwords/library, avec l'asset_id, pour ne pas les renvoyer.",
       "Sur TikTok Ads, envoyer la vidéo et sa couverture avec POST /ads/tiktok_ads/media, suivre la vidéo avec GET /ads/tiktok_ads/videos/{id} et lister ce que le compte a déjà avec GET /ads/tiktok_ads/library.",
       "Sur LinkedIn Ads, envoyer une image JPEG ou PNG de 5 Mo maximum, récupérer l'image_urn et lister les images du compte avec GET /ads/linkedin_ads/library.",
-      "Sur Pinterest Ads, envoyer une image, qui devient un Pin réservé à l'annonce, récupérer le pin_id et lister les Pins image du compte avec GET /ads/pinterest_ads/library.",
-      "Sur ChatGPT Ads, envoyer par URL une image d'au moins 640 x 640 et récupérer le file_id."
+      "Sur Pinterest Ads, envoyer une image, qui devient un Pin réservé à l'annonce, récupérer le pin_id et lister les Pins image que le compte peut promouvoir avec GET /ads/pinterest_ads/library.",
+      "Sur ChatGPT Ads, envoyer une image par URL et récupérer le file_id."
     ],
     "rules": [
       "Idempotency-Key est obligatoire et va toujours dans le header. Générez-la une fois et renvoyez la même clé lors des nouvelles tentatives. Répéter la même requête renvoie 200 avec Idempotent-Replay: true.",
@@ -360,8 +360,8 @@
       "Connect ne stocke pas le fichier : conservez le hash ou l'id de votre côté. Si une annonce utilise une vidéo encore en traitement, la réponse est 409 ads_video_not_ready, et réessayer avec la même clé reprend.",
       "Sur Google Ads, une vidéo envoyée en fichier démarre en processing, et GET /ads/google_adwords/videos/{id} indique quand elle est ready et renvoie l'asset_id. L'envoi sur YouTube doit finir en 60 secondes : pour une grande vidéo, publiez-la sur YouTube et envoyez le lien.",
       "Sur TikTok Ads, TikTok télécharge le fichier depuis l'URL. Une image revient ready avec son image_id ; une vidéo commence en processing, et TikTok met en général de 30 secondes à 5 minutes à la rendre ready.",
-      "Sur LinkedIn Ads, Connect télécharge l'image (JPEG ou PNG, 5 Mo maximum) et la range dans la bibliothèque du compte, au nom de l'organisation du compte. L'annonce n'accepte qu'une image de la page qui la signe et déjà prête ; avant cela, la réponse est 422 image_not_ready.",
-      "Sur Pinterest Ads, l'image crée un Pin réservé à l'annonce, hors de tout board, et la réponse porte le pin_id, que l'annonce utilise dans ad.pinterest_ads.pin_id. Il n'y a pas de route de statut vidéo.",
+      "Sur LinkedIn Ads, Connect télécharge l'image (JPEG ou PNG, 5 Mo maximum) et la range dans la bibliothèque du compte, au nom de l'organisation du compte, ce qui exige le rôle Administrator ou Sponsored Content Poster du membre connecté sur cette page ; sans lui, la réponse est 422 organization_role_required. L'annonce n'accepte qu'une image de la page qui la signe et déjà prête ; avant cela, la réponse est 422 image_not_ready.",
+      "Sur Pinterest Ads, l'image crée un Pin réservé à l'annonce, hors de tout board, et la réponse porte le pin_id, que l'annonce utilise dans ad.pinterest_ads.pin_id. Créer l'Épingle exige les permissions pins:write et boards:write, même hors board : une connexion faite sans elles répond 422 ads_integration_permission_denied jusqu'à ce que le client se reconnecte. Il n'y a pas de route de statut vidéo.",
       "Sur ChatGPT Ads, ChatGPT Ads récupère l'image à l'URL et répond le file_id. L'API ne liste pas les fichiers, donc il n'y a pas de /library."
     ],
     "useCases": [

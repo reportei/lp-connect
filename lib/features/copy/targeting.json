@@ -121,8 +121,8 @@
       "Cache de 600 s por conexão. meta.cached e meta.cached_at dizem se veio do cache, e refresh=true ignora.",
       "No Google Ads, type aceita só geo e language, e o id é a constante de local ou de idioma do Google.",
       "No Google Ads, os resultados ainda não entram na criação: campanha e grupo nascem sem segmentação de local, idioma ou público.",
-      "No LinkedIn Ads, type aceita só geo (language não está disponível), e o id é o de local que linkedin_ads.location_ids espera.",
-      "No Pinterest Ads, type aceita geo (regiões), interest e language. O resultado de geo entra em pinterest_ads.regions e o de interest em pinterest_ads.interest_ids."
+      "No LinkedIn Ads, type aceita só geo (language não está disponível), e o id é o de local que linkedin_ads.location_ids espera. country_code é recusado com 422: a busca do LinkedIn não filtra por país.",
+      "No Pinterest Ads, type aceita geo (regiões, como BR-SP), interest (em qualquer nível, subinteresses incluídos) e language. O resultado de geo entra em pinterest_ads.regions e o de interest em pinterest_ads.interest_ids."
     ],
     "useCases": [
       {
@@ -175,8 +175,8 @@
       "Cached for 600 s per connection. meta.cached and meta.cached_at say whether it came from the cache, and refresh=true bypasses it.",
       "On Google Ads, type takes only geo and language, and the id is Google's location or language constant.",
       "On Google Ads, the results do not feed creation yet: campaigns and groups are created without location, language or audience targeting.",
-      "On LinkedIn Ads, type accepts only geo (language is not available), and the id is the location id that linkedin_ads.location_ids expects.",
-      "On Pinterest Ads, type accepts geo (regions), interest and language. The geo result goes into pinterest_ads.regions and the interest result into pinterest_ads.interest_ids."
+      "On LinkedIn Ads, type accepts only geo (language is not available), and the id is the location id that linkedin_ads.location_ids expects. country_code is refused with 422: LinkedIn's search has no country filter.",
+      "On Pinterest Ads, type accepts geo (regions, such as BR-SP), interest (at any level, subinterests included) and language. The geo result goes into pinterest_ads.regions and the interest result into pinterest_ads.interest_ids."
     ],
     "useCases": [
       {
@@ -229,8 +229,8 @@
       "Caché de 600 s por conexión. meta.cached y meta.cached_at indican si vino del caché, y refresh=true lo ignora.",
       "En Google Ads, type acepta solo geo y language, y el id es la constante de lugar o de idioma de Google.",
       "En Google Ads, los resultados todavía no entran en la creación: campaña y grupo se crean sin segmentación de lugar, idioma ni público.",
-      "En LinkedIn Ads, type acepta solo geo (language no está disponible), y el id es el de ubicación que espera linkedin_ads.location_ids.",
-      "En Pinterest Ads, type acepta geo (regiones), interest y language. El resultado de geo entra en pinterest_ads.regions y el de interest en pinterest_ads.interest_ids."
+      "En LinkedIn Ads, type acepta solo geo (language no está disponible), y el id es el de ubicación que espera linkedin_ads.location_ids. country_code se rechaza con 422: la búsqueda de LinkedIn no filtra por país.",
+      "En Pinterest Ads, type acepta geo (regiones, como BR-SP), interest (en cualquier nivel, subintereses incluidos) y language. El resultado de geo entra en pinterest_ads.regions y el de interest en pinterest_ads.interest_ids."
     ],
     "useCases": [
       {
@@ -283,8 +283,8 @@
       "Cache de 600 s par connexion. meta.cached et meta.cached_at indiquent si cela vient du cache, et refresh=true l'ignore.",
       "Sur Google Ads, type n'accepte que geo et language, et l'id est la constante de lieu ou de langue de Google.",
       "Sur Google Ads, les résultats n'alimentent pas encore la création : campagne et groupe sont créés sans ciblage de lieu, de langue ni d'audience.",
-      "Sur LinkedIn Ads, type accepte seulement geo (language n'est pas disponible), et l'id est l'id de lieu qu'attend linkedin_ads.location_ids.",
-      "Sur Pinterest Ads, type accepte geo (régions), interest et language. Le résultat de geo entre dans pinterest_ads.regions et celui de interest dans pinterest_ads.interest_ids."
+      "Sur LinkedIn Ads, type accepte seulement geo (language n'est pas disponible), et l'id est l'id de lieu qu'attend linkedin_ads.location_ids. country_code est refusé avec 422 : la recherche de LinkedIn ne filtre pas par pays.",
+      "Sur Pinterest Ads, type accepte geo (régions, comme BR-SP), interest (à tout niveau, sous-intérêts compris) et language. Le résultat de geo entre dans pinterest_ads.regions et celui de interest dans pinterest_ads.interest_ids."
     ],
     "useCases": [
       {

@@ -179,7 +179,7 @@
       "Usar o mesmo corpo depois no POST /ads, sem adaptar nada.",
       "Validar no Google Ads um anúncio Demand Gen ou um grupo de recursos Performance Max, com o mesmo corpo do POST /ads.",
       "Validar no TikTok Ads um anúncio de vídeo: campanha e grupo citados, objetivo, orçamento entre os níveis, meta, países, identidade, vídeo e capa.",
-      "Validar no LinkedIn Ads um anúncio de imagem única: página da empresa, locais e imagem.",
+      "Validar no LinkedIn Ads um anúncio de imagem única: página da empresa (com o papel do membro conectado nela), locais e imagem.",
       "Validar no Pinterest Ads uma campanha de Tráfego com seu grupo e seu Pin: objetivo, orçamento na campanha, públicos, Pin e dono.",
       "Validar no ChatGPT Ads a conta, o nível pai e a estratégia de lance, sem escrever."
     ],
@@ -193,7 +193,7 @@
       "No TikTok Ads, cada nível volta validated e a resposta traz integration_dry_run: false. O que só a criação revela, como um orçamento abaixo do mínimo da TikTok, aparece no POST /ads.",
       "No LinkedIn Ads, no Pinterest Ads e no ChatGPT Ads, a resposta traz integration_dry_run: false: a rede não tem dry run, e a conferência é feita na conta sem escrever.",
       "No Pinterest Ads, um grupo que traz budget ou schedule responde 409 budget_level_mismatch, como na criação.",
-      "No ChatGPT Ads, um id de lugar ou um file_id não têm consulta por id, então só a criação real os recusa. Com a marca da conta rejeitada, a rota responde 422 ads_account_not_ready."
+      "No ChatGPT Ads, um id de lugar ou um file_id não têm consulta por id, então só a criação real os recusa, como recusa um orçamento abaixo do mínimo da moeda (25 por dia em BRL), com 422 budget_below_minimum. Com a marca da conta rejeitada, a rota responde 422 ads_account_not_ready."
     ],
     "useCases": [
       {
@@ -235,7 +235,7 @@
       "Reuse the same body later in POST /ads, with no changes.",
       "Validate a Demand Gen ad or a Performance Max asset group on Google Ads, with the same body as POST /ads.",
       "Validate a video ad on TikTok Ads: the campaign and ad group named, objective, budget across levels, goal, countries, identity, video and cover.",
-      "Validate a single-image ad on LinkedIn Ads: company page, locations and image.",
+      "Validate a single-image ad on LinkedIn Ads: company page (with the connected member's role on it), locations and image.",
       "Validate a Traffic campaign on Pinterest Ads with its ad group and its Pin: objective, budget on the campaign, audiences, Pin and owner.",
       "Validate the account, the parent level and the bid strategy on ChatGPT Ads, without writing."
     ],
@@ -249,7 +249,7 @@
       "On TikTok Ads, every level comes back validated and the response carries integration_dry_run: false. What only creating reveals, such as a budget below TikTok's minimum, shows up on POST /ads.",
       "On LinkedIn Ads, Pinterest Ads and ChatGPT Ads, the response carries integration_dry_run: false: the network has no dry run, and the check is made against the account without writing.",
       "On Pinterest Ads, an ad group that carries budget or schedule answers 409 budget_level_mismatch, as on creation.",
-      "On ChatGPT Ads, a location id or a file_id cannot be looked up by id, so only the real creation refuses them. With the account's brand rejected, the route answers 422 ads_account_not_ready."
+      "On ChatGPT Ads, a location id or a file_id cannot be looked up by id, so only the real creation refuses them, as it does a budget below the currency's minimum (25 a day in BRL), with 422 budget_below_minimum. With the account's brand rejected, the route answers 422 ads_account_not_ready."
     ],
     "useCases": [
       {
@@ -291,7 +291,7 @@
       "Usar luego el mismo cuerpo en POST /ads, sin adaptar nada.",
       "Validar en Google Ads un anuncio Demand Gen o un grupo de recursos Performance Max, con el mismo cuerpo del POST /ads.",
       "Validar en TikTok Ads un anuncio de video: campaña y grupo citados, objetivo, presupuesto entre niveles, meta, países, identidad, video y portada.",
-      "Validar en LinkedIn Ads un anuncio de imagen única: página de empresa, ubicaciones e imagen.",
+      "Validar en LinkedIn Ads un anuncio de imagen única: página de empresa (con el rol del miembro conectado en ella), ubicaciones e imagen.",
       "Validar en Pinterest Ads una campaña de Tráfico con su grupo y su Pin: objetivo, presupuesto en la campaña, públicos, Pin y dueño.",
       "Validar en ChatGPT Ads la cuenta, el nivel padre y la estrategia de puja, sin escribir."
     ],
@@ -305,7 +305,7 @@
       "En TikTok Ads, cada nivel vuelve validated y la respuesta trae integration_dry_run: false. Lo que solo la creación revela, como un presupuesto por debajo del mínimo de TikTok, aparece en el POST /ads.",
       "En LinkedIn Ads, Pinterest Ads y ChatGPT Ads, la respuesta trae integration_dry_run: false: la red no tiene dry run, y la verificación se hace en la cuenta sin escribir.",
       "En Pinterest Ads, un grupo que trae budget o schedule responde 409 budget_level_mismatch, como en la creación.",
-      "En ChatGPT Ads, un id de lugar o un file_id no tienen consulta por id, así que solo la creación real los rechaza. Con la marca de la cuenta rechazada, la ruta responde 422 ads_account_not_ready."
+      "En ChatGPT Ads, un id de lugar o un file_id no tienen consulta por id, así que solo la creación real los rechaza, como rechaza un presupuesto por debajo del mínimo de la moneda (25 al día en BRL), con 422 budget_below_minimum. Con la marca de la cuenta rechazada, la ruta responde 422 ads_account_not_ready."
     ],
     "useCases": [
       {
@@ -347,7 +347,7 @@
       "Réutiliser ensuite le même corps dans POST /ads, sans rien adapter.",
       "Valider sur Google Ads une annonce Demand Gen ou un groupe d'éléments Performance Max, avec le même corps que POST /ads.",
       "Valider sur TikTok Ads une annonce vidéo : campagne et groupe cités, objectif, budget entre les niveaux, objectif d'optimisation, pays, identité, vidéo et couverture.",
-      "Valider sur LinkedIn Ads une annonce à image unique : page d'entreprise, lieux et image.",
+      "Valider sur LinkedIn Ads une annonce à image unique : page d'entreprise (avec le rôle du membre connecté sur elle), lieux et image.",
       "Valider sur Pinterest Ads une campagne Trafic avec son groupe et son Pin : objectif, budget sur la campagne, audiences, Pin et propriétaire.",
       "Valider sur ChatGPT Ads le compte, le niveau parent et la stratégie d'enchère, sans écrire."
     ],
@@ -361,7 +361,7 @@
       "Sur TikTok Ads, chaque niveau revient validated et la réponse porte integration_dry_run: false. Ce que seule la création révèle, comme un budget sous le minimum de TikTok, apparaît sur POST /ads.",
       "Sur LinkedIn Ads, Pinterest Ads et ChatGPT Ads, la réponse porte integration_dry_run: false : le réseau n'a pas de dry run, et la vérification se fait dans le compte sans écrire.",
       "Sur Pinterest Ads, un groupe qui porte budget ou schedule répond 409 budget_level_mismatch, comme à la création.",
-      "Sur ChatGPT Ads, un id de lieu ou un file_id ne se consulte pas par id, donc seule la vraie création les refuse. Avec la marque du compte rejetée, la route répond 422 ads_account_not_ready."
+      "Sur ChatGPT Ads, un id de lieu ou un file_id ne se consulte pas par id, donc seule la vraie création les refuse, comme elle refuse un budget sous le minimum de la devise (25 par jour en BRL), avec 422 budget_below_minimum. Avec la marque du compte rejetée, la route répond 422 ads_account_not_ready."
     ],
     "useCases": [
       {

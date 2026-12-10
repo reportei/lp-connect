@@ -183,7 +183,7 @@
       "No TikTok Ads, tiktok_ads.objective é traffic, reach ou video_views, e budget é opcional na campanha, diário ou total: com ele, a campanha reparte o orçamento entre os grupos (CBO), que não levam budget; o total exige schedule.end no grupo. facebook_ads também é recusado.",
       "No LinkedIn Ads, a campanha leva só name e status. Orçamento na campanha responde 422: o orçamento diário fica no conjunto.",
       "No Pinterest Ads, pinterest_ads.objective é traffic e budget é obrigatório, diário ou total (o total exige pinterest_ads.schedule.end): a campanha reparte o orçamento entre os grupos (CBO), que não levam budget nem agenda.",
-      "No ChatGPT Ads, chatgpt_ads.objective é clicks ou reach, e o budget fica sempre na campanha, diário ou vitalício, de pelo menos 1 na moeda da conta; agenda e lugar também são da campanha. Conversões não é aceito. Com a marca da conta rejeitada ou a conta suspensa, a rota responde 422 ads_account_not_ready."
+      "No ChatGPT Ads, chatgpt_ads.objective é clicks ou reach, e o budget fica sempre na campanha, diário ou vitalício, na moeda da conta; agenda e lugar também são da campanha. O ChatGPT Ads define o orçamento mínimo por moeda (25 por dia em BRL): abaixo dele, a rota responde 422 budget_below_minimum, com o mínimo na mensagem. Um país enviado em chatgpt_ads.countries volta como id em chatgpt_ads.location_ids. Conversões não é aceito. Com a marca da conta rejeitada ou a conta suspensa, a rota responde 422 ads_account_not_ready."
     ],
     "useCases": [
       {
@@ -245,7 +245,7 @@
       "On TikTok Ads, tiktok_ads.objective is traffic, reach or video_views, and budget is optional on the campaign, daily or lifetime: with it, the campaign shares the budget among its ad groups (CBO), which take no budget; lifetime needs schedule.end on the ad group. facebook_ads is refused too.",
       "On LinkedIn Ads, the campaign takes only name and status. A budget on the campaign answers 422: the daily budget lives on the ad set.",
       "On Pinterest Ads, pinterest_ads.objective is traffic and budget is required, daily or lifetime (lifetime requires pinterest_ads.schedule.end): the campaign shares the budget among its ad groups (CBO), which take no budget or schedule.",
-      "On ChatGPT Ads, chatgpt_ads.objective is clicks or reach, and the budget always lives on the campaign, daily or lifetime, at least 1 in the account's currency; schedule and location are also the campaign's. Conversions is not accepted. With the account's brand rejected or the account suspended, the route answers 422 ads_account_not_ready."
+      "On ChatGPT Ads, chatgpt_ads.objective is clicks or reach, and the budget always lives on the campaign, daily or lifetime, in the account's currency; schedule and location are also the campaign's. ChatGPT Ads sets the minimum budget by currency (25 a day in BRL): below it, the route answers 422 budget_below_minimum, with the minimum in the message. A country sent in chatgpt_ads.countries comes back as its id in chatgpt_ads.location_ids. Conversions is not accepted. With the account's brand rejected or the account suspended, the route answers 422 ads_account_not_ready."
     ],
     "useCases": [
       {
@@ -307,7 +307,7 @@
       "En TikTok Ads, tiktok_ads.objective es traffic, reach o video_views, y budget es opcional en la campaña, diario o total: con él, la campaña reparte el presupuesto entre los grupos (CBO), que no llevan budget; el total exige schedule.end en el grupo. facebook_ads también se rechaza.",
       "En LinkedIn Ads, la campaña lleva solo name y status. Un presupuesto en la campaña responde 422: el presupuesto diario queda en el conjunto.",
       "En Pinterest Ads, pinterest_ads.objective es traffic y budget es obligatorio, diario o total (el total exige pinterest_ads.schedule.end): la campaña reparte el presupuesto entre los grupos (CBO), que no llevan budget ni agenda.",
-      "En ChatGPT Ads, chatgpt_ads.objective es clicks o reach, y el budget queda siempre en la campaña, diario o vitalicio, de al menos 1 en la moneda de la cuenta; agenda y lugar también son de la campaña. Conversiones no se acepta. Con la marca de la cuenta rechazada o la cuenta suspendida, la ruta responde 422 ads_account_not_ready."
+      "En ChatGPT Ads, chatgpt_ads.objective es clicks o reach, y el budget queda siempre en la campaña, diario o vitalicio, en la moneda de la cuenta; agenda y lugar también son de la campaña. ChatGPT Ads define el presupuesto mínimo por moneda (25 al día en BRL): por debajo, la ruta responde 422 budget_below_minimum, con el mínimo en el mensaje. Un país enviado en chatgpt_ads.countries vuelve como id en chatgpt_ads.location_ids. Conversiones no se acepta. Con la marca de la cuenta rechazada o la cuenta suspendida, la ruta responde 422 ads_account_not_ready."
     ],
     "useCases": [
       {
@@ -369,7 +369,7 @@
       "Sur TikTok Ads, tiktok_ads.objective vaut traffic, reach ou video_views, et budget est facultatif sur la campagne, quotidien ou total : avec lui, la campagne répartit le budget entre ses groupes (CBO), qui ne prennent pas de budget ; le total exige schedule.end sur le groupe. facebook_ads est refusé aussi.",
       "Sur LinkedIn Ads, la campagne prend seulement name et status. Un budget sur la campagne répond 422 : le budget quotidien reste sur l'ensemble.",
       "Sur Pinterest Ads, pinterest_ads.objective vaut traffic et budget est obligatoire, quotidien ou total (le total exige pinterest_ads.schedule.end) : la campagne répartit le budget entre ses groupes (CBO), qui ne prennent ni budget ni calendrier.",
-      "Sur ChatGPT Ads, chatgpt_ads.objective vaut clicks ou reach, et le budget reste toujours sur la campagne, quotidien ou à vie, d'au moins 1 dans la devise du compte ; calendrier et lieu sont aussi ceux de la campagne. Conversions n'est pas accepté. Avec la marque du compte rejetée ou le compte suspendu, la route répond 422 ads_account_not_ready."
+      "Sur ChatGPT Ads, chatgpt_ads.objective vaut clicks ou reach, et le budget reste toujours sur la campagne, quotidien ou à vie, dans la devise du compte ; calendrier et lieu sont aussi ceux de la campagne. ChatGPT Ads fixe le budget minimum par devise (25 par jour en BRL) : en dessous, la route répond 422 budget_below_minimum, avec le minimum dans le message. Un pays envoyé dans chatgpt_ads.countries revient comme id dans chatgpt_ads.location_ids. Conversions n'est pas accepté. Avec la marque du compte rejetée ou le compte suspendu, la route répond 422 ads_account_not_ready."
     ],
     "useCases": [
       {
