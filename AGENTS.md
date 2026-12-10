@@ -49,7 +49,7 @@ O site tem 88 páginas no ar e indexadas, mais as duas de `/teste-gratuito` (`no
 
 O guia `/en/guides/unified-marketing-apis` e as páginas `/en/{composio,ayrshare,zernio}-alternative` são artigos em `lib/articles/*.ts`, renderizados por `components/article-page.tsx`. O texto aceita `**negrito**` e `[rótulo](url)`.
 
-- **O que se diz do Connect** fica em `lib/articles/connect-facts.ts`, para as quatro páginas não divergirem. Mercado Livre, Mercado Pago, Asaas e Conta Azul são toolkits, não métricas nativas. O Connect não tem servidor MCP hospedado nem agendamento de post. Em Ads, a criação vale para Meta, Google e TikTok; o resto da gestão é só Meta Ads.
+- **O que se diz do Connect** fica em `lib/articles/connect-facts.ts`, para as quatro páginas não divergirem. Mercado Livre, Mercado Pago, Asaas e Conta Azul são toolkits, não métricas nativas. O Connect não tem servidor MCP hospedado nem agendamento de post. Em Ads, a criação vale para Meta, Google, TikTok, LinkedIn, Pinterest e ChatGPT; o resto da gestão é só Meta Ads.
 - **O que se diz do concorrente** vem do site dele, lido na data de `UPDATED`. Antes de mudar um número, reler as páginas de `sources` e mover a data. Os totais da Zernio são calculados (`zernioPrice`). Hoje as duas réguas são iguais por conta, e as páginas da Zernio dizem isso: `SAME_ACCOUNT_PRICE` (`lib/articles/zernio-alternative.ts`) para o build se uma das duas mudar, para o texto ser reescrito.
 - A Composio tem duas páginas de preço; os planos Hobby e Pro são os de `composio.dev/pricing/platform`.
 

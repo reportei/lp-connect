@@ -54,7 +54,7 @@ export const UNIFIED_APIS_GUIDE: Article = {
               "Marketing metrics and actions inside SaaS products and AI agents",
               `Yes, ${CONNECT.native} native integrations in one format`,
               `Yes, ${CONNECT.publishingCount} networks`,
-              `${CONNECT.toolkits} toolkits, plus ad creation on Meta, Google, and TikTok Ads`,
+              `${CONNECT.toolkits} toolkits, plus ad creation on Meta, Google, TikTok, LinkedIn, Pinterest, and ChatGPT Ads`,
               "Hosted connection screen",
               `**${CONNECT.priceShort}**`,
               `15-day trial, no card, then free up to ${CONNECT.free} connections`,
@@ -194,7 +194,7 @@ export const UNIFIED_APIS_GUIDE: Article = {
         { h3: "1. Reportei Connect" },
         {
           list: [
-            `**What it does:** One API for SaaS products and AI agents to read normalized metrics from ${CONNECT.native} marketing, CRM, and e-commerce platforms, publish posts, create ads on Meta, Google, and TikTok Ads, and run actions in ${CONNECT.toolkits} more apps through toolkits. That is **${CONNECT.total} platforms** in one plan.`,
+            `**What it does:** One API for SaaS products and AI agents to read normalized metrics from ${CONNECT.native} marketing, CRM, and e-commerce platforms, publish posts, create ads on Meta, Google, TikTok, LinkedIn, Pinterest, and ChatGPT Ads, and run actions in ${CONNECT.toolkits} more apps through toolkits. That is **${CONNECT.total} platforms** in one plan.`,
             `**Best for:** SaaS products, agency platforms, and vertical AI agents that embed their customers' marketing accounts and want a predictable price per connection. It also covers platforms common in Brazil and Latin America: metrics from ${CONNECT.latamNative}, and toolkits for ${CONNECT.latamToolkits}.`,
             "**Known limits:** No unified inbox for comments and DMs, no SMS or voice, no post scheduling queue, and no hosted MCP server.",
             `**Docs:** [developers.reportei.com/connect](${CONNECT.docs})`,

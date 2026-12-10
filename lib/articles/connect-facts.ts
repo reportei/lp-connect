@@ -28,8 +28,8 @@ export const CONNECT = {
   latamNative: "RD Station, Kommo, Nuvemshop, Hotmart, Kiwify, Eduzz, and iFood",
   // Brazilian apps reached through toolkits (actions, not metrics).
   latamToolkits: "Mercado Livre, Mercado Pago, Asaas, and Conta Azul",
-  // Ads: campaigns, ad sets and ads are created on the three networks; the rest of the management is Meta Ads only.
-  ads: "Creates campaigns, ad sets, and ads on Meta Ads, Google Ads, and TikTok Ads. Pausing, budget edits, and duplication on Meta Ads",
+  // Ads: campaigns, ad sets and ads are created on the six networks; the rest of the management is Meta Ads only.
+  ads: "Creates campaigns, ad sets, and ads on Meta Ads, Google Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads, and ChatGPT Ads. Pausing, budget edits, and duplication on Meta Ads",
   auth: "Hosted connection screen. Native integrations run on Reportei's approved apps; OAuth toolkits use your own app credentials.",
   mcp: "No hosted MCP server. REST API with a public OpenAPI 3.1 specification.",
   scheduling: "No. The API publishes when you call it; the calendar stays in your app.",

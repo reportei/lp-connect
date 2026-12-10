@@ -80,7 +80,7 @@ export const ZERNIO_ALTERNATIVE: Article = {
             "**Messaging and telecom channels:** WhatsApp, Telegram, Discord, iMessage, LINE, WeChat, SMS and MMS, RCS, and phone numbers with voice, paid from a prepaid balance.",
             "**More publishing networks and scheduling queues:** publishing and scheduling on 12 social networks, including TikTok, X, Bluesky, and Google Business Profile, plus blogs on WordPress, Shopify, Wix, and Webflow.",
             "**A hosted MCP server:** an MCP endpoint at mcp.zernio.com for Claude, ChatGPT, and Cursor.",
-            "**Ads management on more networks:** Zernio lists Meta, Google, TikTok, LinkedIn, X, Pinterest, Reddit, Microsoft, and Amazon Ads, among others. Reportei Connect creates ads on Meta Ads, Google Ads, and TikTok Ads.",
+            "**Ads management on more networks:** Zernio lists Meta, Google, TikTok, LinkedIn, X, Pinterest, Reddit, Microsoft, and Amazon Ads, among others. Reportei Connect creates ads on Meta Ads, Google Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads, and ChatGPT Ads.",
           ],
         },
       ],
@@ -152,7 +152,7 @@ export const ZERNIO_ALTERNATIVE: Article = {
     },
     {
       q: "Does Reportei Connect support WhatsApp, SMS, or a unified DM inbox like Zernio?",
-      a: `It has no inbox, SMS, or phone numbers. Reportei Connect focuses on marketing, CRM, and e-commerce metrics from ${CONNECT.native} platforms, publishing to ${CONNECT.publishingCount} networks, ad creation on Meta, Google, and TikTok Ads, and ${CONNECT.toolkits} action toolkits, one of which sends WhatsApp messages. For unified inboxes, DMs, SMS, or voice, Zernio is built for that.`,
+      a: `It has no inbox, SMS, or phone numbers. Reportei Connect focuses on marketing, CRM, and e-commerce metrics from ${CONNECT.native} platforms, publishing to ${CONNECT.publishingCount} networks, ad creation on Meta, Google, TikTok, LinkedIn, Pinterest, and ChatGPT Ads, and ${CONNECT.toolkits} action toolkits, one of which sends WhatsApp messages. For unified inboxes, DMs, SMS, or voice, Zernio is built for that.`,
     },
     {
       q: "Does Reportei Connect schedule social media posts?",
