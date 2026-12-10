@@ -179,8 +179,8 @@
       "Usar o mesmo corpo depois no POST /ads, sem adaptar nada.",
       "Validar no Google Ads um anúncio Demand Gen ou um grupo de recursos Performance Max, com o mesmo corpo do POST /ads.",
       "Validar no TikTok Ads um anúncio de vídeo: campanha e grupo citados, objetivo, orçamento entre os níveis, meta, países, identidade, vídeo e capa.",
-      "Validar no LinkedIn Ads um anúncio de imagem única: página da empresa (com o papel do membro conectado nela), locais e imagem.",
-      "Validar no Pinterest Ads uma campanha de Tráfego com seu grupo e seu Pin: objetivo, orçamento na campanha, públicos, Pin e dono.",
+      "Validar no LinkedIn Ads um anúncio de imagem ou de vídeo: página da empresa (com o papel do membro conectado nela), locais, mídia e objetivo.",
+      "Validar no Pinterest Ads uma campanha de Tráfego, Alcance ou Visualizações de vídeo com seu grupo e seu Pin: objetivo, orçamento na campanha, públicos, Pin e dono.",
       "Validar no ChatGPT Ads a conta, o nível pai e a estratégia de lance, sem escrever."
     ],
     "rules": [
@@ -235,8 +235,8 @@
       "Reuse the same body later in POST /ads, with no changes.",
       "Validate a Demand Gen ad or a Performance Max asset group on Google Ads, with the same body as POST /ads.",
       "Validate a video ad on TikTok Ads: the campaign and ad group named, objective, budget across levels, goal, countries, identity, video and cover.",
-      "Validate a single-image ad on LinkedIn Ads: company page (with the connected member's role on it), locations and image.",
-      "Validate a Traffic campaign on Pinterest Ads with its ad group and its Pin: objective, budget on the campaign, audiences, Pin and owner.",
+      "Validate an image or video ad on LinkedIn Ads: company page (with the connected member's role on it), locations, media and objective.",
+      "Validate a Traffic, Reach or Video views campaign on Pinterest Ads with its ad group and its Pin: objective, budget on the campaign, audiences, Pin and owner.",
       "Validate the account, the parent level and the bid strategy on ChatGPT Ads, without writing."
     ],
     "rules": [
@@ -291,8 +291,8 @@
       "Usar luego el mismo cuerpo en POST /ads, sin adaptar nada.",
       "Validar en Google Ads un anuncio Demand Gen o un grupo de recursos Performance Max, con el mismo cuerpo del POST /ads.",
       "Validar en TikTok Ads un anuncio de video: campaña y grupo citados, objetivo, presupuesto entre niveles, meta, países, identidad, video y portada.",
-      "Validar en LinkedIn Ads un anuncio de imagen única: página de empresa (con el rol del miembro conectado en ella), ubicaciones e imagen.",
-      "Validar en Pinterest Ads una campaña de Tráfico con su grupo y su Pin: objetivo, presupuesto en la campaña, públicos, Pin y dueño.",
+      "Validar en LinkedIn Ads un anuncio de imagen o de video: página de empresa (con el rol del miembro conectado en ella), ubicaciones, archivo y objetivo.",
+      "Validar en Pinterest Ads una campaña de Tráfico, Alcance o Visualizaciones de video con su grupo y su Pin: objetivo, presupuesto en la campaña, públicos, Pin y dueño.",
       "Validar en ChatGPT Ads la cuenta, el nivel padre y la estrategia de puja, sin escribir."
     ],
     "rules": [
@@ -347,8 +347,8 @@
       "Réutiliser ensuite le même corps dans POST /ads, sans rien adapter.",
       "Valider sur Google Ads une annonce Demand Gen ou un groupe d'éléments Performance Max, avec le même corps que POST /ads.",
       "Valider sur TikTok Ads une annonce vidéo : campagne et groupe cités, objectif, budget entre les niveaux, objectif d'optimisation, pays, identité, vidéo et couverture.",
-      "Valider sur LinkedIn Ads une annonce à image unique : page d'entreprise (avec le rôle du membre connecté sur elle), lieux et image.",
-      "Valider sur Pinterest Ads une campagne Trafic avec son groupe et son Pin : objectif, budget sur la campagne, audiences, Pin et propriétaire.",
+      "Valider sur LinkedIn Ads une annonce image ou vidéo : page d'entreprise (avec le rôle du membre connecté sur elle), lieux, média et objectif.",
+      "Valider sur Pinterest Ads une campagne Trafic, Couverture ou Vues de vidéo avec son groupe et son Pin : objectif, budget sur la campagne, audiences, Pin et propriétaire.",
       "Valider sur ChatGPT Ads le compte, le niveau parent et la stratégie d'enchère, sans écrire."
     ],
     "rules": [

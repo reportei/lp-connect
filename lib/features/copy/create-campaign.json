@@ -134,10 +134,10 @@
       "type": "string",
       "required": false,
       "description": {
-        "pt": "Pinterest Ads: traffic, o único objetivo desta fase. O budget da campanha é obrigatório (CBO).",
-        "en": "Pinterest Ads: traffic, the only objective in this phase. The campaign budget is required (CBO).",
-        "es": "Pinterest Ads: traffic, el único objetivo de esta fase. El budget de la campaña es obligatorio (CBO).",
-        "fr": "Pinterest Ads : traffic, le seul objectif de cette phase. Le budget de la campagne est obligatoire (CBO)."
+        "en": "Pinterest Ads: traffic, reach or video_views. The campaign budget is required (CBO).",
+        "pt": "Pinterest Ads: traffic, reach ou video_views. O budget da campanha é obrigatório (CBO).",
+        "es": "Pinterest Ads: traffic, reach o video_views. El budget de la campaña es obligatorio (CBO).",
+        "fr": "Pinterest Ads : traffic, reach ou video_views. Le budget de la campagne est obligatoire (CBO)."
       }
     },
     {
@@ -155,7 +155,7 @@
   "pt": {
     "title": "Criar campanha em 6 plataformas de anúncios por API",
     "tagline": "Crie campanhas no Meta, Google, TikTok, Pinterest e ChatGPT Ads, e o grupo de campanhas no LinkedIn Ads, por uma API. Tudo nasce pausado.",
-    "intro": "Uma chamada cria a campanha na conta de anúncios que o cliente conectou, sem você implementar a API do Meta nem passar pela revisão de app. Você descreve objetivo e orçamento em um vocabulário único e o Connect cuida do token e da tradução. A campanha nasce pausada, então nada gasta até você ativar. No Google Ads, a mesma rota cria campanhas Demand Gen e Performance Max, com orçamento diário e estratégia de lance. No TikTok Ads, a rota cria campanhas de Tráfego, Alcance e Visualizações de vídeo, com orçamento diário ou total opcional: com ele, a campanha reparte o orçamento entre os grupos (CBO); sem ele, cada grupo de anúncios leva o seu. No LinkedIn Ads, a campanha do Connect é o grupo de campanhas, só com nome e status: o orçamento fica no conjunto. No Pinterest Ads, a rota cria campanhas de Tráfego com orçamento diário ou total e agenda, que os grupos dividem. No ChatGPT Ads, ela cria campanhas de Tráfego ou Alcance, com orçamento, agenda e lugar na campanha.",
+    "intro": "Uma chamada cria a campanha na conta de anúncios que o cliente conectou, sem você implementar a API do Meta nem passar pela revisão de app. Você descreve objetivo e orçamento em um vocabulário único e o Connect cuida do token e da tradução. A campanha nasce pausada, então nada gasta até você ativar. No Google Ads, a mesma rota cria campanhas Demand Gen e Performance Max, com orçamento diário e estratégia de lance. No TikTok Ads, a rota cria campanhas de Tráfego, Alcance e Visualizações de vídeo, com orçamento diário ou total opcional: com ele, a campanha reparte o orçamento entre os grupos (CBO); sem ele, cada grupo de anúncios leva o seu. No LinkedIn Ads, a campanha do Connect é o grupo de campanhas, só com nome e status: o objetivo e o orçamento ficam no conjunto. No Pinterest Ads, a rota cria campanhas de Tráfego, Alcance e Visualizações de vídeo com orçamento diário ou total e agenda, que os grupos dividem. No ChatGPT Ads, ela cria campanhas de Tráfego ou Alcance, com orçamento, agenda e lugar na campanha.",
     "can": [
       "Escolher o objetivo: awareness, traffic, engagement, leads, app_promotion ou sales.",
       "Definir o orçamento na campanha (CBO) ou deixá-lo para cada conjunto (ABO).",
@@ -168,7 +168,7 @@
       "No Google Ads, listar as ações de conversão ativas da conta com GET /ads/google_adwords/conversion-actions; o lance otimiza pelas que têm primary_for_goal.",
       "No TikTok Ads, criar uma campanha de Tráfego, Alcance ou Visualizações de vídeo com tiktok_ads.objective: traffic, reach ou video_views.",
       "No LinkedIn Ads, criar o grupo de campanhas (a campanha do Connect), só com nome e status, ou reaproveitar um existente.",
-      "No Pinterest Ads, criar uma campanha de Tráfego com pinterest_ads.objective: traffic, com orçamento diário ou total e agenda na campanha.",
+      "No Pinterest Ads, criar uma campanha de Tráfego, Alcance ou Visualizações de vídeo com pinterest_ads.objective: traffic, reach ou video_views, com orçamento diário ou total e agenda na campanha.",
       "No ChatGPT Ads, criar uma campanha de Tráfego ou Alcance com chatgpt_ads.objective: traffic ou reach, com orçamento, agenda e lugar.",
       "No ChatGPT Ads, conferir a conta e a revisão da marca com GET /ads/chatgpt_ads/account antes de criar."
     ],
@@ -182,7 +182,7 @@
       "No Google Ads, budget é obrigatório e só daily: o orçamento fica sempre na campanha. facebook_ads é recusado.",
       "No TikTok Ads, tiktok_ads.objective é traffic, reach ou video_views, e budget é opcional na campanha, diário ou total: com ele, a campanha reparte o orçamento entre os grupos (CBO), que não levam budget; o total exige schedule.end no grupo. facebook_ads também é recusado.",
       "No LinkedIn Ads, a campanha leva só name e status. Orçamento na campanha responde 422: o orçamento diário fica no conjunto.",
-      "No Pinterest Ads, pinterest_ads.objective é traffic e budget é obrigatório, diário ou total (o total exige pinterest_ads.schedule.end): a campanha reparte o orçamento entre os grupos (CBO), que não levam budget nem agenda.",
+      "No Pinterest Ads, pinterest_ads.objective é traffic, reach ou video_views (a conclusão de vídeo do Pinterest, que só promove vídeo) e budget é obrigatório, diário ou total (o total exige pinterest_ads.schedule.end): a campanha reparte o orçamento entre os grupos (CBO), que não levam budget nem agenda. O objetivo não muda depois.",
       "No ChatGPT Ads, chatgpt_ads.objective é traffic ou reach, e o budget fica sempre na campanha, diário ou vitalício, na moeda da conta; agenda e lugar também são da campanha. O ChatGPT Ads define o orçamento mínimo por moeda (25 por dia em BRL): abaixo dele, a rota responde 422 budget_below_minimum, com o mínimo na mensagem. Um país enviado em chatgpt_ads.countries volta como id em chatgpt_ads.location_ids. Conversões não é aceito. Com a marca da conta rejeitada ou a conta suspensa, a rota responde 422 ads_account_not_ready."
     ],
     "useCases": [
@@ -217,7 +217,7 @@
   "en": {
     "title": "Create a campaign on 6 ad platforms through one API",
     "tagline": "Create campaigns on Meta, Google, TikTok, Pinterest and ChatGPT Ads, and campaign groups on LinkedIn Ads, through one API. Everything starts paused.",
-    "intro": "One call creates the campaign in the ad account your client connected, with no Meta API integration to build and no app review. You describe objective and budget in a single vocabulary and Connect handles the token and the translation. The campaign is created paused, so nothing spends until you activate it. On Google Ads, the same route creates Demand Gen and Performance Max campaigns, with a daily budget and a bidding strategy. On TikTok Ads, the route creates Traffic, Reach and Video views campaigns, with an optional daily or lifetime budget: with it, the campaign shares the budget among its ad groups (CBO); without it, each ad group carries its own. On LinkedIn Ads, Connect's campaign is the campaign group, with only a name and a status: the budget lives on the ad set. On Pinterest Ads, the route creates Traffic campaigns with a daily or lifetime budget and a schedule that the ad groups share. On ChatGPT Ads, it creates Traffic or Reach campaigns, with the budget, schedule and location on the campaign.",
+    "intro": "One call creates the campaign in the ad account your client connected, with no Meta API integration to build and no app review. You describe objective and budget in a single vocabulary and Connect handles the token and the translation. The campaign is created paused, so nothing spends until you activate it. On Google Ads, the same route creates Demand Gen and Performance Max campaigns, with a daily budget and a bidding strategy. On TikTok Ads, the route creates Traffic, Reach and Video views campaigns, with an optional daily or lifetime budget: with it, the campaign shares the budget among its ad groups (CBO); without it, each ad group carries its own. On LinkedIn Ads, Connect's campaign is the campaign group, with only a name and a status: the objective and the budget live on the ad set. On Pinterest Ads, the route creates Traffic, Reach and Video views campaigns with a daily or lifetime budget and a schedule that the ad groups share. On ChatGPT Ads, it creates Traffic or Reach campaigns, with the budget, schedule and location on the campaign.",
     "can": [
       "Pick the objective: awareness, traffic, engagement, leads, app_promotion or sales.",
       "Set the budget on the campaign (CBO) or leave it to each ad set (ABO).",
@@ -230,7 +230,7 @@
       "On Google Ads, list the account's enabled conversion actions with GET /ads/google_adwords/conversion-actions; bidding optimizes for the ones with primary_for_goal.",
       "On TikTok Ads, create a Traffic, Reach or Video views campaign with tiktok_ads.objective: traffic, reach or video_views.",
       "On LinkedIn Ads, create the campaign group (Connect's campaign), with only a name and a status, or reuse an existing one.",
-      "On Pinterest Ads, create a Traffic campaign with pinterest_ads.objective: traffic, with a daily or lifetime budget and a schedule on the campaign.",
+      "On Pinterest Ads, create a Traffic, Reach or Video views campaign with pinterest_ads.objective: traffic, reach or video_views, with a daily or lifetime budget and a schedule on the campaign.",
       "On ChatGPT Ads, create a Traffic or Reach campaign with chatgpt_ads.objective: traffic or reach, with a budget, schedule and location.",
       "On ChatGPT Ads, check the account and the brand review with GET /ads/chatgpt_ads/account before creating."
     ],
@@ -244,7 +244,7 @@
       "On Google Ads, budget is required and daily only: the budget always lives on the campaign. facebook_ads is refused.",
       "On TikTok Ads, tiktok_ads.objective is traffic, reach or video_views, and budget is optional on the campaign, daily or lifetime: with it, the campaign shares the budget among its ad groups (CBO), which take no budget; lifetime needs schedule.end on the ad group. facebook_ads is refused too.",
       "On LinkedIn Ads, the campaign takes only name and status. A budget on the campaign answers 422: the daily budget lives on the ad set.",
-      "On Pinterest Ads, pinterest_ads.objective is traffic and budget is required, daily or lifetime (lifetime requires pinterest_ads.schedule.end): the campaign shares the budget among its ad groups (CBO), which take no budget or schedule.",
+      "On Pinterest Ads, pinterest_ads.objective is traffic, reach or video_views (Pinterest's video completion, which promotes video only) and budget is required, daily or lifetime (lifetime requires pinterest_ads.schedule.end): the campaign shares the budget among its ad groups (CBO), which take no budget or schedule. The objective does not change afterwards.",
       "On ChatGPT Ads, chatgpt_ads.objective is traffic or reach, and the budget always lives on the campaign, daily or lifetime, in the account's currency; schedule and location are also the campaign's. ChatGPT Ads sets the minimum budget by currency (25 a day in BRL): below it, the route answers 422 budget_below_minimum, with the minimum in the message. A country sent in chatgpt_ads.countries comes back as its id in chatgpt_ads.location_ids. Conversions is not accepted. With the account's brand rejected or the account suspended, the route answers 422 ads_account_not_ready."
     ],
     "useCases": [
@@ -279,7 +279,7 @@
   "es": {
     "title": "Crear campaña en 6 plataformas de anuncios con una API",
     "tagline": "Crea campañas en Meta, Google, TikTok, Pinterest y ChatGPT Ads, y el grupo de campañas en LinkedIn Ads, con una API. Todo nace pausado.",
-    "intro": "Una llamada crea la campaña en la cuenta de anuncios que el cliente conectó, sin implementar la API de Meta ni pasar por la revisión de app. Describes objetivo y presupuesto en un vocabulario único y Connect se encarga del token y de la traducción. La campaña nace pausada, así que nada gasta hasta que la actives. En Google Ads, la misma ruta crea campañas Demand Gen y Performance Max, con presupuesto diario y estrategia de puja. En TikTok Ads, la ruta crea campañas de Tráfico, Alcance y Visualizaciones de video, con presupuesto diario o total opcional: con él, la campaña reparte el presupuesto entre los grupos (CBO); sin él, cada grupo de anuncios lleva el suyo. En LinkedIn Ads, la campaña de Connect es el grupo de campañas, solo con nombre y estado: el presupuesto queda en el conjunto. En Pinterest Ads, la ruta crea campañas de Tráfico con presupuesto diario o total y agenda, que los grupos comparten. En ChatGPT Ads, crea campañas de Tráfico o Alcance, con presupuesto, agenda y lugar en la campaña.",
+    "intro": "Una llamada crea la campaña en la cuenta de anuncios que el cliente conectó, sin implementar la API de Meta ni pasar por la revisión de app. Describes objetivo y presupuesto en un vocabulario único y Connect se encarga del token y de la traducción. La campaña nace pausada, así que nada gasta hasta que la actives. En Google Ads, la misma ruta crea campañas Demand Gen y Performance Max, con presupuesto diario y estrategia de puja. En TikTok Ads, la ruta crea campañas de Tráfico, Alcance y Visualizaciones de video, con presupuesto diario o total opcional: con él, la campaña reparte el presupuesto entre los grupos (CBO); sin él, cada grupo de anuncios lleva el suyo. En LinkedIn Ads, la campaña de Connect es el grupo de campañas, solo con nombre y estado: el objetivo y el presupuesto quedan en el conjunto. En Pinterest Ads, la ruta crea campañas de Tráfico, Alcance y Visualizaciones de video con presupuesto diario o total y agenda, que los grupos comparten. En ChatGPT Ads, crea campañas de Tráfico o Alcance, con presupuesto, agenda y lugar en la campaña.",
     "can": [
       "Elegir el objetivo: awareness, traffic, engagement, leads, app_promotion o sales.",
       "Definir el presupuesto en la campaña (CBO) o dejarlo para cada conjunto (ABO).",
@@ -292,7 +292,7 @@
       "En Google Ads, listar las acciones de conversión activas de la cuenta con GET /ads/google_adwords/conversion-actions; la puja optimiza por las que tienen primary_for_goal.",
       "En TikTok Ads, crear una campaña de Tráfico, Alcance o Visualizaciones de video con tiktok_ads.objective: traffic, reach o video_views.",
       "En LinkedIn Ads, crear el grupo de campañas (la campaña de Connect), solo con nombre y estado, o reutilizar uno existente.",
-      "En Pinterest Ads, crear una campaña de Tráfico con pinterest_ads.objective: traffic, con presupuesto diario o total y agenda en la campaña.",
+      "En Pinterest Ads, crear una campaña de Tráfico, Alcance o Visualizaciones de video con pinterest_ads.objective: traffic, reach o video_views, con presupuesto diario o total y agenda en la campaña.",
       "En ChatGPT Ads, crear una campaña de Tráfico o Alcance con chatgpt_ads.objective: traffic o reach, con presupuesto, agenda y lugar.",
       "En ChatGPT Ads, consultar la cuenta y la revisión de la marca con GET /ads/chatgpt_ads/account antes de crear."
     ],
@@ -306,7 +306,7 @@
       "En Google Ads, budget es obligatorio y solo daily: el presupuesto va siempre en la campaña. facebook_ads se rechaza.",
       "En TikTok Ads, tiktok_ads.objective es traffic, reach o video_views, y budget es opcional en la campaña, diario o total: con él, la campaña reparte el presupuesto entre los grupos (CBO), que no llevan budget; el total exige schedule.end en el grupo. facebook_ads también se rechaza.",
       "En LinkedIn Ads, la campaña lleva solo name y status. Un presupuesto en la campaña responde 422: el presupuesto diario queda en el conjunto.",
-      "En Pinterest Ads, pinterest_ads.objective es traffic y budget es obligatorio, diario o total (el total exige pinterest_ads.schedule.end): la campaña reparte el presupuesto entre los grupos (CBO), que no llevan budget ni agenda.",
+      "En Pinterest Ads, pinterest_ads.objective es traffic, reach o video_views (la finalización de video de Pinterest, que solo promociona video) y budget es obligatorio, diario o total (el total exige pinterest_ads.schedule.end): la campaña reparte el presupuesto entre los grupos (CBO), que no llevan budget ni agenda. El objetivo no cambia después.",
       "En ChatGPT Ads, chatgpt_ads.objective es traffic o reach, y el budget queda siempre en la campaña, diario o vitalicio, en la moneda de la cuenta; agenda y lugar también son de la campaña. ChatGPT Ads define el presupuesto mínimo por moneda (25 al día en BRL): por debajo, la ruta responde 422 budget_below_minimum, con el mínimo en el mensaje. Un país enviado en chatgpt_ads.countries vuelve como id en chatgpt_ads.location_ids. Conversiones no se acepta. Con la marca de la cuenta rechazada o la cuenta suspendida, la ruta responde 422 ads_account_not_ready."
     ],
     "useCases": [
@@ -341,7 +341,7 @@
   "fr": {
     "title": "Créer une campagne sur 6 plateformes publicitaires via une API",
     "tagline": "Créez des campagnes sur Meta, Google, TikTok, Pinterest et ChatGPT Ads, et le groupe de campagnes sur LinkedIn Ads, via une API. Tout naît en pause.",
-    "intro": "Un appel crée la campagne dans le compte publicitaire que le client a connecté, sans implémenter l'API Meta ni passer par la revue d'app. Vous décrivez objectif et budget dans un vocabulaire unique et Connect gère le token et la traduction. La campagne est créée en pause : rien ne dépense avant que vous l'activiez. Sur Google Ads, la même route crée des campagnes Demand Gen et Performance Max, avec un budget quotidien et une stratégie d'enchères. Sur TikTok Ads, la route crée des campagnes Trafic, Couverture et Vues de vidéo, avec un budget quotidien ou total facultatif : avec lui, la campagne répartit le budget entre ses groupes (CBO) ; sans lui, chaque groupe d'annonces a le sien. Sur LinkedIn Ads, la campagne de Connect est le groupe de campagnes, avec seulement un nom et un statut : le budget reste sur l'ensemble. Sur Pinterest Ads, la route crée des campagnes Trafic avec un budget quotidien ou total et un calendrier que les groupes se partagent. Sur ChatGPT Ads, elle crée des campagnes Trafic ou Couverture, avec le budget, le calendrier et le lieu sur la campagne.",
+    "intro": "Un appel crée la campagne dans le compte publicitaire que le client a connecté, sans implémenter l'API Meta ni passer par la revue d'app. Vous décrivez objectif et budget dans un vocabulaire unique et Connect gère le token et la traduction. La campagne est créée en pause : rien ne dépense avant que vous l'activiez. Sur Google Ads, la même route crée des campagnes Demand Gen et Performance Max, avec un budget quotidien et une stratégie d'enchères. Sur TikTok Ads, la route crée des campagnes Trafic, Couverture et Vues de vidéo, avec un budget quotidien ou total facultatif : avec lui, la campagne répartit le budget entre ses groupes (CBO) ; sans lui, chaque groupe d'annonces a le sien. Sur LinkedIn Ads, la campagne de Connect est le groupe de campagnes, avec seulement un nom et un statut : l'objectif et le budget restent sur l'ensemble. Sur Pinterest Ads, la route crée des campagnes Trafic, Couverture et Vues de vidéo avec un budget quotidien ou total et un calendrier que les groupes se partagent. Sur ChatGPT Ads, elle crée des campagnes Trafic ou Couverture, avec le budget, le calendrier et le lieu sur la campagne.",
     "can": [
       "Choisir l'objectif : awareness, traffic, engagement, leads, app_promotion ou sales.",
       "Définir le budget sur la campagne (CBO) ou le laisser à chaque ensemble (ABO).",
@@ -354,7 +354,7 @@
       "Sur Google Ads, lister les actions de conversion actives du compte avec GET /ads/google_adwords/conversion-actions ; les enchères optimisent pour celles qui ont primary_for_goal.",
       "Sur TikTok Ads, créer une campagne Trafic, Couverture ou Vues de vidéo avec tiktok_ads.objective: traffic, reach ou video_views.",
       "Sur LinkedIn Ads, créer le groupe de campagnes (la campagne de Connect), avec seulement un nom et un statut, ou réutiliser un groupe existant.",
-      "Sur Pinterest Ads, créer une campagne Trafic avec pinterest_ads.objective : traffic, avec un budget quotidien ou total et un calendrier sur la campagne.",
+      "Sur Pinterest Ads, créer une campagne Trafic, Couverture ou Vues de vidéo avec pinterest_ads.objective : traffic, reach ou video_views, avec un budget quotidien ou total et un calendrier sur la campagne.",
       "Sur ChatGPT Ads, créer une campagne Trafic ou Couverture avec chatgpt_ads.objective : traffic ou reach, avec budget, calendrier et lieu.",
       "Sur ChatGPT Ads, vérifier le compte et la revue de la marque avec GET /ads/chatgpt_ads/account avant de créer."
     ],
@@ -368,7 +368,7 @@
       "Sur Google Ads, budget est obligatoire et uniquement daily : le budget est toujours sur la campagne. facebook_ads est refusé.",
       "Sur TikTok Ads, tiktok_ads.objective vaut traffic, reach ou video_views, et budget est facultatif sur la campagne, quotidien ou total : avec lui, la campagne répartit le budget entre ses groupes (CBO), qui ne prennent pas de budget ; le total exige schedule.end sur le groupe. facebook_ads est refusé aussi.",
       "Sur LinkedIn Ads, la campagne prend seulement name et status. Un budget sur la campagne répond 422 : le budget quotidien reste sur l'ensemble.",
-      "Sur Pinterest Ads, pinterest_ads.objective vaut traffic et budget est obligatoire, quotidien ou total (le total exige pinterest_ads.schedule.end) : la campagne répartit le budget entre ses groupes (CBO), qui ne prennent ni budget ni calendrier.",
+      "Sur Pinterest Ads, pinterest_ads.objective vaut traffic, reach ou video_views (la vidéo vue en entier de Pinterest, qui ne promeut que la vidéo) et budget est obligatoire, quotidien ou total (le total exige pinterest_ads.schedule.end) : la campagne répartit le budget entre ses groupes (CBO), qui ne prennent ni budget ni calendrier. L'objectif ne change pas ensuite.",
       "Sur ChatGPT Ads, chatgpt_ads.objective vaut traffic ou reach, et le budget reste toujours sur la campagne, quotidien ou à vie, dans la devise du compte ; calendrier et lieu sont aussi ceux de la campagne. ChatGPT Ads fixe le budget minimum par devise (25 par jour en BRL) : en dessous, la route répond 422 budget_below_minimum, avec le minimum dans le message. Un pays envoyé dans chatgpt_ads.countries revient comme id dans chatgpt_ads.location_ids. Conversions n'est pas accepté. Avec la marque du compte rejetée ou le compte suspendu, la route répond 422 ads_account_not_ready."
     ],
     "useCases": [
