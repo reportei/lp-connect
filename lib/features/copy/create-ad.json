@@ -376,7 +376,7 @@
       },
       {
         "q": "Funciona em outras plataformas além do Meta Ads?",
-        "a": "Sim, em campanhas Demand Gen e Performance Max. O corpo é o mesmo POST /ads, com os campos do Google no bloco google_adwords. Na Performance Max, a resposta é o grupo de recursos, porque ela não tem anúncio. No TikTok Ads, em campanhas de Tráfego, Alcance e Visualizações de vídeo com um anúncio de vídeo, com os campos da TikTok no bloco tiktok_ads. No LinkedIn Ads, com um anúncio de imagem ou de vídeo, nos objetivos Tráfego (Visita ao site, no LinkedIn), Alcance, Engajamento e Visualizações de vídeo. No Pinterest Ads, com um Pin de imagem ou de vídeo promovido em campanhas de Tráfego, Alcance e Visualizações de vídeo. No ChatGPT Ads, com um anúncio de imagem em campanhas de Tráfego ou Alcance. Cada um com os campos no seu bloco: linkedin_ads, pinterest_ads ou chatgpt_ads."
+        "a": "Sim. No Google Ads, em campanhas Demand Gen e Performance Max. O corpo é o mesmo POST /ads, com os campos do Google no bloco google_adwords. Na Performance Max, a resposta é o grupo de recursos, porque ela não tem anúncio. No TikTok Ads, em campanhas de Tráfego, Alcance e Visualizações de vídeo com um anúncio de vídeo, com os campos da TikTok no bloco tiktok_ads. No LinkedIn Ads, com um anúncio de imagem ou de vídeo, nos objetivos Tráfego (Visita ao site, no LinkedIn), Alcance, Engajamento e Visualizações de vídeo. No Pinterest Ads, com um Pin de imagem ou de vídeo promovido em campanhas de Tráfego, Alcance e Visualizações de vídeo. No ChatGPT Ads, com um anúncio de imagem em campanhas de Tráfego ou Alcance. Cada um com os campos no seu bloco: linkedin_ads, pinterest_ads ou chatgpt_ads."
       }
     ]
   },
@@ -439,7 +439,7 @@
       },
       {
         "q": "Does it work on platforms other than Meta Ads?",
-        "a": "Yes, on Demand Gen and Performance Max campaigns. The body is the same POST /ads, with Google's fields in the google_adwords block. On Performance Max the response is the asset group, since it has no ads. On TikTok Ads, on Traffic, Reach and Video views campaigns with a video ad, with TikTok's fields in the tiktok_ads block. On LinkedIn Ads, with an image or video ad, on the Traffic (Website visits, on LinkedIn), Reach, Engagement and Video views objectives. On Pinterest Ads, with a promoted image or video Pin in Traffic, Reach and Video views campaigns. On ChatGPT Ads, with an image ad in Traffic or Reach campaigns. Each with its fields in its own block: linkedin_ads, pinterest_ads or chatgpt_ads."
+        "a": "Yes. On Google Ads, with Demand Gen and Performance Max campaigns. The body is the same POST /ads, with Google's fields in the google_adwords block. On Performance Max the response is the asset group, since it has no ads. On TikTok Ads, on Traffic, Reach and Video views campaigns with a video ad, with TikTok's fields in the tiktok_ads block. On LinkedIn Ads, with an image or video ad, on the Traffic (Website visits, on LinkedIn), Reach, Engagement and Video views objectives. On Pinterest Ads, with a promoted image or video Pin in Traffic, Reach and Video views campaigns. On ChatGPT Ads, with an image ad in Traffic or Reach campaigns. Each with its fields in its own block: linkedin_ads, pinterest_ads or chatgpt_ads."
       }
     ]
   },
@@ -502,7 +502,7 @@
       },
       {
         "q": "¿Funciona en otras plataformas además de Meta Ads?",
-        "a": "Sí, en campañas Demand Gen y Performance Max. El cuerpo es el mismo POST /ads, con los campos de Google en el bloque google_adwords. En Performance Max la respuesta es el grupo de recursos, porque no tiene anuncios. En TikTok Ads, en campañas de Tráfico, Alcance y Visualizaciones de video con un anuncio de video, con los campos de TikTok en el bloque tiktok_ads. En LinkedIn Ads, con un anuncio de imagen o de video, en los objetivos Tráfico (Visitas al sitio web, en LinkedIn), Alcance, Interacción y Visualizaciones de video. En Pinterest Ads, con un Pin de imagen o de video promocionado en campañas de Tráfico, Alcance y Visualizaciones de video. En ChatGPT Ads, con un anuncio de imagen en campañas de Tráfico o Alcance. Cada uno con sus campos en su propio bloque: linkedin_ads, pinterest_ads o chatgpt_ads."
+        "a": "Sí. En Google Ads, en campañas Demand Gen y Performance Max. El cuerpo es el mismo POST /ads, con los campos de Google en el bloque google_adwords. En Performance Max la respuesta es el grupo de recursos, porque no tiene anuncios. En TikTok Ads, en campañas de Tráfico, Alcance y Visualizaciones de video con un anuncio de video, con los campos de TikTok en el bloque tiktok_ads. En LinkedIn Ads, con un anuncio de imagen o de video, en los objetivos Tráfico (Visitas al sitio web, en LinkedIn), Alcance, Interacción y Visualizaciones de video. En Pinterest Ads, con un Pin de imagen o de video promocionado en campañas de Tráfico, Alcance y Visualizaciones de video. En ChatGPT Ads, con un anuncio de imagen en campañas de Tráfico o Alcance. Cada uno con sus campos en su propio bloque: linkedin_ads, pinterest_ads o chatgpt_ads."
       }
     ]
   },
@@ -565,7 +565,7 @@
       },
       {
         "q": "Est-ce que ça fonctionne sur d'autres plateformes que Meta Ads ?",
-        "a": "Oui, sur les campagnes Demand Gen et Performance Max. Le corps est le même POST /ads, avec les champs de Google dans le bloc google_adwords. Sur Performance Max, la réponse est le groupe d'éléments, car il n'y a pas d'annonce. Sur TikTok Ads, sur les campagnes Trafic, Couverture et Vues de vidéo avec une annonce vidéo, avec les champs de TikTok dans le bloc tiktok_ads. Sur LinkedIn Ads, avec une annonce image ou vidéo, sur les objectifs Trafic (Visites du site web, sur LinkedIn), Couverture, Engagement et Vues de vidéo. Sur Pinterest Ads, avec un Pin image ou vidéo promu dans des campagnes Trafic, Couverture et Vues de vidéo. Sur ChatGPT Ads, avec une annonce image dans des campagnes Trafic ou Couverture. Chacun avec ses champs dans son propre bloc : linkedin_ads, pinterest_ads ou chatgpt_ads."
+        "a": "Oui. Sur Google Ads, avec les campagnes Demand Gen et Performance Max. Le corps est le même POST /ads, avec les champs de Google dans le bloc google_adwords. Sur Performance Max, la réponse est le groupe d'éléments, car il n'y a pas d'annonce. Sur TikTok Ads, sur les campagnes Trafic, Couverture et Vues de vidéo avec une annonce vidéo, avec les champs de TikTok dans le bloc tiktok_ads. Sur LinkedIn Ads, avec une annonce image ou vidéo, sur les objectifs Trafic (Visites du site web, sur LinkedIn), Couverture, Engagement et Vues de vidéo. Sur Pinterest Ads, avec un Pin image ou vidéo promu dans des campagnes Trafic, Couverture et Vues de vidéo. Sur ChatGPT Ads, avec une annonce image dans des campagnes Trafic ou Couverture. Chacun avec ses champs dans son propre bloc : linkedin_ads, pinterest_ads ou chatgpt_ads."
       }
     ]
   }

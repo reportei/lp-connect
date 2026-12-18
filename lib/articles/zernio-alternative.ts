@@ -48,7 +48,7 @@ export const ZERNIO_ALTERNATIVE: Article = {
     { name: "Zernio alternative", path: "/en/zernio-alternative" },
   ],
   lead: [
-    `**Zernio** (formerly Late) is a developer API and hosted MCP built around social publishing on 12 networks, a unified inbox, messaging through WhatsApp, SMS, and voice, and ads management. **Reportei Connect** is a marketing API built around **normalized metrics from ${CONNECT.native} marketing, CRM, and e-commerce platforms**, plus **${CONNECT.toolkits} action toolkits**, social publishing, and ad creation on Meta, Google, and TikTok Ads.`,
+    `**Zernio** (formerly Late) is a developer API and hosted MCP built around social publishing on 12 networks, a unified inbox, messaging through WhatsApp, SMS, and voice, and ads management. **Reportei Connect** is a marketing API built around **normalized metrics from ${CONNECT.native} marketing, CRM, and e-commerce platforms**, plus **${CONNECT.toolkits} action toolkits**, social publishing, and ad creation on Meta, Google, TikTok, LinkedIn, Pinterest, and ChatGPT Ads.`,
     "Choose Zernio when you need a unified inbox, SMS or voice, post scheduling, or hosted MCP today. Choose Reportei Connect when you need marketing, CRM, and e-commerce analytics across channels, Latin American platforms, or a bill made only of connected accounts. Both charge the same per account.",
   ],
   sections: [
