@@ -122,12 +122,56 @@
         "es": "En la respuesta, en TikTok Ads, para imagen: lo que el anuncio usa en tiktok_ads.cover_image_id.",
         "fr": "Dans la réponse, sur TikTok Ads, pour une image : ce que l'annonce utilise dans tiktok_ads.cover_image_id."
       }
+    },
+    {
+      "name": "image_urn",
+      "type": "string",
+      "required": false,
+      "description": {
+        "pt": "Na resposta, no LinkedIn Ads: o que o anúncio usa em ad.linkedin_ads.image_urn.",
+        "en": "In the response, on LinkedIn Ads: what the ad uses in ad.linkedin_ads.image_urn.",
+        "es": "En la respuesta, en LinkedIn Ads: lo que el anuncio usa en ad.linkedin_ads.image_urn.",
+        "fr": "Dans la réponse, sur LinkedIn Ads : ce que l'annonce utilise dans ad.linkedin_ads.image_urn."
+      }
+    },
+    {
+      "name": "video_urn",
+      "type": "string",
+      "required": false,
+      "description": {
+        "pt": "Na resposta, no LinkedIn Ads, só para vídeo: o que o anúncio usa em ad.linkedin_ads.video_urn. Também é o {id} de GET /ads/linkedin_ads/videos/{id}.",
+        "en": "In the response, on LinkedIn Ads, video only: what the ad uses in ad.linkedin_ads.video_urn. It is also the {id} of GET /ads/linkedin_ads/videos/{id}.",
+        "es": "En la respuesta, en LinkedIn Ads, solo video: lo que el anuncio usa en ad.linkedin_ads.video_urn. También es el {id} de GET /ads/linkedin_ads/videos/{id}.",
+        "fr": "Dans la réponse, sur LinkedIn Ads, vidéo uniquement : ce que l'annonce utilise dans ad.linkedin_ads.video_urn. C'est aussi l'{id} de GET /ads/linkedin_ads/videos/{id}."
+      }
+    },
+    {
+      "name": "pin_id",
+      "type": "string",
+      "required": false,
+      "description": {
+        "pt": "Na resposta, no Pinterest Ads: o Pin só de anúncio, que o anúncio usa em ad.pinterest_ads.pin_id.",
+        "en": "In the response, on Pinterest Ads: the ad-only Pin, which the ad uses in ad.pinterest_ads.pin_id.",
+        "es": "En la respuesta, en Pinterest Ads: el Pin solo de anuncio, que el anuncio usa en ad.pinterest_ads.pin_id.",
+        "fr": "Dans la réponse, sur Pinterest Ads : le Pin réservé à l'annonce, que l'annonce utilise dans ad.pinterest_ads.pin_id."
+      }
+    },
+    {
+      "name": "file_id",
+      "type": "string",
+      "required": false,
+      "description": {
+        "pt": "Na resposta, no ChatGPT Ads: o que o anúncio usa em ad.chatgpt_ads.file_id.",
+        "en": "In the response, on ChatGPT Ads: what the ad uses in ad.chatgpt_ads.file_id.",
+        "es": "En la respuesta, en ChatGPT Ads: lo que el anuncio usa en ad.chatgpt_ads.file_id.",
+        "fr": "Dans la réponse, sur ChatGPT Ads : ce que l'annonce utilise dans ad.chatgpt_ads.file_id."
+      }
     }
   ],
   "pt": {
-    "title": "Enviar imagem e vídeo para o Meta Ads, o Google Ads e o TikTok Ads",
-    "tagline": "Envie imagens e vídeos por URL para a conta do cliente no Meta Ads, no Google Ads ou no TikTok Ads e receba o que os anúncios usam para citá-los.",
-    "intro": "Uma chamada entrega uma imagem ou um vídeo, por URL, à conta de anúncios do cliente e devolve o que os anúncios usam para referenciar o arquivo: o hash da imagem ou o id do vídeo. Você envia uma vez e reaproveita em quantos anúncios quiser, sem implementar a API da Meta. No Google Ads, a rota é POST /ads/google_adwords/media e a resposta traz o asset_id. No TikTok Ads, a rota é POST /ads/tiktok_ads/media e a resposta traz o image_id da imagem ou o id do vídeo.",
+    "title": "Enviar imagens e vídeos para a conta de anúncios do cliente",
+    "tagline": "Envie imagens e vídeos por URL para a conta do cliente no Meta, Google, TikTok, LinkedIn, Pinterest ou ChatGPT Ads e receba o que o anúncio usa.",
+    "intro": "Uma chamada entrega uma imagem ou um vídeo, por URL, à conta de anúncios do cliente e devolve o que os anúncios usam para referenciar o arquivo: o hash da imagem ou o id do vídeo. Você envia uma vez e reaproveita em quantos anúncios quiser, sem implementar a API da Meta. No Google Ads, a rota é POST /ads/google_adwords/media e a resposta traz o asset_id. No TikTok Ads, a rota é POST /ads/tiktok_ads/media e a resposta traz o image_id da imagem ou o id do vídeo. No LinkedIn Ads, a rota é POST /ads/linkedin_ads/media e a resposta traz o image_urn da imagem ou o video_urn do vídeo. No Pinterest Ads, a rota é POST /ads/pinterest_ads/media: a imagem vira um Pin só de anúncio e volta com o pin_id, e o vídeo volta com o id. No ChatGPT Ads, a rota é POST /ads/chatgpt_ads/media e a resposta traz o file_id; ali só há imagem: vídeo responde 422 ads_unsupported_operation.",
     "can": [
       "Enviar uma imagem JPEG ou PNG por URL com POST /ads/facebook_ads/media e type: image, e receber o hash.",
       "Enviar um vídeo por URL com type: video e receber o id.",
@@ -137,7 +181,10 @@
       "No Google Ads, enviar uma imagem com POST /ads/google_adwords/media e receber o asset_id, já pronto.",
       "No Google Ads, importar um vídeo do YouTube pelo link, pronto na hora, ou enviar um arquivo de vídeo, que sobe para o YouTube como não listado.",
       "No Google Ads, listar as imagens e os vídeos do YouTube que já estão na conta com GET /ads/google_adwords/library, com o asset_id, para não enviar de novo.",
-      "No TikTok Ads, enviar o vídeo e a capa com POST /ads/tiktok_ads/media, acompanhar o vídeo com GET /ads/tiktok_ads/videos/{id} e listar o que a conta já tem com GET /ads/tiktok_ads/library."
+      "No TikTok Ads, enviar o vídeo e a capa com POST /ads/tiktok_ads/media, acompanhar o vídeo com GET /ads/tiktok_ads/videos/{id} e listar o que a conta já tem com GET /ads/tiktok_ads/library.",
+      "No LinkedIn Ads, enviar uma imagem JPEG ou PNG de até 5 MB, ou um vídeo MP4 de 75 KB a 500 MB e de 3 s a 30 min, receber o image_urn ou o video_urn, acompanhar o vídeo com GET /ads/linkedin_ads/videos/{id} e listar as imagens ou os vídeos da conta com GET /ads/linkedin_ads/library.",
+      "No Pinterest Ads, enviar uma imagem, que vira um Pin só de anúncio, e receber o pin_id, ou enviar um vídeo MP4, MOV ou M4V de até 2 GB e de 4 s a 15 min e acompanhá-lo com GET /ads/pinterest_ads/videos/{id}; listar os Pins de imagem ou de vídeo que a conta pode promover com GET /ads/pinterest_ads/library.",
+      "No ChatGPT Ads, enviar uma imagem por URL e receber o file_id."
     ],
     "rules": [
       "O Idempotency-Key é obrigatório e vai sempre no header. Gere uma vez e reenvie a mesma chave nas tentativas. Repetir o mesmo pedido devolve 200 com Idempotent-Replay: true.",
@@ -146,7 +193,10 @@
       "GET /ads/facebook_ads/videos/{id} só responde por vídeos que esta conta recebeu por POST /ads/facebook_ads/media. Qualquer outro id dá 404.",
       "O Connect não guarda o arquivo: guarde o hash ou o id do seu lado. Se um anúncio usar um vídeo ainda processando, a resposta é 409 ads_video_not_ready, e repetir com a mesma chave retoma.",
       "No Google Ads, um vídeo enviado por arquivo começa em processing, e GET /ads/google_adwords/videos/{id} diz quando fica ready e devolve o asset_id. O envio ao YouTube precisa terminar em 60 segundos: para um vídeo grande, publique no YouTube e mande o link.",
-      "No TikTok Ads, a TikTok baixa o arquivo da URL. A imagem volta ready com o image_id; o vídeo começa em processing, e a TikTok costuma levar de 30 segundos a 5 minutos para deixá-lo ready."
+      "No TikTok Ads, a TikTok baixa o arquivo da URL. A imagem volta ready com o image_id; o vídeo começa em processing, e a TikTok costuma levar de 30 segundos a 5 minutos para deixá-lo ready.",
+      "No LinkedIn Ads, o Connect baixa a imagem (JPEG ou PNG, até 5 MB) e a guarda na biblioteca da conta, em nome da organização da conta, o que exige o papel de Administrator ou Sponsored Content Poster do membro conectado nessa página; sem ele, a resposta é 422 organization_role_required. O anúncio só aceita uma imagem da página que o assina e já pronta; antes disso, a resposta é 422 image_not_ready. Um vídeo (MP4, de 75 KB a 500 MB, de 3 s a 30 min) sobe ao LinkedIn em partes dentro da chamada e volta processing; GET /ads/linkedin_ads/videos/{id} diz quando está ready. Abaixo de 75 KB a resposta é 422 video_url_too_small, e um upload que não termina a tempo responde 422 ads_video_upload_timeout.",
+      "No Pinterest Ads, a imagem cria um Pin só de anúncio, fora de qualquer board, e a resposta traz o pin_id, que o anúncio usa em ad.pinterest_ads.pin_id. Um vídeo (MP4, MOV ou M4V, até 2 GB, de 4 s a 15 min) sobe ao Pinterest dentro da chamada e volta processing com o id; quando GET /ads/pinterest_ads/videos/{id} disser ready, o anúncio o usa em ad.pinterest_ads.video_id, com uma capa, e o Connect o transforma num Pin só de anúncio. Um upload que não termina a tempo responde 422 ads_video_upload_timeout. Criar o Pin exige as permissões pins:write e boards:write, mesmo fora de board: uma conexão feita sem elas responde 422 ads_integration_permission_denied até o cliente conectar de novo.",
+      "No ChatGPT Ads, o ChatGPT Ads busca a imagem na URL e responde o file_id. A API não lista arquivos, então não há /library."
     ],
     "useCases": [
       {
@@ -168,8 +218,8 @@
         "a": "Sim. O vídeo começa em processing. Consulte GET /ads/facebook_ads/videos/{id} e use o id no anúncio quando o status for ready. Se usar antes, a resposta é 409 ads_video_not_ready e você repete com a mesma Idempotency-Key."
       },
       {
-        "q": "Funciona com o Google Ads e o TikTok Ads?",
-        "a": "Sim. Use POST /ads/google_adwords/media: a resposta traz o asset_id, que o anúncio do Google usa. Um link do YouTube é importado e já volta ready; outro vídeo sobe para o YouTube, não listado, e fica pronto quando GET /ads/google_adwords/videos/{id} disser ready. No TikTok Ads, use POST /ads/tiktok_ads/media: a capa volta com o image_id e o vídeo com o id, que o anúncio usa quando GET /ads/tiktok_ads/videos/{id} disser ready."
+        "q": "Funciona nas outras plataformas além do Meta Ads?",
+        "a": "Sim. Use POST /ads/google_adwords/media: a resposta traz o asset_id, que o anúncio do Google usa. Um link do YouTube é importado e já volta ready; outro vídeo sobe para o YouTube, não listado, e fica pronto quando GET /ads/google_adwords/videos/{id} disser ready. No TikTok Ads, use POST /ads/tiktok_ads/media: a capa volta com o image_id e o vídeo com o id, que o anúncio usa quando GET /ads/tiktok_ads/videos/{id} disser ready. No LinkedIn Ads, use POST /ads/linkedin_ads/media: a imagem volta com o image_urn e o vídeo com o video_urn, que o anúncio usa quando GET /ads/linkedin_ads/videos/{id} disser ready. No Pinterest Ads, use POST /ads/pinterest_ads/media: a imagem vira um Pin só de anúncio e volta com o pin_id, e o vídeo volta com o id, que o anúncio usa quando GET /ads/pinterest_ads/videos/{id} disser ready. No ChatGPT Ads, use POST /ads/chatgpt_ads/media: a resposta traz o file_id."
       },
       {
         "q": "O Connect guarda a imagem ou o vídeo?",
@@ -178,9 +228,9 @@
     ]
   },
   "en": {
-    "title": "Upload images and videos to Meta Ads, Google Ads and TikTok Ads",
-    "tagline": "Send images and videos by URL to the customer's Meta Ads, Google Ads or TikTok Ads account and get back what ads use to reference them.",
-    "intro": "One call delivers an image or a video, by URL, to the customer's ad account and returns what ads use to reference the file: the image hash or the video id. You upload once and reuse it in as many ads as you want, without implementing the Meta API. On Google Ads, the route is POST /ads/google_adwords/media and the response carries the asset_id. On TikTok Ads, the route is POST /ads/tiktok_ads/media and the response carries the image's image_id or the video's id.",
+    "title": "Upload images and videos to your customer's ad account",
+    "tagline": "Send images and videos by URL to the customer's Meta, Google, TikTok, LinkedIn, Pinterest or ChatGPT Ads account and get back what the ad uses.",
+    "intro": "One call delivers an image or a video, by URL, to the customer's ad account and returns what ads use to reference the file: the image hash or the video id. You upload once and reuse it in as many ads as you want, without implementing the Meta API. On Google Ads, the route is POST /ads/google_adwords/media and the response carries the asset_id. On TikTok Ads, the route is POST /ads/tiktok_ads/media and the response carries the image's image_id or the video's id. On LinkedIn Ads, the route is POST /ads/linkedin_ads/media and the response carries the image's image_urn or the video's video_urn. On Pinterest Ads, the route is POST /ads/pinterest_ads/media: an image becomes an ad-only Pin and comes back with the pin_id, and a video comes back with its id. On ChatGPT Ads, the route is POST /ads/chatgpt_ads/media and the response carries the file_id; there are only images there: video answers 422 ads_unsupported_operation.",
     "can": [
       "Upload a JPEG or PNG image by URL with POST /ads/facebook_ads/media and type: image, and get the hash.",
       "Upload a video by URL with type: video and get the id.",
@@ -190,7 +240,10 @@
       "On Google Ads, upload an image with POST /ads/google_adwords/media and get its asset_id, ready at once.",
       "On Google Ads, import a YouTube video by its link, ready at once, or upload a video file, which goes to YouTube as unlisted.",
       "On Google Ads, list the images and YouTube videos already in the account with GET /ads/google_adwords/library, with their asset_id, so you don't upload them again.",
-      "On TikTok Ads, send the video and its cover with POST /ads/tiktok_ads/media, follow the video with GET /ads/tiktok_ads/videos/{id} and list what the account already has with GET /ads/tiktok_ads/library."
+      "On TikTok Ads, send the video and its cover with POST /ads/tiktok_ads/media, follow the video with GET /ads/tiktok_ads/videos/{id} and list what the account already has with GET /ads/tiktok_ads/library.",
+      "On LinkedIn Ads, upload a JPEG or PNG image of up to 5 MB, or an MP4 video of 75 KB to 500 MB and 3 s to 30 min, get the image_urn or video_urn, follow the video with GET /ads/linkedin_ads/videos/{id} and list the account's images or videos with GET /ads/linkedin_ads/library.",
+      "On Pinterest Ads, upload an image, which becomes an ad-only Pin, and get the pin_id, or upload an MP4, MOV or M4V video of up to 2 GB and 4 s to 15 min and follow it with GET /ads/pinterest_ads/videos/{id}; list the image or video Pins the account can promote with GET /ads/pinterest_ads/library.",
+      "On ChatGPT Ads, upload an image by URL and get the file_id."
     ],
     "rules": [
       "Idempotency-Key is required and always goes in the header. Generate it once and resend the same key on retries. Repeating the same request returns 200 with Idempotent-Replay: true.",
@@ -199,7 +252,10 @@
       "GET /ads/facebook_ads/videos/{id} only answers for videos this account received via POST /ads/facebook_ads/media. Any other id is 404.",
       "Connect does not store the file: keep the hash or id on your side. If an ad uses a video still processing, the response is 409 ads_video_not_ready, and retrying with the same key resumes.",
       "On Google Ads, a video uploaded as a file starts as processing, and GET /ads/google_adwords/videos/{id} says when it is ready and returns its asset_id. The upload to YouTube must finish within 60 seconds: for a large video, publish it on YouTube and send the link.",
-      "On TikTok Ads, TikTok downloads the file from the URL. An image comes back ready with its image_id; a video starts in processing, and TikTok usually takes 30 seconds to 5 minutes to make it ready."
+      "On TikTok Ads, TikTok downloads the file from the URL. An image comes back ready with its image_id; a video starts in processing, and TikTok usually takes 30 seconds to 5 minutes to make it ready.",
+      "On LinkedIn Ads, Connect downloads the image (JPEG or PNG, up to 5 MB) and stores it in the account's library, under the account's organization, which needs the connected member's Administrator or Sponsored Content Poster role on that page; without it, the answer is 422 organization_role_required. The ad only accepts an image from the page that signs it, and ready; before that, the answer is 422 image_not_ready. A video (MP4, 75 KB to 500 MB, 3 s to 30 min) goes to LinkedIn in parts inside the call and comes back processing; GET /ads/linkedin_ads/videos/{id} says when it is ready. Under 75 KB it answers 422 video_url_too_small, and an upload that does not finish in time answers 422 ads_video_upload_timeout.",
+      "On Pinterest Ads, the image creates an ad-only Pin, outside any board, and the response carries the pin_id, which the ad uses in ad.pinterest_ads.pin_id. A video (MP4, MOV or M4V, up to 2 GB, 4 s to 15 min) is sent to Pinterest inside the call and comes back processing with its id; once GET /ads/pinterest_ads/videos/{id} says ready, the ad names it in ad.pinterest_ads.video_id, with a cover, and Connect turns it into an ad-only Pin. An upload that does not finish in time answers 422 ads_video_upload_timeout. Creating the Pin needs the pins:write and boards:write permissions, even outside a board: a connection made without them answers 422 ads_integration_permission_denied until the customer connects again.",
+      "On ChatGPT Ads, ChatGPT Ads fetches the image from the URL and answers the file_id. The API does not list files, so there is no /library."
     ],
     "useCases": [
       {
@@ -221,8 +277,8 @@
         "a": "Yes. The video starts as processing. Check GET /ads/facebook_ads/videos/{id} and use the id in the ad when the status is ready. If you use it earlier, the response is 409 ads_video_not_ready and you retry with the same Idempotency-Key."
       },
       {
-        "q": "Does it work with Google Ads and TikTok Ads?",
-        "a": "Yes. Use POST /ads/google_adwords/media: the response carries the asset_id, which the Google ad uses. A YouTube link is imported and comes back ready; any other video is uploaded to YouTube, unlisted, and is ready when GET /ads/google_adwords/videos/{id} says ready. On TikTok Ads, use POST /ads/tiktok_ads/media: the cover comes back with its image_id and the video with its id, which the ad uses once GET /ads/tiktok_ads/videos/{id} says ready."
+        "q": "Does it work on platforms other than Meta Ads?",
+        "a": "Yes. Use POST /ads/google_adwords/media: the response carries the asset_id, which the Google ad uses. A YouTube link is imported and comes back ready; any other video is uploaded to YouTube, unlisted, and is ready when GET /ads/google_adwords/videos/{id} says ready. On TikTok Ads, use POST /ads/tiktok_ads/media: the cover comes back with its image_id and the video with its id, which the ad uses once GET /ads/tiktok_ads/videos/{id} says ready. On LinkedIn Ads, use POST /ads/linkedin_ads/media: the image comes back with the image_urn and the video with the video_urn, which the ad uses once GET /ads/linkedin_ads/videos/{id} says ready. On Pinterest Ads, use POST /ads/pinterest_ads/media: the image becomes an ad-only Pin and comes back with the pin_id, and the video comes back with its id, which the ad uses once GET /ads/pinterest_ads/videos/{id} says ready. On ChatGPT Ads, use POST /ads/chatgpt_ads/media: the response carries the file_id."
       },
       {
         "q": "Does Connect store the image or video?",
@@ -231,9 +287,9 @@
     ]
   },
   "es": {
-    "title": "Subir imágenes y videos a Meta Ads, Google Ads y TikTok Ads",
-    "tagline": "Envía imágenes y videos por URL a la cuenta del cliente en Meta Ads, Google Ads o TikTok Ads y recibe lo que los anuncios usan para citarlos.",
-    "intro": "Una llamada entrega una imagen o un video, por URL, a la cuenta de anuncios del cliente y devuelve lo que los anuncios usan para referenciar el archivo: el hash de la imagen o el id del video. Subes una vez y reutilizas en cuantos anuncios quieras, sin implementar la API de Meta. En Google Ads, la ruta es POST /ads/google_adwords/media y la respuesta trae el asset_id. En TikTok Ads, la ruta es POST /ads/tiktok_ads/media y la respuesta trae el image_id de la imagen o el id del video.",
+    "title": "Enviar imágenes y videos a la cuenta de anuncios del cliente",
+    "tagline": "Envía imágenes y videos por URL a la cuenta del cliente en Meta, Google, TikTok, LinkedIn, Pinterest o ChatGPT Ads y recibe lo que usa el anuncio.",
+    "intro": "Una llamada entrega una imagen o un video, por URL, a la cuenta de anuncios del cliente y devuelve lo que los anuncios usan para referenciar el archivo: el hash de la imagen o el id del video. Subes una vez y reutilizas en cuantos anuncios quieras, sin implementar la API de Meta. En Google Ads, la ruta es POST /ads/google_adwords/media y la respuesta trae el asset_id. En TikTok Ads, la ruta es POST /ads/tiktok_ads/media y la respuesta trae el image_id de la imagen o el id del video. En LinkedIn Ads, la ruta es POST /ads/linkedin_ads/media y la respuesta trae el image_urn de la imagen o el video_urn del video. En Pinterest Ads, la ruta es POST /ads/pinterest_ads/media: la imagen se vuelve un Pin solo de anuncio y vuelve con el pin_id, y el video vuelve con su id. En ChatGPT Ads, la ruta es POST /ads/chatgpt_ads/media y la respuesta trae el file_id; allí solo hay imagen: video responde 422 ads_unsupported_operation.",
     "can": [
       "Subir una imagen JPEG o PNG por URL con POST /ads/facebook_ads/media y type: image, y recibir el hash.",
       "Subir un video por URL con type: video y recibir el id.",
@@ -243,7 +299,10 @@
       "En Google Ads, subir una imagen con POST /ads/google_adwords/media y recibir el asset_id, lista al instante.",
       "En Google Ads, importar un video de YouTube por el enlace, listo al instante, o subir un archivo de video, que va a YouTube como no listado.",
       "En Google Ads, listar las imágenes y los videos de YouTube que ya están en la cuenta con GET /ads/google_adwords/library, con el asset_id, para no subirlos de nuevo.",
-      "En TikTok Ads, enviar el video y la portada con POST /ads/tiktok_ads/media, seguir el video con GET /ads/tiktok_ads/videos/{id} y listar lo que la cuenta ya tiene con GET /ads/tiktok_ads/library."
+      "En TikTok Ads, enviar el video y la portada con POST /ads/tiktok_ads/media, seguir el video con GET /ads/tiktok_ads/videos/{id} y listar lo que la cuenta ya tiene con GET /ads/tiktok_ads/library.",
+      "En LinkedIn Ads, enviar una imagen JPEG o PNG de hasta 5 MB, o un video MP4 de 75 KB a 500 MB y de 3 s a 30 min, recibir el image_urn o el video_urn, seguir el video con GET /ads/linkedin_ads/videos/{id} y listar las imágenes o los videos de la cuenta con GET /ads/linkedin_ads/library.",
+      "En Pinterest Ads, enviar una imagen, que se vuelve un Pin solo de anuncio, y recibir el pin_id, o enviar un video MP4, MOV o M4V de hasta 2 GB y de 4 s a 15 min y seguirlo con GET /ads/pinterest_ads/videos/{id}; listar los Pins de imagen o de video que la cuenta puede promocionar con GET /ads/pinterest_ads/library.",
+      "En ChatGPT Ads, enviar una imagen por URL y recibir el file_id."
     ],
     "rules": [
       "Idempotency-Key es obligatorio y va siempre en el header. Genéralo una vez y reenvía la misma clave en los reintentos. Repetir el mismo pedido devuelve 200 con Idempotent-Replay: true.",
@@ -252,7 +311,10 @@
       "GET /ads/facebook_ads/videos/{id} solo responde por videos que esta cuenta recibió por POST /ads/facebook_ads/media. Cualquier otro id da 404.",
       "Connect no guarda el archivo: guarda el hash o el id de tu lado. Si un anuncio usa un video aún en procesamiento, la respuesta es 409 ads_video_not_ready, y repetir con la misma clave retoma.",
       "En Google Ads, un video subido como archivo empieza en processing, y GET /ads/google_adwords/videos/{id} indica cuándo queda ready y devuelve el asset_id. La subida a YouTube debe terminar en 60 segundos: para un video grande, publícalo en YouTube y envía el enlace.",
-      "En TikTok Ads, TikTok descarga el archivo de la URL. La imagen vuelve ready con el image_id; el video empieza en processing, y TikTok suele tardar de 30 segundos a 5 minutos en dejarlo ready."
+      "En TikTok Ads, TikTok descarga el archivo de la URL. La imagen vuelve ready con el image_id; el video empieza en processing, y TikTok suele tardar de 30 segundos a 5 minutos en dejarlo ready.",
+      "En LinkedIn Ads, Connect descarga la imagen (JPEG o PNG, hasta 5 MB) y la guarda en la biblioteca de la cuenta, a nombre de la organización de la cuenta, lo que exige el rol de Administrator o Sponsored Content Poster del miembro conectado en esa página; sin él, la respuesta es 422 organization_role_required. El anuncio solo acepta una imagen de la página que lo firma y ya lista; antes de eso, la respuesta es 422 image_not_ready. Un video (MP4, de 75 KB a 500 MB, de 3 s a 30 min) se sube a LinkedIn en partes dentro de la llamada y vuelve processing; GET /ads/linkedin_ads/videos/{id} dice cuándo está ready. Con menos de 75 KB la respuesta es 422 video_url_too_small, y una subida que no termina a tiempo responde 422 ads_video_upload_timeout.",
+      "En Pinterest Ads, la imagen crea un Pin solo de anuncio, fuera de cualquier board, y la respuesta trae el pin_id, que el anuncio usa en ad.pinterest_ads.pin_id. Un video (MP4, MOV o M4V, hasta 2 GB, de 4 s a 15 min) se sube a Pinterest dentro de la llamada y vuelve processing con su id; cuando GET /ads/pinterest_ads/videos/{id} diga ready, el anuncio lo usa en ad.pinterest_ads.video_id, con una portada, y Connect lo convierte en un Pin solo de anuncio. Una subida que no termina a tiempo responde 422 ads_video_upload_timeout. Crear el Pin exige los permisos pins:write y boards:write, aun fuera de un board: una conexión hecha sin ellos responde 422 ads_integration_permission_denied hasta que el cliente vuelva a conectar.",
+      "En ChatGPT Ads, ChatGPT Ads busca la imagen en la URL y responde el file_id. La API no lista archivos, así que no hay /library."
     ],
     "useCases": [
       {
@@ -274,8 +336,8 @@
         "a": "Sí. El video empieza en processing. Consulta GET /ads/facebook_ads/videos/{id} y usa el id en el anuncio cuando el status sea ready. Si lo usas antes, la respuesta es 409 ads_video_not_ready y repites con la misma Idempotency-Key."
       },
       {
-        "q": "¿Funciona con Google Ads y TikTok Ads?",
-        "a": "Sí. Usa POST /ads/google_adwords/media: la respuesta trae el asset_id, que usa el anuncio de Google. Un enlace de YouTube se importa y vuelve ready; otro video se sube a YouTube, no listado, y queda listo cuando GET /ads/google_adwords/videos/{id} diga ready. En TikTok Ads, usa POST /ads/tiktok_ads/media: la portada vuelve con el image_id y el video con el id, que el anuncio usa cuando GET /ads/tiktok_ads/videos/{id} diga ready."
+        "q": "¿Funciona en otras plataformas además de Meta Ads?",
+        "a": "Sí. Usa POST /ads/google_adwords/media: la respuesta trae el asset_id, que usa el anuncio de Google. Un enlace de YouTube se importa y vuelve ready; otro video se sube a YouTube, no listado, y queda listo cuando GET /ads/google_adwords/videos/{id} diga ready. En TikTok Ads, usa POST /ads/tiktok_ads/media: la portada vuelve con el image_id y el video con el id, que el anuncio usa cuando GET /ads/tiktok_ads/videos/{id} diga ready. En LinkedIn Ads, usa POST /ads/linkedin_ads/media: la imagen vuelve con el image_urn y el video con el video_urn, que el anuncio usa cuando GET /ads/linkedin_ads/videos/{id} diga ready. En Pinterest Ads, usa POST /ads/pinterest_ads/media: la imagen se vuelve un Pin solo de anuncio y vuelve con el pin_id, y el video vuelve con su id, que el anuncio usa cuando GET /ads/pinterest_ads/videos/{id} diga ready. En ChatGPT Ads, usa POST /ads/chatgpt_ads/media: la respuesta trae el file_id."
       },
       {
         "q": "¿Connect guarda la imagen o el video?",
@@ -284,9 +346,9 @@
     ]
   },
   "fr": {
-    "title": "Envoyer images et vidéos vers Meta Ads, Google Ads et TikTok Ads",
-    "tagline": "Envoyez images et vidéos par URL vers le compte Meta Ads, Google Ads ou TikTok Ads du client et récupérez ce que les annonces utilisent.",
-    "intro": "Un appel livre une image ou une vidéo, par URL, au compte publicitaire du client et renvoie ce que les annonces utilisent pour référencer le fichier : le hash de l'image ou l'id de la vidéo. Vous envoyez une fois et réutilisez dans autant d'annonces que vous voulez, sans implémenter l'API Meta. Sur Google Ads, la route est POST /ads/google_adwords/media et la réponse porte l'asset_id. Sur TikTok Ads, la route est POST /ads/tiktok_ads/media et la réponse porte l'image_id de l'image ou l'id de la vidéo.",
+    "title": "Envoyer images et vidéos au compte publicitaire du client",
+    "tagline": "Envoyez images et vidéos par URL au compte Meta, Google, TikTok, LinkedIn, Pinterest ou ChatGPT Ads du client et récupérez ce que l'annonce utilise.",
+    "intro": "Un appel livre une image ou une vidéo, par URL, au compte publicitaire du client et renvoie ce que les annonces utilisent pour référencer le fichier : le hash de l'image ou l'id de la vidéo. Vous envoyez une fois et réutilisez dans autant d'annonces que vous voulez, sans implémenter l'API Meta. Sur Google Ads, la route est POST /ads/google_adwords/media et la réponse porte l'asset_id. Sur TikTok Ads, la route est POST /ads/tiktok_ads/media et la réponse porte l'image_id de l'image ou l'id de la vidéo. Sur LinkedIn Ads, la route est POST /ads/linkedin_ads/media et la réponse porte l'image_urn de l'image ou la video_urn de la vidéo. Sur Pinterest Ads, la route est POST /ads/pinterest_ads/media : l'image devient un Pin réservé à l'annonce et revient avec le pin_id, et la vidéo revient avec son id. Sur ChatGPT Ads, la route est POST /ads/chatgpt_ads/media et la réponse porte le file_id ; il n'y a que des images : la vidéo répond 422 ads_unsupported_operation.",
     "can": [
       "Envoyer une image JPEG ou PNG par URL avec POST /ads/facebook_ads/media et type: image, et recevoir le hash.",
       "Envoyer une vidéo par URL avec type: video et recevoir l'id.",
@@ -296,7 +358,10 @@
       "Sur Google Ads, envoyer une image avec POST /ads/google_adwords/media et recevoir l'asset_id, prête tout de suite.",
       "Sur Google Ads, importer une vidéo YouTube par son lien, prête tout de suite, ou envoyer un fichier vidéo, publié sur YouTube en non répertorié.",
       "Sur Google Ads, lister les images et les vidéos YouTube déjà dans le compte avec GET /ads/google_adwords/library, avec l'asset_id, pour ne pas les renvoyer.",
-      "Sur TikTok Ads, envoyer la vidéo et sa couverture avec POST /ads/tiktok_ads/media, suivre la vidéo avec GET /ads/tiktok_ads/videos/{id} et lister ce que le compte a déjà avec GET /ads/tiktok_ads/library."
+      "Sur TikTok Ads, envoyer la vidéo et sa couverture avec POST /ads/tiktok_ads/media, suivre la vidéo avec GET /ads/tiktok_ads/videos/{id} et lister ce que le compte a déjà avec GET /ads/tiktok_ads/library.",
+      "Sur LinkedIn Ads, envoyer une image JPEG ou PNG de 5 Mo maximum, ou une vidéo MP4 de 75 Ko à 500 Mo et de 3 s à 30 min, récupérer l'image_urn ou la video_urn, suivre la vidéo avec GET /ads/linkedin_ads/videos/{id} et lister les images ou les vidéos du compte avec GET /ads/linkedin_ads/library.",
+      "Sur Pinterest Ads, envoyer une image, qui devient un Pin réservé à l'annonce, et récupérer le pin_id, ou envoyer une vidéo MP4, MOV ou M4V de 2 Go maximum et de 4 s à 15 min et la suivre avec GET /ads/pinterest_ads/videos/{id} ; lister les Pins image ou vidéo que le compte peut promouvoir avec GET /ads/pinterest_ads/library.",
+      "Sur ChatGPT Ads, envoyer une image par URL et récupérer le file_id."
     ],
     "rules": [
       "Idempotency-Key est obligatoire et va toujours dans le header. Générez-la une fois et renvoyez la même clé lors des nouvelles tentatives. Répéter la même requête renvoie 200 avec Idempotent-Replay: true.",
@@ -305,7 +370,10 @@
       "GET /ads/facebook_ads/videos/{id} ne répond que pour les vidéos que ce compte a reçues via POST /ads/facebook_ads/media. Tout autre id donne 404.",
       "Connect ne stocke pas le fichier : conservez le hash ou l'id de votre côté. Si une annonce utilise une vidéo encore en traitement, la réponse est 409 ads_video_not_ready, et réessayer avec la même clé reprend.",
       "Sur Google Ads, une vidéo envoyée en fichier démarre en processing, et GET /ads/google_adwords/videos/{id} indique quand elle est ready et renvoie l'asset_id. L'envoi sur YouTube doit finir en 60 secondes : pour une grande vidéo, publiez-la sur YouTube et envoyez le lien.",
-      "Sur TikTok Ads, TikTok télécharge le fichier depuis l'URL. Une image revient ready avec son image_id ; une vidéo commence en processing, et TikTok met en général de 30 secondes à 5 minutes à la rendre ready."
+      "Sur TikTok Ads, TikTok télécharge le fichier depuis l'URL. Une image revient ready avec son image_id ; une vidéo commence en processing, et TikTok met en général de 30 secondes à 5 minutes à la rendre ready.",
+      "Sur LinkedIn Ads, Connect télécharge l'image (JPEG ou PNG, 5 Mo maximum) et la range dans la bibliothèque du compte, au nom de l'organisation du compte, ce qui exige le rôle Administrator ou Sponsored Content Poster du membre connecté sur cette page ; sans lui, la réponse est 422 organization_role_required. L'annonce n'accepte qu'une image de la page qui la signe et déjà prête ; avant cela, la réponse est 422 image_not_ready. Une vidéo (MP4, de 75 Ko à 500 Mo, de 3 s à 30 min) est envoyée à LinkedIn en parties pendant l'appel et revient processing ; GET /ads/linkedin_ads/videos/{id} indique quand elle est ready. Sous 75 Ko, la réponse est 422 video_url_too_small, et un envoi qui ne finit pas à temps répond 422 ads_video_upload_timeout.",
+      "Sur Pinterest Ads, l'image crée un Pin réservé à l'annonce, hors de tout board, et la réponse porte le pin_id, que l'annonce utilise dans ad.pinterest_ads.pin_id. Une vidéo (MP4, MOV ou M4V, 2 Go maximum, de 4 s à 15 min) est envoyée à Pinterest pendant l'appel et revient processing avec son id ; quand GET /ads/pinterest_ads/videos/{id} indique ready, l'annonce la désigne dans ad.pinterest_ads.video_id, avec une couverture, et Connect la transforme en Pin réservé à l'annonce. Un envoi qui ne finit pas à temps répond 422 ads_video_upload_timeout. Créer l'Épingle exige les permissions pins:write et boards:write, même hors board : une connexion faite sans elles répond 422 ads_integration_permission_denied jusqu'à ce que le client se reconnecte.",
+      "Sur ChatGPT Ads, ChatGPT Ads récupère l'image à l'URL et répond le file_id. L'API ne liste pas les fichiers, donc il n'y a pas de /library."
     ],
     "useCases": [
       {
@@ -327,8 +395,8 @@
         "a": "Oui. La vidéo démarre en processing. Consultez GET /ads/facebook_ads/videos/{id} et utilisez l'id dans l'annonce quand le status est ready. Si vous l'utilisez avant, la réponse est 409 ads_video_not_ready et vous réessayez avec la même Idempotency-Key."
       },
       {
-        "q": "Est-ce que ça fonctionne avec Google Ads et TikTok Ads ?",
-        "a": "Oui. Utilisez POST /ads/google_adwords/media : la réponse porte l'asset_id, que l'annonce Google utilise. Un lien YouTube est importé et revient ready ; toute autre vidéo est envoyée sur YouTube, en non répertorié, et est prête quand GET /ads/google_adwords/videos/{id} indique ready. Sur TikTok Ads, utilisez POST /ads/tiktok_ads/media : la couverture revient avec son image_id et la vidéo avec son id, que l'annonce utilise quand GET /ads/tiktok_ads/videos/{id} indique ready."
+        "q": "Est-ce que ça fonctionne sur d'autres plateformes que Meta Ads ?",
+        "a": "Oui. Utilisez POST /ads/google_adwords/media : la réponse porte l'asset_id, que l'annonce Google utilise. Un lien YouTube est importé et revient ready ; toute autre vidéo est envoyée sur YouTube, en non répertorié, et est prête quand GET /ads/google_adwords/videos/{id} indique ready. Sur TikTok Ads, utilisez POST /ads/tiktok_ads/media : la couverture revient avec son image_id et la vidéo avec son id, que l'annonce utilise quand GET /ads/tiktok_ads/videos/{id} indique ready. Sur LinkedIn Ads, utilisez POST /ads/linkedin_ads/media : l'image revient avec l'image_urn et la vidéo avec la video_urn, que l'annonce utilise quand GET /ads/linkedin_ads/videos/{id} indique ready. Sur Pinterest Ads, utilisez POST /ads/pinterest_ads/media : l'image devient un Pin réservé à l'annonce et revient avec le pin_id, et la vidéo revient avec son id, que l'annonce utilise quand GET /ads/pinterest_ads/videos/{id} indique ready. Sur ChatGPT Ads, utilisez POST /ads/chatgpt_ads/media : la réponse porte le file_id."
       },
       {
         "q": "Connect stocke-t-il l'image ou la vidéo ?",

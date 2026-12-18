@@ -591,7 +591,7 @@ export const en: Messages = {
       title: "Read data, publish, manage ads and run actions through one API",
       cards: {
         posts: "Publish to Instagram, Facebook, Threads, LinkedIn, Pinterest and YouTube Shorts.",
-        ads: "Create ads on Meta Ads, Google Ads and TikTok Ads. On Meta Ads, also boost posts and manage campaigns.",
+        ads: "Create ads on Meta Ads, Google Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads and ChatGPT Ads. On Meta Ads, also boost posts and manage campaigns.",
         metrics: (n) => `Numbers, charts and tables from ${n} platforms in the same format.`,
         toolkits: (tools, toolkits) =>
           `${num(tools)} actions in ${num(toolkits)} apps, such as WhatsApp, Slack, Notion and Jira.`,
@@ -611,9 +611,9 @@ export const en: Messages = {
       },
       ads: {
         name: "Ads",
-        metaTitle: "Create Ads on 3 Platforms: Meta, Google and TikTok Ads",
-        metaDescription: "Create campaigns, ad sets and ads in your customers' Meta Ads, Google Ads and TikTok Ads accounts. On Meta Ads, also boost posts, pause campaigns and edit budgets through one API.",
-        h1: "Create ads on 3 platforms and manage Meta Ads campaigns through one API",
+        metaTitle: "Create Ads on 6 Platforms: Meta, Google, TikTok and More",
+        metaDescription: "Create campaigns, ad sets and ads in your customers' Meta Ads, Google Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads and ChatGPT Ads accounts. On Meta Ads, also boost posts, pause campaigns and edit budgets through one API.",
+        h1: "Create ads on 6 platforms and manage Meta Ads campaigns through one API",
         intro: "Everything is created paused, every write is idempotent and a failure midway undoes what was already created. Your product runs your customer's ad account without going through Meta's app review.",
       },
       metrics: {
