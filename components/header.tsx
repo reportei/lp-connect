@@ -1,5 +1,6 @@
 import { HeaderBar } from "@/components/header-bar"
 import { appUrl, DEFAULT_LOCALE, languageLinks, pageHref, pricingHref, type Locale, type LocalePaths, type SitePage } from "@/lib/i18n"
+import { docsUrl } from "@/lib/links"
 import { getMessages } from "@/lib/messages"
 
 type HeaderProps = {
@@ -25,7 +26,7 @@ export function Header({ locale = DEFAULT_LOCALE, page }: HeaderProps) {
         { href: home("#clientes"), label: t.nav.clients },
         { href: home("#ia"), label: t.nav.ai },
         { href: pricingHref(locale), label: t.nav.pricing },
-        { href: "https://developers.reportei.com/connect", label: t.nav.docs },
+        { href: docsUrl(locale), label: t.nav.docs },
       ]}
       login={{ href: appUrl(locale, "/login"), label: t.login }}
       signup={{ href: appUrl(locale, "/signup"), label: t.signup }}

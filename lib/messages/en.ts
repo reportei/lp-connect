@@ -10,6 +10,8 @@ const price = {
   lowest: money("USD", paidTierPrices("USD").slice(-1)[0]),
 }
 
+const freePlan = `Free for up to ${price.free} connections, with no time limit. No credit card required to sign up.`
+
 export const en: Messages = {
   meta: {
     homeTitle: (total: number) => `Marketing data API: integrate ${num(total)} platforms | Reportei Connect`,
@@ -35,7 +37,7 @@ export const en: Messages = {
       docs: "Docs",
     },
     login: "Log in",
-    signup: "Start free trial",
+    signup: "Start for free",
     openMenu: "Open menu",
     closeMenu: "Close menu",
   },
@@ -60,7 +62,7 @@ export const en: Messages = {
     guides: "API guides",
     docs: "Documentation",
     ai: "Build it with AI",
-    signup: "Start free trial",
+    signup: "Start for free",
     copyright: (year) => `© ${year} Reportei Connect. A Reportei product.`,
     terms: "Terms of service",
   },
@@ -68,9 +70,9 @@ export const en: Messages = {
     title: (total) => `Connect your SaaS or AI agent to ${num(total)} platforms with 1 API.`,
     copy: (n, toolkits, tools) =>
       `Metrics from ${n} marketing platforms with no Meta or Google app review to wait for, plus ${num(tools)} actions across ${num(toolkits)} apps.`,
-    signup: "Start free trial",
+    signup: "Start for free",
     demo: "Book a demo",
-    trial: "15-day free trial. No credit card.",
+    trial: freePlan,
     buildWith: "Build it with",
     seePrompt: "See the prompt",
   },
@@ -385,9 +387,9 @@ export const en: Messages = {
         ],
       },
       {
-        q: () => "Can I try it without a credit card?",
+        q: () => "How long can I use the free plan?",
         a: () => [
-          [`Yes. The trial lasts 15 days, with no credit card. After that, the account stays free with up to ${price.free} working connections. To use more, you subscribe and pay for the number of connections.`],
+          [`You can keep up to ${price.free} connections active for free, with no time limit. You pay only for connections beyond the first ${price.free}.`],
         ],
       },
       {
@@ -400,8 +402,8 @@ export const en: Messages = {
   },
   cta: {
     title: "See Connect applied to your product.",
-    copy: "Try it for 15 days with no card, or walk our team through your use case.",
-    signup: "Start free trial",
+    copy: `${freePlan} You can also book a demo to discuss your use case.`,
+    signup: "Start for free",
     demo: "Book a demo",
   },
   integrationsPage: {
@@ -500,9 +502,9 @@ export const en: Messages = {
     toolkit: {
       metaTitle: (name) => `${name} API for SaaS and AI agents`,
       h1: (name) => `${name} in your product and your AI agents, through one API`,
-      signup: "Start free trial",
+      signup: "Start for free",
       docs: "Read the docs",
-      trial: "15 days to try it. No credit card.",
+      trial: freePlan,
       sampleCaption: (tool) => `Example: the "${tool}" tool on an account your customer connected.`,
       howEyebrow: "How it works",
       howTitle: (name) => `From a connected customer to the first ${name} call.`,
@@ -655,7 +657,7 @@ export const en: Messages = {
       faq: "Frequently asked questions",
       related: "Related",
       seeAll: (area) => `See everything you can do with ${area}`,
-      signup: "Start free trial",
+      signup: "Start for free",
       docs: "Read the docs",
     },
     llmModel: {

@@ -2,11 +2,14 @@
 // Counts come from lib/catalog.ts and prices from lib/pricing.ts. The rest mirrors what the Portuguese pages and
 // the app already state: check them before changing a sentence here.
 
+import { docsUrl } from "@/lib/links"
 import { CATALOG_COUNT, NATIVE_COUNT, TOOLKIT_COUNT } from "@/lib/catalog"
-import { FREE_CONNECTIONS, TRIAL_DAYS, money, monthlyPrice, priceSummary, tierSentence } from "@/lib/pricing"
+import { FREE_CONNECTIONS, money, monthlyPrice, priceSummary, tierSentence } from "@/lib/pricing"
 
 const n = (value: number) => new Intl.NumberFormat("en-US").format(value)
 
+// Preserve the original vendor research date for unchanged comparisons.
+export const OFFER_REVIEW = { iso: "2027-01-01", label: "January 1, 2027" }
 export const UPDATED = { iso: "2026-12-01", label: "December 1, 2026" }
 
 export const CONNECT = {
@@ -20,7 +23,7 @@ export const CONNECT = {
   free: FREE_CONNECTIONS,
   at10: `${money("USD", monthlyPrice("USD", 10), "en")}/month`,
   brl: `free up to ${FREE_CONNECTIONS} connections, then ${tierSentence("BRL", "en")} a month`,
-  trial: `${TRIAL_DAYS}-day free trial, no credit card, then a free plan with up to ${FREE_CONNECTIONS} connections and no end date`,
+  freePlan: `Free for up to ${FREE_CONNECTIONS} connections, with no time limit`,
   // Posts: the six networks of the Posts area.
   publishing: "Instagram, Facebook, Threads, LinkedIn, Pinterest, and YouTube Shorts",
   publishingCount: 6,
@@ -33,7 +36,7 @@ export const CONNECT = {
   auth: "Hosted connection screen. Native integrations run on Reportei's approved apps; OAuth toolkits use your own app credentials.",
   mcp: "No hosted MCP server. REST API with a public OpenAPI 3.1 specification.",
   scheduling: "No. The API publishes when you call it; the calendar stays in your app.",
-  docs: "https://developers.reportei.com/connect",
+  docs: docsUrl("en"),
   openapi: "https://connect.reportei.com/openapi.json",
 }
 

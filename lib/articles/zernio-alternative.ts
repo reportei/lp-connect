@@ -1,9 +1,9 @@
 // /en/zernio-alternative
-// Zernio figures come from zernio.com/pricing and docs.zernio.com, read on the date in UPDATED. The price table is
+// Zernio figures come from zernio.com/pricing and docs.zernio.com, pricing checked on the date in OFFER_REVIEW. The price table is
 // calculated from the two rulers, so it follows a price change on either side.
 
-import { monthlyPrice, usd } from "@/lib/pricing"
-import { CONNECT, CONNECT_SOURCES, UPDATED } from "@/lib/articles/connect-facts"
+import { money, monthlyPrice, usd } from "@/lib/pricing"
+import { CONNECT, CONNECT_SOURCES, OFFER_REVIEW, UPDATED } from "@/lib/articles/connect-facts"
 import { zernioPrice } from "@/lib/articles/unified-marketing-apis"
 import type { Article } from "@/lib/articles/types"
 
@@ -33,20 +33,33 @@ function row(accounts: number) {
 }
 
 
+const managedAds = { included: 500, price: 0.01, sample: 5000 }
+const adFee = (managedAds.sample - managedAds.included) * managedAds.price
+const adRates = { label: "Zernio ad pricing", href: "https://docs.zernio.com/pricing/ads" }
+
 export const ZERNIO_ALTERNATIVE: Article = {
   path: "/en/zernio-alternative",
   partial: "zernioAlternative",
-  title: "Compare Zernio and Reportei Connect on 9 Criteria (2026)",
+  title: "Compare Zernio and Reportei Connect on 9 Criteria",
   description:
     "Compare Zernio and Reportei Connect on pricing from 10 to 500 accounts, marketing metrics, publishing, inbox, MCP, and LatAm integrations before you build.",
   eyebrow: "Reportei Connect or Zernio",
   h1: "Compare Zernio and Reportei Connect on 9 Criteria",
-  updated: UPDATED.iso,
-  updatedLabel: UPDATED.label,
+  published: UPDATED.iso,
+  updated: OFFER_REVIEW.iso,
+  updatedLabel: OFFER_REVIEW.label,
   breadcrumb: [
     { name: "Reportei Connect", path: "/en" },
     { name: "Zernio alternative", path: "/en/zernio-alternative" },
   ],
+  priceExample: {
+    scenario: "10 Meta Ads accounts with 5,000 active ads",
+    provider: "Zernio",
+    ourPrice: usd(10),
+    theirPrice: money("USD", zernioPrice(10) + adFee, "en"),
+    details: `Both charge ${usd(10)} for 10 connections. Zernio includes the first ${managedAds.included} active ads, then charges $${managedAds.price} per ad, adding ${money("USD", adFee, "en")}. This assumes one team, a separate login and profile per client, and ads synced and running all month. Excludes ad spend.`,
+    source: adRates,
+  },
   lead: [
     `**Zernio** (formerly Late) is a developer API and hosted MCP built around social publishing on 12 networks, a unified inbox, messaging through WhatsApp, SMS, and voice, and ads management. **Reportei Connect** is a marketing API built around **normalized metrics from ${CONNECT.native} marketing, CRM, and e-commerce platforms**, plus **${CONNECT.toolkits} action toolkits**, social publishing, and ad creation on Meta, Google, and TikTok Ads.`,
     "Choose Zernio when you need a unified inbox, SMS or voice, post scheduling, or hosted MCP today. Choose Reportei Connect when you need marketing, CRM, and e-commerce analytics across channels, Latin American platforms, or a bill made only of connected accounts. Both charge the same per account.",
@@ -59,8 +72,8 @@ export const ZERNIO_ALTERNATIVE: Article = {
           table: [
             ["Criterion", "Reportei Connect", "Zernio"],
             ["**Primary focus**", `Normalized marketing, CRM, and e-commerce metrics, publishing, and ${CONNECT.toolkits} toolkits`, "Social publishing, unified inbox, messaging, blogs, and ads"],
-            ["**Integrations**", `**${CONNECT.total} platforms**: ${CONNECT.native} native metrics integrations and ${CONNECT.toolkits} action toolkits`, "61 integrations listed in its docs, across social, messaging, blogs, ads, and CRM"],
-            ["**Social publishing**", `${CONNECT.publishingCount} networks: ${CONNECT.publishing}`, "12 networks, adding TikTok, X, Bluesky, Google Business Profile, Reddit, and Snapchat (closed beta)"],
+            ["**Integrations**", `**${CONNECT.total} platforms**: ${CONNECT.native} native metrics integrations and ${CONNECT.toolkits} action toolkits`, "Integrations across social, messaging, blogs, ads, and CRM"],
+            ["**Social publishing**", `${CONNECT.publishingCount} networks: ${CONNECT.publishing}`, "12 networks, adding TikTok, X, Bluesky, Google Business Profile, Reddit, and Snapchat"],
             ["**Scheduling and queues**", CONNECT.scheduling, "Yes, unlimited posts, queues, threads, first comments, and a calendar"],
             ["**Inbox, WhatsApp, SMS, and voice**", "Sends WhatsApp messages through the WhatsApp toolkit. No unified inbox, SMS or voice", "Yes: DMs, comments, reviews, email, WhatsApp, Telegram, SMS, RCS, and voice"],
             ["**CRM, e-commerce, and analytics metrics**", `Yes, ${CONNECT.native} native integrations, including HubSpot, Pipedrive, Kommo, Shopify, WooCommerce, GA4, Search Console, RD Station, Kiwify, and Hotmart`, "Social and ads analytics. Lists CRM integrations (HubSpot, Salesforce, HighLevel) and blog publishing (WordPress, Shopify, Wix, Webflow)"],
@@ -101,7 +114,7 @@ export const ZERNIO_ALTERNATIVE: Article = {
     {
       h2: "Cost from 2 to 500 connected accounts",
       blocks: [
-        `The monthly base cost on both public pricing pages, read on ${UPDATED.label}. Zernio's metered add-ons are left out: sent messages above 10,000 a month, managed ads above 500, and telecom usage.`,
+        `The monthly base cost on both public pricing pages, read on ${OFFER_REVIEW.label}. Zernio's metered add-ons are left out: sent messages above 10,000 a month, managed ads above 500, and telecom usage.`,
         {
           numeric: true,
           table: [
@@ -109,7 +122,7 @@ export const ZERNIO_ALTERNATIVE: Article = {
             ...[2, 10, 50, 100, 200, 500].map(row),
           ],
         },
-        { note: "Both rulers are graduated: each price applies only to the accounts inside its band." },
+        { note: "Both services apply each rate only to accounts in that tier." },
       ],
     },
     {
@@ -164,10 +177,11 @@ export const ZERNIO_ALTERNATIVE: Article = {
     },
     {
       q: "How do the free options compare?",
-      a: `Zernio is free for up to 2 connected accounts, with no credit card. Reportei Connect starts with a 15-day free trial with all ${CONNECT.total} platforms and no credit card, then stays free for up to ${CONNECT.free} connections with no end date.`,
+      a: `Zernio is free for up to 2 connected accounts, with no credit card. Reportei Connect is free for up to ${CONNECT.free} connections, with no time limit.`,
     },
   ],
   sources: [
+    adRates,
     { label: "Zernio pricing", href: "https://zernio.com/pricing" },
     { label: "Zernio platforms", href: "https://docs.zernio.com/platforms" },
     { label: "Zernio MCP", href: "https://docs.zernio.com/mcp" },

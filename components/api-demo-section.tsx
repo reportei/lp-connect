@@ -3,6 +3,7 @@
 import { withBase } from "@/lib/base-path"
 import { fill } from "@/lib/fill"
 import { formatNumber, type Locale } from "@/lib/i18n"
+import { docsUrl } from "@/lib/links"
 import type { Messages } from "@/lib/messages"
 import { useState, type ReactNode } from "react"
 import { ArrowDown, Bookmark, Check, Clock, Heart, MessageCircle, Send, Share2, ThumbsUp } from "lucide-react"
@@ -616,7 +617,7 @@ export function ApiDemoSection({ t, locale }: { t: T; locale: Locale }) {
 
         <p className="mt-10 text-sm text-muted-foreground">
           {t.footnote}{" "}
-          <a href="https://developers.reportei.com/connect" className="lp-link">
+          <a href={docsUrl(locale)} className="lp-link">
             {t.footnoteLink}
           </a>
           .

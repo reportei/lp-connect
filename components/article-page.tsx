@@ -139,7 +139,7 @@ export function ArticlePageView({ article }: { article: Article }) {
               headline: article.h1,
               description: article.description,
               inLanguage: "en",
-              datePublished: article.updated,
+              datePublished: article.published,
               dateModified: article.updated,
               author: { "@type": "Person", name: ARTICLE_AUTHOR.name, jobTitle: ARTICLE_AUTHOR.jobTitle, worksFor: organization },
               publisher: organization,
@@ -184,6 +184,31 @@ export function ArticlePageView({ article }: { article: Article }) {
             <p className="mt-5 text-sm text-muted-foreground">
               By {ARTICLE_AUTHOR.name}, {ARTICLE_AUTHOR.role}. Last updated <time dateTime={article.updated}>{article.updatedLabel}</time>.
             </p>
+            {article.priceExample && (
+              <aside aria-label="Monthly price example" className="mt-6 max-w-3xl rounded-2xl border border-primary/20 bg-primary/5 p-5 sm:p-6">
+                <p className="text-sm font-semibold text-primary">Monthly platform fees in USD</p>
+                <p className="mt-1 text-lg font-semibold">{article.priceExample.scenario}</p>
+                <dl className="mt-4 grid grid-cols-2 gap-3 border-y border-primary/15 py-4">
+                  {[
+                    ["Reportei Connect", article.priceExample.ourPrice],
+                    [article.priceExample.provider, article.priceExample.theirPrice],
+                  ].map(([name, value]) => (
+                    <div key={name} className="flex flex-col justify-between gap-1">
+                      <dt className="text-sm font-medium">{name}</dt>
+                      <dd className="text-2xl font-semibold tabular-nums sm:text-3xl">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-4 text-pretty text-sm leading-relaxed">{article.priceExample.details}</p>
+                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+                  <a href={appUrl(LOCALE, "/signup")} className="lp-button">Start for free</a>
+                  <a href={pricingHref(LOCALE)} className="lp-link">Connect pricing</a>
+                  <a href={article.priceExample.source.href} target="_blank" rel="noopener noreferrer" className="lp-link">
+                    {article.priceExample.source.label}
+                  </a>
+                </div>
+              </aside>
+            )}
             <div className="mt-6 max-w-3xl space-y-4">
               {article.lead.map((paragraph) => (
                 <p key={paragraph} className="text-lg leading-relaxed text-muted-foreground">
@@ -191,14 +216,16 @@ export function ArticlePageView({ article }: { article: Article }) {
                 </p>
               ))}
             </div>
-            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-5">
-              <a href={appUrl(LOCALE, "/signup")} className="lp-button">
-                Start free trial
-              </a>
-              <a href={pricingHref(LOCALE)} className="lp-link text-sm">
-                See pricing
-              </a>
-            </div>
+            {!article.priceExample && (
+              <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-5">
+                <a href={appUrl(LOCALE, "/signup")} className="lp-button">
+                  Start for free
+                </a>
+                <a href={pricingHref(LOCALE)} className="lp-link text-sm">
+                  See pricing
+                </a>
+              </div>
+            )}
           </div>
         </section>
 

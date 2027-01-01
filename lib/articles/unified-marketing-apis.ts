@@ -3,7 +3,7 @@
 // `sources` before changing a number, and move the date when you do.
 
 import { usd } from "@/lib/pricing"
-import { CONNECT, CONNECT_SOURCES, UPDATED } from "@/lib/articles/connect-facts"
+import { CONNECT, CONNECT_SOURCES, OFFER_REVIEW, UPDATED } from "@/lib/articles/connect-facts"
 import type { Article } from "@/lib/articles/types"
 
 // Zernio's graduated ruler: 2 accounts free, then $6 up to 10, $3 up to 100 and $1 above.
@@ -25,8 +25,9 @@ export const UNIFIED_APIS_GUIDE: Article = {
     "Compare Reportei Connect, Composio, Zernio, Unified.to, Ayrshare, Windsor.ai, Supermetrics API, and Peliqan on coverage, OAuth, pricing, and AI agent fit.",
   eyebrow: "Guide",
   h1: "Compare 8 Unified Marketing & Data APIs Before You Build",
-  updated: UPDATED.iso,
-  updatedLabel: UPDATED.label,
+  published: UPDATED.iso,
+  updated: OFFER_REVIEW.iso,
+  updatedLabel: OFFER_REVIEW.label,
   breadcrumb: [
     { name: "Reportei Connect", path: "/en" },
     { name: "Unified marketing APIs", path: "/en/guides/unified-marketing-apis" },
@@ -57,7 +58,7 @@ export const UNIFIED_APIS_GUIDE: Article = {
               `${CONNECT.toolkits} toolkits, plus ad creation on Meta, Google, and TikTok Ads`,
               "Hosted connection screen",
               `**${CONNECT.priceShort}**`,
-              `15-day trial, no card, then free up to ${CONNECT.free} connections`,
+              CONNECT.freePlan,
             ],
             [
               "**Composio**",
@@ -176,9 +177,9 @@ export const UNIFIED_APIS_GUIDE: Article = {
             [
               "**Composio**",
               "Plan plus metered tool calls",
-              "**$29/mo** plus usage",
-              "**$29/mo** plus usage",
-              "**$29/mo** plus usage",
+              "**$0** within Hobby limits or **$29/mo** on Pro plus usage above the credit",
+              "**$0** within Hobby limits or **$29/mo** on Pro plus usage above the credit",
+              "**$0** within Hobby limits or **$29/mo** on Pro plus usage above the credit",
               "Cost follows how often your agents call tools ($0.0003 per call above 100K, plus managed app fees), not the number of accounts",
             ],
           ],
@@ -197,7 +198,7 @@ export const UNIFIED_APIS_GUIDE: Article = {
             `**What it does:** One API for SaaS products and AI agents to read normalized metrics from ${CONNECT.native} marketing, CRM, and e-commerce platforms, publish posts, create ads on Meta, Google, and TikTok Ads, and run actions in ${CONNECT.toolkits} more apps through toolkits. That is **${CONNECT.total} platforms** in one plan.`,
             `**Best for:** SaaS products, agency platforms, and vertical AI agents that embed their customers' marketing accounts and want a predictable price per connection. It also covers platforms common in Brazil and Latin America: metrics from ${CONNECT.latamNative}, and toolkits for ${CONNECT.latamToolkits}.`,
             "**Known limits:** No unified inbox for comments and DMs, no SMS or voice, no post scheduling queue, and no hosted MCP server.",
-            `**Docs:** [developers.reportei.com/connect](${CONNECT.docs})`,
+            `**Docs:** [developers.reportei.com/en/connect](${CONNECT.docs})`,
           ],
         },
         { h3: "2. Composio" },
@@ -298,7 +299,7 @@ export const UNIFIED_APIS_GUIDE: Article = {
     },
     {
       q: "Which unified marketing API costs less for 10 to 100 customer connections?",
-      a: `On public pricing read on ${UPDATED.label}, Reportei Connect is free for ${CONNECT.free} connections and costs ${usd(10)} a month for 10, ${usd(50)} for 50, and ${usd(100)} for 100, with no add-ons. Zernio is free for 2 accounts and costs $${zernioPrice(10)} a month at 10 accounts, $${zernioPrice(50)} at 50, and $${zernioPrice(100)} at 100, before metered add-ons. Composio charges $29 a month plus usage, so its total follows the volume of tool calls.`,
+      a: `On public pricing read on ${UPDATED.label}, Reportei Connect is free for ${CONNECT.free} connections and costs ${usd(10)} a month for 10, ${usd(50)} for 50, and ${usd(100)} for 100, with no add-ons. Zernio is free for 2 accounts and costs $${zernioPrice(10)} a month at 10 accounts, $${zernioPrice(50)} at 50, and $${zernioPrice(100)} at 100, before metered add-ons. Composio Hobby is free within its limits. Pro starts at $29 a month with $29 of usage credit.`,
     },
     {
       q: "Which unified API covers Brazilian and Latin American marketing platforms?",
@@ -314,7 +315,7 @@ export const UNIFIED_APIS_GUIDE: Article = {
     },
     {
       q: "How can I evaluate these APIs without an annual contract?",
-      a: "Test your two main workflows on a free tier or trial. Reportei Connect has a 15-day trial with no credit card and a free plan with 2 connections. Composio has a free Hobby plan. Zernio is free for 2 accounts. Peliqan has a 14-day trial with no credit card. Unified.to has a 30-day Test tier for non-production use.",
+      a: `Test your two main workflows on a free tier or trial. Reportei Connect is free for up to ${CONNECT.free} connections, with no time limit. Composio has a free Hobby plan. Zernio is free for 2 accounts. Peliqan has a 14-day trial with no credit card. Unified.to has a 30-day Test tier for non-production use.`,
     },
   ],
   sources: [
