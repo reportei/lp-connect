@@ -2,6 +2,7 @@ import { withBase } from "@/lib/base-path"
 import { LanguageSwitcher } from "@/components/language-switcher"
 import { appUrl, DEFAULT_LOCALE, languageLinks, pageHref, pricingHref, type Locale, type LocalePaths, type SitePage } from "@/lib/i18n"
 import { NATIVE_COUNT, TOOLKIT_COUNT } from "@/lib/catalog"
+import { docsUrl } from "@/lib/links"
 import { getMessages } from "@/lib/messages"
 
 type FooterProps = {
@@ -76,7 +77,7 @@ export function Footer({ locale = DEFAULT_LOCALE, page }: FooterProps) {
     {
       title: t.developers,
       links: [
-        { href: "https://developers.reportei.com/connect", label: t.docs },
+        { href: docsUrl(locale), label: t.docs },
         { href: home("#ia"), label: t.ai },
         { href: appUrl(locale, "/signup"), label: t.signup },
       ],

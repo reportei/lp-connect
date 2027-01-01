@@ -2,17 +2,17 @@ import { ArrowRight } from "lucide-react"
 import { AgentLogos } from "@/components/agent-logos"
 import { DelegateToAI } from "@/components/delegate-to-ai"
 import { appUrl, type Locale } from "@/lib/i18n"
+import { docsUrl } from "@/lib/links"
 import { getMessages } from "@/lib/messages"
-
-const RESOURCES = [
-  { key: "docs", href: "https://developers.reportei.com/connect" },
-  { key: "openapi", href: "https://connect.reportei.com/openapi.json" },
-  { key: "explorer", href: "/signup" },
-] as const
 
 export function AiSection({ locale }: { locale: Locale }) {
   const m = getMessages(locale)
   const t = m.ai
+  const resources = [
+    { key: "docs", href: docsUrl(locale) },
+    { key: "openapi", href: "https://connect.reportei.com/openapi.json" },
+    { key: "explorer", href: appUrl(locale, "/signup") },
+  ] as const
   // The last transcript line is the step still running.
   const transcript = t.transcript.map((text, i) => ({ text, done: i < t.transcript.length - 1 }))
 
@@ -55,11 +55,11 @@ export function AiSection({ locale }: { locale: Locale }) {
         </div>
 
         <ul className="mt-12 grid gap-px overflow-hidden rounded-xl border bg-border md:grid-cols-3">
-          {RESOURCES.map((resource) => (
+          {resources.map((resource) => (
             <li key={resource.key} className="flex flex-col bg-white p-6">
               <h3 className="text-lg font-semibold tracking-tight">{t.resources[resource.key].title}</h3>
               <a
-                href={resource.href.startsWith("/") ? appUrl(locale, resource.href) : resource.href}
+                href={resource.href}
                 className="lp-link mt-3 inline-flex items-center gap-1.5 text-sm"
               >
                 {t.resources[resource.key].cta}

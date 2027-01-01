@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next"
 import { ALTERNATIVE_PAGES } from "@/lib/alternativas"
+import { OFFER_REVIEW } from "@/lib/articles/connect-facts"
 import { GUIDES } from "@/lib/guias"
 import { PAGES, pageForSlug, pageLocales, pagePath, type SitePage } from "@/lib/i18n"
 import { PUBLISHED_CAPABILITIES, capabilityPath } from "@/lib/features"
@@ -23,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const languages = languageAlternates(page)
     return pageLocales(page).map((locale) => ({
       url: absoluteUrl(pagePath(locale, page)!),
-      ...(DATED.includes(page) ? { lastModified: PARTIAL_PAGES_UPDATED } : {}),
+      ...(DATED.includes(page) ? { lastModified: locale === "en" ? OFFER_REVIEW.iso : PARTIAL_PAGES_UPDATED } : {}),
       changeFrequency: "monthly" as const,
       priority: PRIORITY[page] ?? 0.7,
       ...(languages ? { alternates: { languages } } : {}),

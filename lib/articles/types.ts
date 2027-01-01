@@ -24,7 +24,16 @@ export type Article = {
   description: string
   eyebrow: string
   h1: string
-  // ISO date of the last fact check, and how it reads on the page.
+  published: string
+  priceExample?: {
+    scenario: string
+    provider: string
+    ourPrice: string
+    theirPrice: string
+    details: string
+    source: { label: string; href: string }
+  }
+  // Date of the last editorial change.
   updated: string
   updatedLabel: string
   breadcrumb: { name: string; path: string }[]

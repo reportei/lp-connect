@@ -124,8 +124,8 @@ export function pricingPageText(locale: PricingLocale) {
     breadcrumb: "Pricing",
     eyebrow: "Plans and pricing",
     h1: `Connect ${total} platforms to your product, free up to ${FREE_CONNECTIONS} connections`,
-    answer: `Reportei Connect is free up to ${FREE_CONNECTIONS} connections, with no end date. From the ${ordinalEn(FREE_CONNECTIONS + 1)} on, each connection costs the price of the tier it falls in: ${tierSentence("USD", locale)}, per month. The more you connect, the less you pay per connection, and there is no charge per API call. Every connection costs the same, on any of the ${NATIVE_COUNT} native integrations or the ${toolkits} toolkits. The free trial lasts ${TRIAL_DAYS} days and needs no credit card.`,
-    signup: "Start free trial",
+    answer: `Reportei Connect is free for up to ${FREE_CONNECTIONS} connections, with no time limit. From the ${ordinalEn(FREE_CONNECTIONS + 1)} on, each connection costs the price of the tier it falls in: ${tierSentence("USD", locale)}, per month. The more you connect, the less you pay per connection, and there is no charge per API call. Every connection costs the same, on any of the ${NATIVE_COUNT} native integrations or the ${toolkits} toolkits.`,
+    signup: "Start for free",
     simulate: "Estimate my price",
     tiersTitle: "Price per connection in each tier",
     tiersCopy: "Each connection is charged at the price of the tier it falls in. The first ones are free, and each tier after that costs less.",
@@ -139,7 +139,7 @@ export function pricingPageText(locale: PricingLocale) {
     perMonth: "/month",
     freePrice: "Free",
     connections: (count: number) => `${count} connections`,
-    freeRow: `Free plan, no end date: all ${total} platforms, hosted connection screen, and status webhooks`,
+    freeRow: `Free for up to ${FREE_CONNECTIONS} connections, with no time limit`,
     rows,
     calculatorTitle: "Estimate the price for your number of connections",
     calculatorCopy: "The calculator uses the same tiers as the table above.",
@@ -154,7 +154,7 @@ export function pricingPageText(locale: PricingLocale) {
     faq: [
       {
         q: "How much does Reportei Connect cost?",
-        a: `Nothing up to ${FREE_CONNECTIONS} active connections: the free plan has no end date. From the ${ordinalEn(FREE_CONNECTIONS + 1)} on, each connection costs the price of the tier it falls in: ${tierSentence("USD", locale)}, per month. 10 connections cost ${usd(locale, monthlyPrice("USD", 10))} a month; 100 cost ${usd(locale, monthlyPrice("USD", 100))}. Accounts in Brazil pay in reais, with the same tiers: ${tierSentence("BRL", locale)}.`,
+        a: `Up to ${FREE_CONNECTIONS} active connections are free, with no time limit. From the ${ordinalEn(FREE_CONNECTIONS + 1)} on, each connection costs the price of the tier it falls in: ${tierSentence("USD", locale)}, per month. 10 connections cost ${usd(locale, monthlyPrice("USD", 10))} a month; 100 cost ${usd(locale, monthlyPrice("USD", 100))}. Accounts in Brazil pay in reais, with the same tiers: ${tierSentence("BRL", locale)}.`,
       },
       {
         q: "What counts as one connection?",
@@ -169,8 +169,8 @@ export function pricingPageText(locale: PricingLocale) {
         a: `Yes. A connection costs the same on any of the ${NATIVE_COUNT} native integrations or the ${toolkits} toolkits. What changes the price of each connection is the tier: the more connections, the less each one costs.`,
       },
       {
-        q: "Is there a free trial?",
-        a: `Yes. The trial lasts ${TRIAL_DAYS} days, with no credit card. When it ends, the account moves to the free plan, with no end date: with up to ${FREE_CONNECTIONS} connections, all of them keep working; with more, only ${FREE_CONNECTIONS} keep working. To use them all, you subscribe and pay for the number of connections. Nothing is deleted.`,
+        q: "How long can I use the free plan?",
+        a: `You can keep up to ${FREE_CONNECTIONS} connections active for free, with no time limit. If you upgrade, you pay only for connections beyond the first ${FREE_CONNECTIONS}.`,
       },
       {
         q: "What if I connect or disconnect in the middle of the month?",
@@ -182,6 +182,6 @@ export function pricingPageText(locale: PricingLocale) {
       },
     ],
     schemaDescription: `API for SaaS products and AI agents to connect to ${total} platforms: ${NATIVE_COUNT} native marketing, CRM, and e-commerce metrics integrations and ${toolkits} action toolkits.`,
-    offerDescription: `Free up to ${FREE_CONNECTIONS} active connections, with no end date. From the ${ordinalEn(FREE_CONNECTIONS + 1)} on, ${tierSentence("USD", locale)}, per month. ${TRIAL_DAYS}-day free trial with no credit card.`,
+    offerDescription: `Free up to ${FREE_CONNECTIONS} active connections, with no time limit. From the ${ordinalEn(FREE_CONNECTIONS + 1)} on, ${tierSentence("USD", locale)}, per month.`,
   }
 }

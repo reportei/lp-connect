@@ -2,7 +2,7 @@
 // Ayrshare figures come from ayrshare.com/pricing and ayrshare.com/docs, read on the date in UPDATED.
 
 import { breakEven, monthlyPrice, usd } from "@/lib/pricing"
-import { CONNECT, CONNECT_SOURCES, UPDATED } from "@/lib/articles/connect-facts"
+import { CONNECT, CONNECT_SOURCES, OFFER_REVIEW, UPDATED } from "@/lib/articles/connect-facts"
 import type { Article } from "@/lib/articles/types"
 
 // Monthly plans: Premium (1 profile), Launch (10 profiles), Business (30 profiles).
@@ -25,8 +25,9 @@ export const AYRSHARE_ALTERNATIVE: Article = {
     "Compare Ayrshare and Reportei Connect on pricing, social networks, scheduling, ad metrics, CRM data, and hosted OAuth before choosing a marketing API.",
   eyebrow: "Reportei Connect or Ayrshare",
   h1: "Compare Ayrshare and Reportei Connect on 9 Criteria",
-  updated: UPDATED.iso,
-  updatedLabel: UPDATED.label,
+  published: UPDATED.iso,
+  updated: OFFER_REVIEW.iso,
+  updatedLabel: OFFER_REVIEW.label,
   breadcrumb: [
     { name: "Reportei Connect", path: "/en" },
     { name: "Ayrshare alternative", path: "/en/ayrshare-alternative" },
@@ -50,7 +51,7 @@ export const AYRSHARE_ALTERNATIVE: Article = {
             ["**Ads, CRM, and e-commerce metrics**", `Yes, ${CONNECT.native} native integrations, including Meta Ads, Google Ads, TikTok Ads, GA4, HubSpot, Pipedrive, Shopify, RD Station, Kiwify, and Hotmart`, "Ads API for Meta, Google, and TikTok on Launch and above. No CRM or e-commerce integrations in its docs"],
             ["**Billing unit**", `**Active connection:** ${CONNECT.price}`, "**User profile**, with one account per network and up to 14 networks"],
             ["**Entry price for multi-tenant SaaS**", `**Free** up to ${CONNECT.free} connections, **${CONNECT.at10}** with 10`, `**$${AYRSHARE.launch}/month** (Launch, 10 profiles) or **$${AYRSHARE.business}/month** (Business, 30 profiles)`],
-            ["**Free trial**", CONNECT.trial, "28-day free trial on the Launch plan"],
+            ["**Free plan or trial**", CONNECT.freePlan, "28-day free trial on the Launch plan"],
           ],
         },
       ],
@@ -75,7 +76,7 @@ export const AYRSHARE_ALTERNATIVE: Article = {
           list: [
             `**CRM, e-commerce, and web analytics metrics:** Reportei Connect returns normalized metrics from ${CONNECT.native} platforms, including Meta Ads, Google Ads, TikTok Ads, GA4, Search Console, HubSpot, Pipedrive, Kommo, Shopify, WooCommerce, and Nuvemshop.`,
             `**${CONNECT.toolkits} action toolkits:** beyond social media, your app or agent can run actions in CRM, email, billing, docs, and project tools through the same API.`,
-            `**An entry price more than ${entryRatio} times lower:** a multi-tenant integration on Ayrshare Launch costs $${AYRSHARE.launch} a month. Reportei Connect costs ${CONNECT.at10} with 10 connections, is free up to ${CONNECT.free}, and has a 15-day trial with no card.`,
+            `**An entry price more than ${entryRatio} times lower:** a multi-tenant integration on Ayrshare Launch costs $${AYRSHARE.launch} a month. Reportei Connect costs ${CONNECT.at10} with 10 connections and is free for up to ${CONNECT.free} connections, with no time limit.`,
             `**Brazilian and Latin American platforms:** metrics from ${CONNECT.latamNative}, and toolkits for ${CONNECT.latamToolkits}.`,
           ],
         },

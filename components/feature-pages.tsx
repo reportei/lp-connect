@@ -6,6 +6,7 @@ import { withBase } from "@/lib/base-path"
 import { HOME_TOOL_COUNT, NATIVE_COUNT, TOOLKIT_COUNT } from "@/lib/catalog"
 import { CAPABILITY_LOCALES, appUrl, localePath, pageHref, pagePath, type Locale, type LocalePaths } from "@/lib/i18n"
 import { fill } from "@/lib/fill"
+import { docsUrl } from "@/lib/links"
 import { getMessages } from "@/lib/messages"
 import { platformPageForIntegration } from "@/lib/plataformas"
 import { absoluteUrl, pageMetadata } from "@/lib/seo"
@@ -25,8 +26,6 @@ import {
   type Capability,
   type FeatureArea,
 } from "@/lib/features"
-
-const DOCS_URL = "https://developers.reportei.com/connect"
 
 const href = (locale: Locale, path: string) => withBase(localePath(locale, path))
 
@@ -75,7 +74,7 @@ function Hero({
               <a href={appUrl(locale, "/signup")} className="lp-button">
                 {t.signup}
               </a>
-              <a href={DOCS_URL} className="lp-link text-sm">
+              <a href={docsUrl(locale)} className="lp-link text-sm">
                 {t.docs}
               </a>
             </div>
@@ -309,7 +308,7 @@ export function AreaPage({ locale, area }: { locale: Locale; area: FeatureArea }
             <h2 className="lp-title mb-3">{m.hub.integrations}</h2>
             <p className="lp-copy mb-8">
               {m.hub.integrationsCopy}{" "}
-              <a href={DOCS_URL} className="lp-link">
+              <a href={docsUrl(locale)} className="lp-link">
                 {m.capability.docs}
               </a>
             </p>
