@@ -592,7 +592,7 @@ export const fr: Messages = {
       title: "Lisez des données, publiez, gérez des annonces et exécutez des actions via la même API",
       cards: {
         posts: "Publiez sur Instagram, Facebook, Threads, LinkedIn, Pinterest et YouTube Shorts.",
-        ads: "Créez des publicités sur Meta Ads, Google Ads et TikTok Ads. Sur Meta Ads, boostez des posts et gérez les campagnes.",
+        ads: "Créez des publicités sur Meta Ads, Google Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads et ChatGPT Ads. Sur Meta Ads, boostez des posts et gérez les campagnes.",
         metrics: (n) => `Chiffres, graphiques et tableaux de ${n} plateformes au même format.`,
         toolkits: (tools, toolkits) =>
           `${num(tools)} actions dans ${num(toolkits)} apps, comme WhatsApp, Slack, Notion et Jira.`,
@@ -612,9 +612,9 @@ export const fr: Messages = {
       },
       ads: {
         name: "Ads",
-        metaTitle: "Créez des pubs sur 3 plateformes : Meta, Google, TikTok Ads",
-        metaDescription: "Créez campagnes, ensembles et publicités Meta Ads, Google Ads et TikTok Ads pour vos clients. Sur Meta Ads, boostez aussi des posts, mettez des campagnes en pause et modifiez les budgets via une API.",
-        h1: "Créez des publicités sur 3 plateformes et gérez les campagnes Meta Ads via une API",
+        metaTitle: "Créez des pubs sur 6 plateformes : Meta, Google, TikTok et plus",
+        metaDescription: "Créez campagnes, ensembles et publicités Meta Ads, Google Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads et ChatGPT Ads pour vos clients. Sur Meta Ads, boostez aussi des posts, mettez des campagnes en pause et modifiez les budgets via une API.",
+        h1: "Créez des publicités sur 6 plateformes et gérez les campagnes Meta Ads via une API",
         intro: "Tout est créé en pause, chaque écriture est idempotente et un échec en cours de route annule ce qui avait déjà été créé. Votre produit pilote le compte publicitaire du client sans passer par la revue d'app de Meta.",
       },
       metrics: {

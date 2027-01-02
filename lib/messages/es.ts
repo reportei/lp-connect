@@ -592,7 +592,7 @@ export const es: Messages = {
       title: "Lee datos, publica, gestiona anuncios y ejecuta acciones con la misma API",
       cards: {
         posts: "Publica en Instagram, Facebook, Threads, LinkedIn, Pinterest y YouTube Shorts.",
-        ads: "Crea anuncios en Meta Ads, Google Ads y TikTok Ads. En Meta Ads, impulsa posts y gestiona campañas.",
+        ads: "Crea anuncios en Meta Ads, Google Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads y ChatGPT Ads. En Meta Ads, impulsa posts y gestiona campañas.",
         metrics: (n) => `Números, gráficos y tablas de ${n} plataformas en el mismo formato.`,
         toolkits: (tools, toolkits) =>
           `${num(tools)} acciones en ${num(toolkits)} apps, como WhatsApp, Slack, Notion y Jira.`,
@@ -612,9 +612,9 @@ export const es: Messages = {
       },
       ads: {
         name: "Ads",
-        metaTitle: "Crea anuncios en 3 plataformas: Meta, Google y TikTok Ads",
-        metaDescription: "Crea campañas, conjuntos y anuncios en Meta Ads, Google Ads y TikTok Ads de tus clientes. En Meta Ads, también impulsa posts, pausa campañas y edita presupuestos con una API.",
-        h1: "Crea anuncios en 3 plataformas y gestiona campañas de Meta Ads con una API",
+        metaTitle: "Crea anuncios en 6 plataformas: Meta, Google, TikTok y más",
+        metaDescription: "Crea campañas, conjuntos y anuncios en Meta Ads, Google Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads y ChatGPT Ads de tus clientes. En Meta Ads, también impulsa posts, pausa campañas y edita presupuestos con una API.",
+        h1: "Crea anuncios en 6 plataformas y gestiona campañas de Meta Ads con una API",
         intro: "Todo se crea pausado, cada escritura es idempotente y un fallo a mitad de camino deshace lo que ya se había creado. Tu producto opera la cuenta publicitaria del cliente sin pasar por la revisión de apps de Meta.",
       },
       metrics: {
