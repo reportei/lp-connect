@@ -2,12 +2,12 @@
 // nothing here is a literal price. The billing rules repeat what the app's own price page says
 // (resources/js/i18n/*/pricing.js in connect-app, the `tiers` and `a_tiers` keys); check it before changing a sentence.
 
+import { offerPt } from "@/lib/messages/offer-pt"
 import { CATALOG_COUNT, NATIVE_COUNT, TOOLKIT_COUNT } from "@/lib/catalog"
 import { formatNumber } from "@/lib/i18n"
 import {
   FREE_CONNECTIONS,
   PRICE_EXAMPLES,
-  TRIAL_DAYS,
   money,
   ordinalEn,
   monthlyPrice,
@@ -56,8 +56,8 @@ export function pricingPageText(locale: PricingLocale) {
       breadcrumb: "Preços",
       eyebrow: "Planos e preços",
       h1: `Conecte ${total} plataformas ao seu produto, grátis até ${FREE_CONNECTIONS} conexões`,
-      answer: `O Reportei Connect é grátis até ${FREE_CONNECTIONS} conexões, sem prazo. A partir da ${FREE_CONNECTIONS + 1}ª, cada conexão custa o preço da faixa em que cai: ${tierSentence("BRL", locale)}, por mês. Quanto mais você conecta, menos paga por conexão, e não há cobrança por chamada de API. Toda conexão tem o mesmo preço, numa das ${NATIVE_COUNT} integrações nativas ou num dos ${toolkits} toolkits. O teste é de ${TRIAL_DAYS} dias, sem cartão de crédito.`,
-      signup: "Começar teste grátis",
+      answer: `O Reportei Connect é grátis até ${FREE_CONNECTIONS} conexões, sem prazo. A partir da ${FREE_CONNECTIONS + 1}ª, cada conexão custa o preço da faixa em que cai: ${tierSentence("BRL", locale)}, por mês. Quanto mais você conecta, menos paga por conexão, e não há cobrança por chamada de API. Toda conexão tem o mesmo preço, numa das ${NATIVE_COUNT} integrações nativas ou num dos ${toolkits} toolkits. Você pode começar sem cartão de crédito.`,
+      signup: offerPt.signup,
       simulate: "Simular meu valor",
       tiersTitle: "Preço por conexão em cada faixa",
       tiersCopy: "Cada conexão é cobrada pelo preço da faixa em que cai. As primeiras são grátis, e as faixas seguintes ficam mais baratas.",
@@ -101,8 +101,8 @@ export function pricingPageText(locale: PricingLocale) {
           a: `Sim. Uma conexão custa o mesmo em qualquer uma das ${NATIVE_COUNT} integrações nativas ou dos ${toolkits} toolkits. O que muda o preço de cada conexão é a faixa: quanto mais conexões, menor o valor de cada uma.`,
         },
         {
-          q: "Posso testar antes de pagar?",
-          a: `Sim. O teste é de ${TRIAL_DAYS} dias, sem cartão de crédito. Quando ele termina, a conta passa para o plano grátis, sem prazo: com até ${FREE_CONNECTIONS} conexões, todas seguem funcionando; com mais, só ${FREE_CONNECTIONS} continuam funcionando. Para usar todas, você assina e paga pela quantidade de conexões. Nada é apagado.`,
+          q: offerPt.question,
+          a: offerPt.answer,
         },
         {
           q: "Como fica a cobrança se eu conectar ou desconectar no meio do mês?",
@@ -114,7 +114,7 @@ export function pricingPageText(locale: PricingLocale) {
         },
       ],
       schemaDescription: `API para SaaS e agentes de IA se conectarem a ${total} plataformas: ${NATIVE_COUNT} integrações nativas de métricas de marketing, CRM e e-commerce e ${toolkits} toolkits de ação.`,
-      offerDescription: `Grátis até ${FREE_CONNECTIONS} conexões ativas, sem prazo. A partir da ${FREE_CONNECTIONS + 1}ª, ${tierSentence("BRL", locale)}, por mês. Teste de ${TRIAL_DAYS} dias, sem cartão de crédito.`,
+      offerDescription: `Grátis até ${FREE_CONNECTIONS} conexões ativas, sem prazo. A partir da ${FREE_CONNECTIONS + 1}ª, ${tierSentence("BRL", locale)}, por mês. Não é preciso cartão de crédito para começar.`,
     }
   }
 

@@ -1,3 +1,4 @@
+import { offerPt } from "@/lib/messages/offer-pt"
 import { FREE_CONNECTIONS, money, paidTierPrices } from "@/lib/pricing"
 
 // A paragraph with inline links. `link` names a destination the component resolves for the current locale.
@@ -42,7 +43,7 @@ export const pt = {
       docs: "Documentação",
     },
     login: "Entrar",
-    signup: "Começar teste grátis",
+    signup: offerPt.signup,
     openMenu: "Abrir menu",
     closeMenu: "Fechar menu",
   },
@@ -67,7 +68,7 @@ export const pt = {
     guides: "Guias de APIs",
     docs: "Documentação",
     ai: "Implementar com IA",
-    signup: "Começar teste grátis",
+    signup: offerPt.signup,
     copyright: (year: number) => `© ${year} Reportei Connect. Um produto do Reportei.`,
     terms: "Termos de serviço",
   },
@@ -75,9 +76,9 @@ export const pt = {
     title: (total: number) => `Conecte seu SaaS ou agente de IA a ${num(total)} plataformas com 1 API.`,
     copy: (n: number, toolkits: number, tools: number) =>
       `Métricas de ${n} plataformas de marketing sem esperar aprovação na Meta e no Google, e ${num(tools)} ações em ${num(toolkits)} apps.`,
-    signup: "Começar teste grátis",
+    signup: offerPt.signup,
     demo: "Agendar demonstração",
-    trial: "15 dias grátis. Sem cartão de crédito.",
+    trial: offerPt.summary,
     buildWith: "Implemente com",
     seePrompt: "Ver o prompt",
   },
@@ -391,10 +392,8 @@ export const pt = {
         ],
       },
       {
-        q: () => "Posso testar sem cartão de crédito?",
-        a: (): Rich[] => [
-          [`Sim. São 15 dias de teste, sem cartão de crédito. Depois, a conta segue grátis com até ${price.free} conexões funcionando. Para usar mais, você assina e paga pela quantidade de conexões.`],
-        ],
+        q: () => offerPt.question,
+        a: (): Rich[] => [[offerPt.answer]],
       },
       {
         q: () => "Posso cancelar a qualquer momento?",
@@ -406,8 +405,8 @@ export const pt = {
   },
   cta: {
     title: "Veja o Connect aplicado ao seu produto.",
-    copy: "Teste por 15 dias sem cartão, ou mostre seu cenário ao nosso time.",
-    signup: "Começar teste grátis",
+    copy: offerPt.summary,
+    signup: offerPt.signup,
     demo: "Agendar demonstração",
   },
   integrationsPage: {
@@ -507,9 +506,9 @@ export const pt = {
     toolkit: {
       metaTitle: (name: string) => `API do ${name} para SaaS e agentes de IA`,
       h1: (name: string) => `${name} no seu produto e nos seus agentes de IA, por uma API`,
-      signup: "Começar teste grátis",
+      signup: offerPt.signup,
       docs: "Ver documentação",
-      trial: "15 dias para testar. Sem cartão de crédito.",
+      trial: offerPt.summary,
       sampleCaption: (tool: string) => `Exemplo: a tool "${tool}" numa conta conectada pelo seu cliente.`,
       howEyebrow: "Como funciona",
       howTitle: (name: string) => `Do cliente conectado à primeira chamada no ${name}.`,
@@ -662,7 +661,7 @@ export const pt = {
       faq: "Perguntas frequentes",
       related: "Relacionadas",
       seeAll: (area: string) => `Ver tudo que dá para fazer em ${area}`,
-      signup: "Começar teste grátis",
+      signup: offerPt.signup,
       docs: "Ver documentação",
     },
     llmModel: {

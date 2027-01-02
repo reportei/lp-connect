@@ -1,3 +1,4 @@
+import { offerPt } from "@/lib/messages/offer-pt"
 import { withBase } from "@/lib/base-path"
 import { CheckCircle2 } from "lucide-react"
 import { Header } from "@/components/header"
@@ -11,7 +12,7 @@ import { SIGNUP_URL } from "@/lib/seo"
 
 const PRICE_FAQ: PlatformFaq = {
   q: "Quanto custa o Reportei Connect?",
-  a: `${CONNECT_PRICE_PT} Toda conexão tem o mesmo preço, numa integração nativa ou num toolkit, e o teste é de 15 dias, sem cartão de crédito. A tabela completa está na página de preços.`,
+  a: `${CONNECT_PRICE_PT} Toda conexão tem o mesmo preço, numa integração nativa ou num toolkit. Você pode começar sem cartão de crédito. A tabela completa está na página de preços.`,
 }
 
 export function AlternativePageView({ page }: { page: AlternativePage }) {
@@ -45,7 +46,7 @@ export function AlternativePageView({ page }: { page: AlternativePage }) {
             <p className="lp-copy mt-6">{page.intro}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-5">
               <a href={SIGNUP_URL} className="lp-button">
-                Começar teste grátis
+                {offerPt.signup}
               </a>
               <a href={withBase("/integracoes")} className="lp-link text-sm">
                 Ver as integrações
@@ -54,7 +55,7 @@ export function AlternativePageView({ page }: { page: AlternativePage }) {
                 Ver os preços
               </a>
             </div>
-            <p className="mt-5 text-sm text-muted-foreground">15 dias para testar. Sem cartão de crédito.</p>
+            <p className="mt-5 text-sm text-muted-foreground">{offerPt.summary}</p>
           </div>
         </section>
 

@@ -1,3 +1,4 @@
+import { offerPt } from "@/lib/messages/offer-pt"
 import { ArrowRight } from "lucide-react"
 import { withBase } from "@/lib/base-path"
 import { Header } from "@/components/header"
@@ -118,7 +119,7 @@ export function GuidePageView({ guide }: { guide: Guide }) {
               <p className="leading-relaxed">{guide.shortcut}</p>
               <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
                 <a href={SIGNUP_URL} className="lp-button">
-                  Começar teste grátis
+                  {offerPt.signup}
                 </a>
                 <a href={withBase(`/${guide.platformPage}`)} className="lp-link inline-flex items-center gap-1.5 text-sm">
                   Ver a API do {guide.platform} no Connect

@@ -3,6 +3,7 @@
 // A price comparison only where both prices are written side by side with the date they were read (today, the Zernio page).
 // The Connect price always comes from lib/pricing.ts.
 
+import { offerPt } from "@/lib/messages/offer-pt"
 import { NATIVE_COUNT, TOOLKIT_COUNT } from "@/lib/catalog"
 import { FREE_CONNECTIONS, money, monthlyPrice, tierSentence } from "@/lib/pricing"
 import type { PlatformFaq } from "@/lib/plataformas"
@@ -35,7 +36,7 @@ const CONNECT = {
   brazil: "RD Station Marketing e CRM, Nuvemshop, Hotmart, Kiwify, Eduzz, Kommo, iFood, Magazord e Olist",
   billing: `Em reais, por conexão ativa: grátis até ${FREE_CONNECTIONS} conexões e, depois, preço por faixa, menor quanto mais conexões`,
   language: "Português, com documentação e suporte do time do Reportei",
-  trial: `15 dias grátis, sem cartão de crédito. Depois, plano grátis com até ${FREE_CONNECTIONS} conexões, sem prazo`,
+  freePlan: offerPt.summary,
 }
 
 // Current product scope for the comparisons rechecked on 11/11/2026.
@@ -47,7 +48,7 @@ const CONNECT_CURRENT = {
   auth: "Integrações que usam o app Reportei dispensam um app próprio. Toolkits OAuth exigem o app do seu produto; outros modos usam as credenciais previstas no catálogo.",
 }
 
-export const CONNECT_PRICE_PT = `Grátis até ${FREE_CONNECTIONS} conexões. A partir da ${FREE_CONNECTIONS + 1}ª, ${tierSentence("BRL", "pt")}, por mês. Para contas de fora do Brasil, ${tierSentence("USD", "pt")}.`
+export const CONNECT_PRICE_PT = `Grátis até ${FREE_CONNECTIONS} conexões, sem prazo. A partir da ${FREE_CONNECTIONS + 1}ª, ${tierSentence("BRL", "pt")}, por mês. Para contas de fora do Brasil, ${tierSentence("USD", "pt")}.`
 
 const usdAt = (accounts: number) => money("USD", monthlyPrice("USD", accounts), "pt")
 
@@ -106,7 +107,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
         competitor: "Em dólar, por conta conectada: 2 contas grátis, US$ 6 por conta da 3ª à 10ª, US$ 3 da 11ª à 100ª e US$ 1 acima de 100. Mensagens enviadas e anúncios gerenciados acima da franquia são cobrados à parte.",
       },
       { label: "Idioma", connect: CONNECT.language, competitor: "Documentação técnica pública em inglês. Consulte os canais de suporte disponíveis." },
-      { label: "Teste", connect: CONNECT.trial, competitor: "Duas contas conectadas grátis, sem cartão." },
+      { label: "Acesso gratuito", connect: CONNECT.freePlan, competitor: "Duas contas conectadas grátis, sem cartão." },
     ],
     whenCompetitor: [
       "Publicação, agendamento, mensagens ou comentários em várias redes são o centro do seu produto.",
@@ -224,10 +225,10 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
     competitorUrl: "https://supermetrics.com",
     title: "Alternativa à Supermetrics API para o seu produto | Reportei Connect",
     description:
-      "Compare o Reportei Connect e a Supermetrics: API para levar os dados de marketing dos seus clientes ao seu software, com teste sem contato comercial e cobrança em reais.",
+      "Compare o Reportei Connect e a Supermetrics: API para levar os dados de marketing dos seus clientes ao seu software, com plano grátis sem prazo e cobrança em reais nas conexões adicionais.",
     h1: "Alternativa à Supermetrics para colocar dados de marketing dentro do seu produto",
     intro:
-      "A Supermetrics leva dados de marketing para planilhas, ferramentas de BI e data warehouses, e o acesso à API fica no plano Enterprise. O Reportei Connect é uma API para o seu software consultar as contas dos seus clientes, com cadastro e teste online.",
+      "A Supermetrics leva dados de marketing para planilhas, ferramentas de BI e data warehouses, e o acesso à API fica no plano Enterprise. O Reportei Connect é uma API para o seu software consultar as contas dos seus clientes, com cadastro online e plano grátis sem prazo.",
     rows: [
       {
         label: "Foco",
@@ -250,7 +251,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
         competitor: "RD Station, Nuvemshop, Hotmart, Kiwify, Kommo e iFood não aparecem na lista pública de conectores.",
       },
       { label: "Cobrança", connect: CONNECT.billing, competitor: "Em dólar, por destinos, fontes e contas." },
-      { label: "Teste", connect: CONNECT.trial, competitor: "14 dias grátis, sem dados de pagamento." },
+      { label: "Acesso gratuito", connect: CONNECT.freePlan, competitor: "14 dias grátis, sem dados de pagamento." },
     ],
     whenCompetitor: [
       "Quem vai usar os dados é o time de marketing, em Google Sheets, Looker Studio ou num data warehouse.",
@@ -258,7 +259,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
     ],
     whenConnect: [
       "Os dados vão aparecer dentro do seu produto, para os seus clientes.",
-      "Você quer começar sem reunião comercial, com cadastro e teste online.",
+      "Você quer começar sem reunião comercial, com cadastro online e plano grátis sem prazo.",
       "Seus clientes usam RD Station, Nuvemshop, Hotmart ou outras plataformas brasileiras.",
     ],
     faq: [
@@ -301,7 +302,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
       },
       { label: "Cobrança", connect: CONNECT.billing, competitor: "Em dólar, por fontes de dados e contas, com plano gratuito limitado." },
       { label: "Idioma", connect: CONNECT.language, competitor: "Site e documentação em inglês." },
-      { label: "Teste", connect: CONNECT.trial, competitor: "30 dias de teste." },
+      { label: "Acesso gratuito", connect: CONNECT.freePlan, competitor: "30 dias de teste." },
     ],
     whenCompetitor: [
       "Você quer um pipeline de dados para o seu próprio BI ou data warehouse, sem escrever código.",
