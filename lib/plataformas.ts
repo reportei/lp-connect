@@ -1,7 +1,8 @@
 // One landing page per platform, matched to the "api <platform>" searches the Connect buys on Google.
 // Metric lists are examples taken from the Reportei catalog; the full catalog lives in the Connect Explorer.
 
-import { FREE_CONNECTIONS, TRIAL_DAYS, tierSentence } from "@/lib/pricing"
+import { offerPt } from "@/lib/messages/offer-pt"
+import { FREE_CONNECTIONS, tierSentence } from "@/lib/pricing"
 
 export type PlatformFaq = { q: string; a: string }
 
@@ -28,7 +29,7 @@ export type PlatformPage = {
 const COMMON_FAQ: PlatformFaq[] = [
   {
     q: "Quanto custa?",
-    a: `Até ${FREE_CONNECTIONS} conexões, nada: o plano grátis não tem prazo. A partir da ${FREE_CONNECTIONS + 1}ª, cada conexão custa o preço da faixa em que cai: ${tierSentence("BRL", "pt")}, por mês. Conexões de integrações nativas e de toolkits têm o mesmo preço. Você testa por ${TRIAL_DAYS} dias sem cartão de crédito.`,
+    a: `${offerPt.summary} A partir da ${FREE_CONNECTIONS + 1}ª, cada conexão custa o preço da faixa em que cai. No Brasil, você paga ${tierSentence("BRL", "pt")} por mês. Conexões de integrações nativas e de toolkits têm o mesmo preço.`,
   },
   {
     q: "Meu cliente precisa ter conta no Reportei?",

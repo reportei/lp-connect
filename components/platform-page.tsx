@@ -1,3 +1,4 @@
+import { offerPt } from "@/lib/messages/offer-pt"
 import { withBase } from "@/lib/base-path"
 import { ArrowRight, CheckCircle2, ChevronDown, XCircle } from "lucide-react"
 import { Header } from "@/components/header"
@@ -144,13 +145,13 @@ export function PlatformPageView({ page }: { page: PlatformPage }) {
                 <p className="lp-copy mt-6">{page.intro}</p>
                 <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-5">
                   <a href={SIGNUP_URL} className="lp-button">
-                    Começar teste grátis
+                    {offerPt.signup}
                   </a>
                   <a href="https://developers.reportei.com/connect" className="lp-link text-sm">
                     Ver documentação
                   </a>
                 </div>
-                <p className="mt-5 text-sm text-muted-foreground">15 dias para testar. Sem cartão de crédito.</p>
+                <p className="mt-5 text-sm text-muted-foreground">{offerPt.summary}</p>
               </div>
 
               {page.example ? <Example page={page} /> : <MetricsCard page={page} />}

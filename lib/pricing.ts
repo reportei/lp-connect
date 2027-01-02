@@ -33,10 +33,8 @@ export const PRICING = {
 
 export type Currency = keyof typeof PRICING
 
-// Connections the free plan keeps active with no end date, after the trial.
+// Connections the free plan keeps active with no end date.
 export const FREE_CONNECTIONS = PRICING.BRL.tiers[0].upTo
-
-export const TRIAL_DAYS = 15
 
 // The account sizes shown in the price tables.
 export const PRICE_EXAMPLES = [2, 10, 25, 50, 100, 200] as const
